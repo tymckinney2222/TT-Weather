@@ -2183,18 +2183,18 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 #aqi-map, #smoke-map, #rx-map { background: #15181f !important; }
 
 /* ═══════════ STORMS 2027 ═══════════ */
-:is(#storm-page, #air-page, #outlook-page, #trip-page) { position: fixed; inset: 0; z-index: 210; display: flex; flex-direction: column; background: var(--bg); color: var(--text); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(14px); transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; font-family: var(--sans); font-variant-numeric: tabular-nums; }
-:is(#storm-page, #air-page, #outlook-page, #trip-page).open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity 0.2s, transform 0.2s; }
-@media (prefers-reduced-motion: reduce) { :is(#storm-page, #air-page, #outlook-page, #trip-page), :is(#storm-page, #air-page, #outlook-page, #trip-page).open { transition: none; transform: none; } }
+:is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page) { position: fixed; inset: 0; z-index: 210; display: flex; flex-direction: column; background: var(--bg); color: var(--text); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(14px); transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+:is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page).open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity 0.2s, transform 0.2s; }
+@media (prefers-reduced-motion: reduce) { :is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page), :is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page).open { transition: none; transform: none; } }
 .sx-head { flex: none; width: 100%; max-width: 560px; margin: 0 auto; box-sizing: border-box; padding: env(safe-area-inset-top, 0px) 16px 0; }
-:is(#storm-page, #air-page, #outlook-page, #trip-page) .hx-head { display: flex; flex-direction: row; align-items: center; justify-content: space-between; height: 52px; margin: 0 -10px 0 0; padding: 0; border: 0; }
-:is(#storm-page, #air-page, #outlook-page, #trip-page) .hx-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-:is(#sx-search, #ax-search, #ox-search) { padding-top: 12px; }
-:is(#sx-search, #ax-search, #ox-search) .search-in { font-family: var(--sans); font-size: 16px; }
-:is(#sx-found, #ax-found, #ox-found) .hcr-item { font-size: 16px; padding: 10px 4px; cursor: pointer; }
-:is(#sx-body, #ax-body, #ox-body, #rd-body) { flex: 1; min-height: 0; overflow-y: auto; }
+:is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page) .hx-head { display: flex; flex-direction: row; align-items: center; justify-content: space-between; height: 52px; margin: 0 -10px 0 0; padding: 0; border: 0; }
+:is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page) .hx-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:is(#sx-search, #ax-search, #ox-search, #tw-search, #gc-search) { padding-top: 12px; }
+:is(#sx-search, #ax-search, #ox-search, #tw-search, #gc-search) .search-in { font-family: var(--sans); font-size: 16px; }
+:is(#sx-found, #ax-found, #ox-found, #tw-found, #gc-found) .hcr-item { font-size: 16px; padding: 10px 4px; cursor: pointer; }
+:is(#sx-body, #ax-body, #ox-body, #rd-body, #tw-body, #gc-body) { flex: 1; min-height: 0; overflow-y: auto; }
 .sx-in { max-width: 560px; margin: 0 auto; padding: 4px 16px calc(40px + env(safe-area-inset-bottom, 0px)); }
-:is(#sx-body, #ax-body, #ox-body, #rd-body) .b2-btn { width: 100%; margin-top: 16px; }
+:is(#sx-body, #ax-body, #ox-body, #rd-body, #tw-body, #gc-body) .b2-btn { width: 100%; margin-top: 16px; }
 .sx-odds { display: grid; grid-template-columns: 74px minmax(0, 1fr) 76px; align-items: center; gap: 0 10px; margin-top: 8px; font-size: 16px; font-weight: 600; min-height: 30px; }
 .sx-odds i { display: block; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.1); overflow: hidden; }
 .sx-odds u { display: block; height: 12px; border-radius: 6px; text-decoration: none; }
@@ -2218,7 +2218,7 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 .sx-at { display: block; width: 100%; min-height: 48px; margin-top: 10px; padding: 8px 14px; border: 1px solid #fbbf24; border-radius: 10px; background: none; color: #ffd873; font-family: var(--sans); font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; }
 .sx-at span { display: block; font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.8); }
 :is(#sx-mapbox, #ax-mapbox, #rd-mapbox) { flex: 1; min-height: 0; position: relative; margin-top: 12px; }
-:is(#sx-mapbox, #ax-mapbox, #rd-mapbox)[hidden], :is(#sx-body, #ax-body, #ox-body, #rd-body)[hidden] { display: none; }
+:is(#sx-mapbox, #ax-mapbox, #rd-mapbox)[hidden], :is(#sx-body, #ax-body, #ox-body, #rd-body, #tw-body, #gc-body)[hidden] { display: none; }
 :is(#sx-map, #ax-map, #rd-map) { position: absolute; inset: 0; z-index: 0; background: #15181f !important; }
 :is(#sx-map, #ax-map, #rd-map) .leaflet-control-container { display: none; }
 .sx-mtop, .sx-mbot { position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none; }
@@ -2238,8 +2238,8 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 :is(#sx-card, #ax-card) strong { display: block; font-size: 19px; line-height: 1.25; padding-right: 36px; color: #fff; }
 :is(#sx-card, #ax-card) .x { position: absolute; right: 2px; top: 2px; }
 :is(#sx-card, #ax-card) .sx-at { min-height: 44px; margin-top: 8px; font-size: 15px; }
-:is(#storm-page, #air-page, #outlook-page, #trip-page) :focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
-@media (max-height: 620px) { :is(#storm-page, #air-page, #outlook-page, #trip-page) .hx-head { height: 46px; } :is(#storm-page, #air-page, #outlook-page, #trip-page) .hx-tabs { margin-top: 8px; } #sx-mkey .rx-src { display: none; } }
+:is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page) :focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+@media (max-height: 620px) { :is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page) .hx-head { height: 46px; } :is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page) .hx-tabs { margin-top: 8px; } #sx-mkey .rx-src { display: none; } }
 @media (min-width: 760px) { .sx-mbot { left: auto; width: 460px; } }
 @media (max-height: 520px) and (min-width: 700px) { .sx-mbot { left: auto; right: 0; width: 380px; } .sx-mtop { right: 380px; } .sx-days { border-radius: 0 0 10px 0; } }
 
@@ -2364,6 +2364,39 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 .rd-car { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 3px solid #0b1020; box-sizing: border-box; color: #0b1020; }
 .rd-dot { display: grid; place-items: center; min-width: 32px; height: 24px; border-radius: 7px; border: 2px solid #0b0e14; box-sizing: border-box; color: #0b0e14; font: 700 13px var(--sans); }
 @media (max-height: 620px) { #rd-sum { min-height: 42px; } #rd-key { display: none; } }
+
+/* ═══════════ WEATHER TWIN AND REPORT CARD 2027 ═══════════ (share the Storms page layout) */
+#tw-head { transition: background 0.25s; position: relative; z-index: 2; }
+#twin-page.sky .hx-cities button { color: #fff; border-bottom-color: rgba(255,255,255,0.3); }
+#twin-page.sky .hx-cities button.on { border-bottom-color: #fff; }
+#tw-sky { max-width: 560px; margin: 0 auto; }
+#tw-sky svg { display: block; width: 100%; font-family: var(--sans); }
+.tw-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 1px 8px; width: calc(100% + 20px); margin: 0 -10px; padding: 10px; border: 0; border-radius: 10px; background: none; color: #fff; font-family: var(--sans); text-align: left; cursor: pointer; }
+.tw-row[aria-pressed="true"] { background: #1b1d24; }
+.tw-row i { width: 12px; height: 12px; border-radius: 50%; }
+.tw-row b { font-size: 17px; line-height: 1.25; }
+.tw-row b + b { text-align: right; }
+.tw-row span { grid-column: 2; font-size: 15px; line-height: 1.3; font-weight: 500; color: rgba(255,255,255,0.8); }
+.tw-row em { font-style: normal; font-size: 15px; font-weight: 600; text-align: right; color: #4ade80; }
+.gc-card { position: relative; margin-top: 4px; border-radius: 12px; background: #f3efe2; color: #22304a; overflow: hidden; }
+.gc-card::before { content: ''; position: absolute; left: 30px; top: 0; bottom: 0; width: 1.5px; background: #d98a8a; }
+.gc-card > div { display: grid; grid-template-columns: minmax(0, 1fr) 76px; align-items: center; gap: 0 8px; padding: 10px 12px 11px 44px; border-bottom: 1px solid #c6bfa8; }
+.gc-card > div:last-child { border-bottom: 0; display: block; }
+.gc-card h3 { margin: 0; font-size: 20px; font-weight: 700; font-family: var(--sans); }
+.gc-card .d { font-size: 14px; font-weight: 600; color: #535d75; text-align: right; }
+.gc-card b { display: block; font-size: 17.5px; line-height: 1.25; }
+.gc-card span { font-size: 15px; line-height: 1.3; font-weight: 500; color: #46506a; }
+.gc-card em { font-style: normal; font-size: 40px; line-height: 1; font-weight: 700; color: #b93226; text-align: center; transform: rotate(-6deg); }
+.gc-card p { margin: 5px 0 0; font-size: 16px; line-height: 1.4; font-weight: 600; color: #34405c; }
+.gc-call { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 16px; margin-top: 10px; }
+.gc-call > b { font-size: 68px; line-height: 1; font-weight: 700; }
+.gc-call p { margin: 0; font-size: 16px; line-height: 1.4; font-weight: 500; color: rgba(255,255,255,0.88); }
+.gc-call p strong { display: block; font-size: 18px; color: #fff; }
+.gc-t { margin-top: 14px; }
+.gc-t div { display: flex; justify-content: space-between; gap: 10px; font-size: 16px; font-weight: 600; }
+.gc-t div span { font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.8); }
+.gc-t svg { display: block; width: 100%; height: 14px; margin-top: 7px; }
+@media (prefers-reduced-motion: reduce) { #tw-head { transition: none; } }
 </style>
 
 <!-- PWA -->
@@ -2420,9 +2453,11 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
     <div class="sheet-body b2-rows">
       <h4>Forecast</h4>
       <button class="b2-row" id="outlook-btn"><span><b>Next 48 hours</b><span>The sky hour by hour, and when to do things</span></span></button>
+      <button class="b2-row" data-b2go="grade"><span><b>Forecast report card</b><span>How right it’s been for your city</span></span></button>
       <button class="b2-row" data-b2go="compare"><span><b>Compare cities</b><span>Side by side, with a comfort score</span></span></button>
       <button class="b2-row" data-b2go="share"><span><b>Share this forecast</b><span id="share-btn">Send a link to the city you have open</span></span></button>
       <h4>Look back</h4>
+      <button class="b2-row" data-b2go="twin"><span><b>Weather twin</b><span>The day most like today, and what came next</span></span></button>
       <button class="b2-row" data-b2go="climate"><span><b>Warmer or colder than normal</b></span></button>
       <button class="b2-row" data-b2go="tdih"><span><b>This day in history</b></span></button>
       <button class="b2-row" data-b2go="history"><span><b>Weather history</b><span>Records, year over year, seasons</span></span></button>
@@ -2678,6 +2713,26 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
     <div id="rd-map"></div>
     <div class="sx-mbot"><div class="rx-panel"><div class="rd-now"><strong id="rd-clock"></strong><span id="rd-where"></span></div><input type="range" id="rd-range" min="0" max="200" step="1" value="0" aria-label="Where you’ll be"><div class="rx-sw" id="rd-key"></div><p class="rx-src">Slide to follow the drive. Route: OpenStreetMap. Map: Esri.</p></div></div>
   </div>
+</div>
+
+<!-- Weather twin -->
+<div id="twin-page" role="dialog" aria-label="Weather twin">
+  <div class="sx-head" id="tw-head">
+    <header class="hx-head"><h2>Weather twin</h2><button class="b2-ib" id="tw-close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="hx-cities" id="tw-cities"></div>
+    <div id="tw-search" hidden><div class="search-row"><input class="search-in" id="tw-in" placeholder="Any city" autocomplete="off" aria-label="Search any city"><button class="search-go" id="tw-go">Search</button></div><div id="tw-found"></div></div>
+  </div>
+  <div id="tw-body"></div>
+</div>
+
+<!-- Forecast report card -->
+<div id="grade-page" role="dialog" aria-label="Forecast report card">
+  <div class="sx-head" id="gc-head">
+    <header class="hx-head"><h2>Forecast report card</h2><button class="b2-ib" id="gc-close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="hx-cities" id="gc-cities"></div>
+    <div id="gc-search" hidden><div class="search-row"><input class="search-in" id="gc-in" placeholder="Any city" autocomplete="off" aria-label="Search any city"><button class="search-go" id="gc-go">Search</button></div><div id="gc-found"></div></div>
+  </div>
+  <div id="gc-body"></div>
 </div>
 
 <div id="storm-page" role="dialog" aria-label="Storms">
@@ -4387,7 +4442,7 @@ document.addEventListener('click', function(e) {
   var g = e.target.closest('[data-b2go]');
   if (!g) return;
   b2CloseSheets();
-  var go = { compare: openCompare, share: shareCity, climate: openClimateModal, tdih: openTDIHModal, history: openHistory, astro: openAstroModal, aurora: openAuroraModal }[g.getAttribute('data-b2go')];
+  var go = { compare: openCompare, twin: openTwin, grade: openGrade, share: shareCity, climate: openClimateModal, tdih: openTDIHModal, history: openHistory, astro: openAstroModal, aurora: openAuroraModal }[g.getAttribute('data-b2go')];
   if (go) go();
 });
 document.addEventListener('visibilitychange', function() { document.getElementById('b2-hero').classList.toggle('paused', document.hidden); });
@@ -4725,7 +4780,7 @@ const overlay = document.getElementById('overlay');
 document.getElementById('add-btn').onclick = openModal;
 document.getElementById('modal-close').onclick = closeModal;
 overlay.addEventListener('click', e => { if (e.target===overlay) closeModal(); });
-document.addEventListener('keydown', e => { if (e.key==='Escape') { b2CloseSheets(); closeYearDetail(); closeModal(); closeDayModal(); closeHistory(); if (hxEl('alert-detail-overlay').classList.contains('open')) { hxEl('alert-detail-overlay').classList.remove('open'); return; } closeStorms(); closeTrip(); closeOutlook(); closeRadar(); closeAirQuality(); document.getElementById('aurora-overlay').classList.remove('open'); document.getElementById('compare-overlay').classList.remove('open'); document.getElementById('alert-detail-overlay').classList.remove('open'); } });
+document.addEventListener('keydown', e => { if (e.key==='Escape') { b2CloseSheets(); closeYearDetail(); closeModal(); closeDayModal(); closeHistory(); if (hxEl('alert-detail-overlay').classList.contains('open')) { hxEl('alert-detail-overlay').classList.remove('open'); return; } closeStorms(); closeTrip(); closeOutlook(); closeTwin(); closeGrade(); closeRadar(); closeAirQuality(); document.getElementById('aurora-overlay').classList.remove('open'); document.getElementById('compare-overlay').classList.remove('open'); document.getElementById('alert-detail-overlay').classList.remove('open'); } });
 function openModal() {
   overlay.classList.add('open');
   document.getElementById('city-in').value = '';
@@ -7022,6 +7077,202 @@ hxEl('rd-rec').addEventListener('click', function(e) { var t = e.target.closest(
 hxEl('rd-body').addEventListener('click', function(e) { var t = e.target.closest('[data-ri]'), s = e.target.closest('[data-rs]'); if (t) rdRoute(+t.getAttribute('data-ri')); else if (s) { rd.f = rd.S[+s.getAttribute('data-rs')].p.s / rd.R[rd.ri].sec; rd.tab = 'map'; rdShell(); rdMap(); } });
 hxEl('rd-range').addEventListener('input', function() { if (rd.R) rdSlide(+this.value / 200); });
 window.addEventListener('resize', function() { clearTimeout(rd.rz); rd.rz = setTimeout(function() { if (rd.R && !rd.edit && hxEl('rd-strip') && hxEl('trip-page').classList.contains('open')) { rdStrip(rd.R[rd.ri], rd.S); if (rd.map && rd.tab === 'map') rd.map.invalidateSize(); } }, 150); });
+
+// ─────────────────── WEATHER TWIN AND REPORT CARD 2027 ───────────────────
+// Station records: NOAA's climate network through ACIS (US). Elsewhere: the app's own Open-Meteo history since 1940.
+// What earlier forecasts said: Open-Meteo's previous runs. No keys.
+
+// ── The frame both pages share: city tabs, search, loading and errors ──
+function pgMake(p, id, draw, wait) {
+  var P = { city: null, tok: 0 }, $ = function(k) { return hxEl(p + '-' + k); }, body = $('body');
+  P.body = body; P.page = hxEl(id);
+  P.open = function(c) { c = c && c.latitude != null ? c : cities[active]; if (c) P.city = { name: c.name, latitude: c.latitude, longitude: c.longitude }; P.page.classList.add('open'); P.show(); };
+  P.close = function() { if (!P.page.classList.contains('open')) return; P.page.classList.remove('open'); $('search').hidden = true; P.tok++; oxTheme(''); };
+  P.say = function(h) { body.innerHTML = '<div class="ox-in"><div class="hx-wait">' + h + '</div></div>'; };
+  P.show = function() {
+    var tok = ++P.tok, c = P.city, list = cities.slice(), same = function(x) { return c && hxKey(x) === hxKey(c); }; if (c && !list.some(same)) list.push(c); P.list = list;
+    $('cities').innerHTML = list.map(function(x, i) { return '<button type="button" data-pc="' + i + '" class="' + (same(x) ? 'on' : '') + '" aria-pressed="' + !!same(x) + '">' + b2Esc(x.name) + '</button>'; }).join('') + '<button type="button" class="hx-find" data-pc="find" aria-label="Search any city"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5L20 20"/></svg></button>';
+    P.page.classList.remove('sky'); $('head').style.background = ''; oxTheme(getComputedStyle(P.page).backgroundColor); body.scrollTop = 0;
+    if (!c) { P.say('Search for a city to start.'); $('search').hidden = false; return; }
+    P.say('<div class="spin"></div>' + wait);
+    draw(c, function() { return tok === P.tok; }).catch(function(e) { if (tok === P.tok) P.say((e && e.say || 'This didn’t load. Check your connection, or try again in a minute.') + '<br><button class="b2-btn" type="button" data-pa>Try again</button>'); });
+  };
+  var pick = function(c) { P.city = { name: c.name, latitude: c.latitude, longitude: c.longitude }; $('search').hidden = true; P.show(); }, geo = [];
+  var find = function() { var q = $('in').value.trim(), r = $('found'); if (!q) return; r.innerHTML = '<div class="hcr-item">Searching</div>'; geocode(q).then(function(g) { geo = g; r.innerHTML = g.length ? g.map(function(c, i) { return '<div class="hcr-item" role="button" tabindex="0" data-pg="' + i + '"><div class="hcr-name">' + b2Esc(c.name) + '</div><div class="hcr-sub">' + b2Esc([c.admin1, c.country].filter(Boolean).join(', ')) + '</div></div>'; }).join('') : '<div class="hcr-item">No city found. Check the spelling.</div>'; }).catch(function() { r.innerHTML = '<div class="hcr-item">Search failed. Check your connection.</div>'; }); };
+  $('close').onclick = P.close; $('go').onclick = find; $('in').addEventListener('keydown', function(e) { if (e.key === 'Enter') find(); });
+  $('found').addEventListener('click', function(e) { var t = e.target.closest('[data-pg]'); if (t) pick(geo[+t.getAttribute('data-pg')]); });
+  $('cities').addEventListener('click', function(e) { var t = e.target.closest('[data-pc]'); if (!t) return; var v = t.getAttribute('data-pc'), s = $('search'); if (v === 'find') { s.hidden = !s.hidden; if (!s.hidden) { $('in').value = ''; $('found').innerHTML = ''; $('in').focus(); } return; } pick(P.list[+v]); });
+  body.addEventListener('click', function(e) { if (e.target.closest('[data-pa]')) P.show(); });
+  return P;
+}
+
+// ── Weather stations ──
+var AC_URL = 'https://data.rcc-acis.org/';
+function acGet(m, q) { return sxJ(AC_URL + m + '?params=' + encodeURIComponent(JSON.stringify(q))); }
+function acIso(d) { return hxIso(hxToday() + d); }
+function acName(n) { return n.replace(/\s+\d+\s*[NSEW]{1,3}$/i, '').toLowerCase().replace(/\bap\b|\bairport\b|\barpt\b/g, 'airport').replace(/\bintl\b/g, 'international').replace(/\b[a-z]/g, function(x) { return x.toUpperCase(); }).replace(/\bUnc\b/, 'UNC'); }
+function acNear(c) {
+  return sxMemo('AS' + hxKey(c), 1440, function() {
+    return acGet('StnMeta', { bbox: [c.longitude - 0.55, c.latitude - 0.42, c.longitude + 0.55, c.latitude + 0.42].map(function(v) { return v.toFixed(2); }).join(','), elems: ['maxt'], meta: ['name', 'll', 'elev', 'sids', 'valid_daterange'], sdate: acIso(-12), edate: acIso(0) }).then(function(d) {
+      return (d.meta || []).filter(function(s) { return s.ll && s.sids && s.valid_daterange && s.valid_daterange[0] && s.valid_daterange[0].length; }).map(function(s) {
+        var t = {}; s.sids.forEach(function(x) { var p = x.split(' '); if (!t[p[1]]) t[p[1]] = p[0]; });
+        return { name: acName(s.name), mi: sxMiles(c, s.ll[1], s.ll[0]), el: s.elev, wban: !!t[1], coop: t[2], air: t[5] && (t[1] || t[5]), id: t[2] || t[5] || t[3] || t[1], y0: +s.valid_daterange[0][0].slice(0, 4), ll: s.ll };
+      }).filter(function(s) { return s.id; });
+    });
+  });
+}
+function acNum(v) { if (v == null || v === 'M' || v === 'S') return null; if (/^T/.test(v)) return 0.001; v = parseFloat(v); return isNaN(v) ? null : v; }
+
+// ── Twin data: one long daily record ──
+function twRecord(c, elev) {
+  var fall = function() {
+    return hxLoad(c, 'tw').then(function() { return hxLoadOld(c, 'tw'); }).then(function(D) { return { nm: '', y0: 1940, get: function(e) { var r = D.get(e); return r && r.hi != null && r.lo != null ? { h: Math.round(r.hi), l: Math.round(r.lo), p: r.p == null ? r.pr || 0 : r.p, s: r.sn || 0 } : null; } }; });
+  };
+  if (!sxUS(c.latitude, c.longitude)) return fall();
+  return acNear(c).then(function(S) {
+    // Close, long and official beats merely closest
+    S = S.filter(function(s) { return (s.coop || s.wban) && s.y0 <= new Date().getFullYear() - 30 && (elev == null || Math.abs(s.el - elev) < 1500); }).sort(function(a, b) { var q = function(s) { return s.mi + (elev == null ? 0 : Math.abs(s.el - elev) / 300) - Math.min(130, new Date().getFullYear() - s.y0) / 10 - (s.wban ? 6 : 0); }; return q(a) - q(b); }).slice(0, 3);
+    var go = function(i) {
+      if (i >= S.length) throw new Error('station'); var s = S[i], k = 'AC|' + s.id;
+      return hxSaved(k).catch(function() { return null; }).then(function(v) {
+        if (v && v.end >= hxToday() - 45) return v;
+        return acGet('StnData', { sid: s.id, sdate: 'por', edate: acIso(-1), elems: ['maxt', 'mint', 'pcpn', 'snow'] }).then(function(d) {
+          if (!d.data || !d.data.length) throw new Error('data'); var z = d.data[0][0].split('-'), o = { e0: hxE(+z[0], z[1] - 1, +z[2]), end: hxToday(), h: [], l: [], p: [], s: [] }; d.data.forEach(function(r) { o.h.push(acNum(r[1])); o.l.push(acNum(r[2])); o.p.push(acNum(r[3])); o.s.push(acNum(r[4])); }); hxKeep(k, o); return o;
+        });
+      }).then(function(v) { var R = { nm: s.name, mi: s.mi, y0: hxP(v.e0).y, get: function(e) { var i = e - v.e0; return v.h[i] == null || v.l[i] == null ? null : { h: v.h[i], l: v.l[i], p: v.p[i] || 0, s: v.s[i] || 0 }; } }, n = 0, y, t = hxP(hxToday()); for (y = R.y0; y < t.y; y++) if (R.get(hxE(y, t.m, t.d))) n++; if (n < 25) throw new Error('gaps'); return R; }).catch(function(e) { if (i + 1 < S.length) return go(i + 1); throw e; });
+    };
+    return go(0);
+  }).catch(fall);
+}
+function twWeek(c) {
+  return sxMemo('TWK' + hxKey(c), 20, function() { return sxJ('https://api.open-meteo.com/v1/forecast?latitude=' + c.latitude + '&longitude=' + c.longitude + '&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,weather_code&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=auto&forecast_days=8').then(function(d) { if (!d.daily || d.daily.temperature_2m_max[0] == null) throw new Error('forecast'); return d; }); })
+    .catch(function(e) { var a = cities[active]; if (_lastWx && a && hxKey(a) === hxKey(c)) return _lastWx; throw e; }).then(function(w) {
+      var q = w.daily, o = []; for (var i = 0; i < 8 && i < q.time.length; i++) { var t = q.time[i].split('-'), k = q.weather_code[i] || 0; if (q.temperature_2m_max[i] == null) break; o.push({ e: hxE(+t[0], t[1] - 1, +t[2]), h: Math.round(q.temperature_2m_max[i]), l: Math.round(q.temperature_2m_min[i]), p: q.precipitation_sum ? q.precipitation_sum[i] || 0 : 0, s: q.snowfall_sum ? q.snowfall_sum[i] || 0 : b2Kind(k) === 'snow' ? 0.5 : 0, code: k }); } return { d: o, elev: w.elevation == null ? null : w.elevation * 3.281, el: w.elevation || 0 };
+    });
+}
+// The closest days on record within two weeks of today's date, one per year
+function twFind(R, t) {
+  var P = hxP(t.e), o = [], y, k; for (y = R.y0; y < P.y; y++) { var c0 = hxE(y, P.m, Math.min(P.d, hxDim(y, P.m))), best = null; for (k = -14; k <= 14; k++) { var e = c0 + k, r = R.get(e); if (!r || e > t.e - 60) continue;
+    var wet = function(x) { return x.p >= 0.05 || x.s >= 0.3; }, s = Math.abs(r.h - t.h) + Math.abs(r.l - t.l) + (wet(r) !== wet(t) ? 7 : 0) + Math.min(8, Math.abs((r.s || 0) - (t.s || 0)) * 2) + Math.abs(k) * 0.06; if (best && s >= best.score) continue;
+    var W = [r], n = 1, j; for (j = 1; j < 8; j++) { var z = R.get(e + j); W.push(z); if (z) n++; } if (n >= 6) best = { e: e, score: s, W: W, off: Math.max(Math.abs(r.h - t.h), Math.abs(r.l - t.l)), same: wet(r) === wet(t) }; } if (best) o.push(best); }
+  return o.sort(function(a, b) { return a.score - b.score || b.e - a.e; }).slice(0, 5);
+}
+var TW_N = ['', 'The next day', 'Two days later', 'Three days later', 'Four days later', 'Five days later', 'Six days later', 'A week later'], TW_C = ['#ffffff', '#fbbf24', '#f472b6', '#4ade80', '#a78bfa'];
+function twIn(v) { return v < 0.95 ? v.toFixed(1).replace(/^0\.0$/, '0.1') + ' inches' : v.toFixed(1).replace(/\.0$/, '') + (v.toFixed(1) === '1.0' ? ' inch' : ' inches'); }
+function twNext(T) {
+  var i, sn = -1, rn = -1, mn = 0, mx = 0, t = T.W[0], s = ''; for (i = 1; i < 8; i++) { var d = T.W[i]; if (!d) continue; if (sn < 0 && d.s >= 0.5) sn = i; if (rn < 0 && d.p >= 0.1 && d.s < 0.3) rn = i; if (!mn || d.h < T.W[mn].h) mn = i; if (!mx || d.h > T.W[mx].h) mx = i; }
+  s = sn > 0 ? TW_N[sn] + ' it snowed ' + twIn(T.W[sn].s) + '.' : rn > 0 ? TW_N[rn] + ' it rained.' : 'It stayed dry all week.'; if (!mn) return s;
+  if (sn > 0 && sn === mn && t.h - T.W[mn].h >= 10) return s.slice(0, -1) + ' and only reached ' + hxT(T.W[mn].h) + '.';
+  return s + (t.h - T.W[mn].h >= 10 ? ' ' + TW_N[mn] + ' it only reached ' + hxT(T.W[mn].h) + '.' : T.W[mx].h - t.h >= 8 ? ' ' + TW_N[mx] + ' it hit ' + hxT(T.W[mx].h) + '.' : ' Highs stayed between ' + hxT(T.W[mn].h) + ' and ' + hxT(T.W[mx].h) + '.');
+}
+function twDate(e) { var p = hxP(e); return HX_MON[p.m] + ' ' + p.d + ', ' + p.y; }
+function twSky(d) { return d.s >= 0.3 ? twIn(d.s) + ' of snow' : d.p >= 0.05 ? d.p.toFixed(2) + ' inches of rain' : 'Dry'; }
+
+var tw = pgMake('tw', 'twin-page', function(c, live) {
+  return twWeek(c).then(function(F) {
+    if (!live()) return; tw.say('<div class="spin"></div>Searching every year on record. The first time takes a few seconds.');
+    return twRecord(c, F.elev).then(function(R) { if (!live()) return; var T = twFind(R, F.d[0]); if (!T.length) { var e = new Error('none'); e.say = 'We couldn’t find enough weather history near ' + b2Esc(c.name) + '.'; throw e; } tw.F = F; tw.R = R; tw.T = T; tw.k = 0; twDraw(); tw.body.scrollTop = 0; twHead(); });
+  });
+}, 'Looking up today');
+function openTwin(c) { tw.F = null; tw.open(c); }
+function closeTwin() { tw.close(); }
+function twHead() { var s = hxEl('tw-sky'), on = !!(s && tw.top && tw.body.scrollTop < s.offsetHeight - 40); tw.page.classList.toggle('sky', on); hxEl('tw-head').style.background = on ? tw.top : ''; if (tw.page.classList.contains('open')) oxTheme(on ? tw.top : getComputedStyle(tw.page).backgroundColor); }
+function twDraw() {
+  var F = tw.F, T = tw.T, R = tw.R, n = T.length, t = F.d[0], big, sub = '', cnt = function(f) { return T.filter(f).length; }, k, best = null, wd = function(i) { return B2_DAYS[hxP(t.e + i).w]; };
+  for (k = 2; k < 7; k++) [-1, 1].forEach(function(s) { var c = cnt(function(x) { return x.W[k] && (x.W[k].h - x.W[0].h) * s >= 10; }); if (c >= Math.ceil(n * 0.7) && (!best || c > best.c)) best = { c: c, k: k, s: s }; });
+  var sn = cnt(function(x) { return x.W.slice(1).some(function(d) { return d && d.s >= 0.3; }); }), rn = cnt(function(x) { return x.W.slice(1).some(function(d) { return d && d.p >= 0.1 && d.s < 0.3; }); }), all = function(c) { return c === n ? 'All ' + n : c + ' of ' + n; };
+  big = best ? all(best.c) + ' twins turned ' + (best.s < 0 ? 'colder' : 'warmer') + ' by ' + wd(best.k) : sn >= 3 ? all(sn) + ' twins had snow within the week' : 'The twins went their own ways';
+  sub = (sn ? (sn === n ? 'All of them' : ['', 'One', 'Two', 'Three', 'Four'][sn]) + ' had snow within the week.' : rn ? (rn === n ? 'All of them' : ['', 'One', 'Two', 'Three', 'Four'][rn]) + ' had rain within the week.' : 'None had rain or snow in the week after.');
+  if (!best && sn >= 3) sub = '';
+  tw.body.innerHTML = '<div id="tw-sky"></div><div class="ox-in"><h4 class="hx-h" style="margin-top:4px">What happened next</h4><p class="hx-sub" id="tw-nx"></p><div id="tw-wk"></div><h3 class="hx-big" style="margin-top:34px">' + big + '</h3><p class="hx-sub">The ' + n + ' days most like today, and how each week played out. ' + sub + '</p><div class="hx-read" id="tw-r"></div><div id="tw-ch"></div><h4 class="hx-h" style="margin-bottom:8px">Your ' + n + ' twins</h4><div id="tw-l"></div><p class="hx-note">This is a look back, not a forecast. ' + (R.nm ? 'Records: ' + b2Esc(R.nm) + ' weather station, ' + Math.round(R.mi) + ' miles away, since ' + R.y0 + '.' : 'Records: Open-Meteo history since ' + R.y0 + '.') + ' It compares high, low, rain and snow for the two weeks either side of today’s date. This week’s forecast: Open-Meteo.</p></div>';
+  twTop(); twPaths();
+}
+// Today above, its twin reflected below
+function twTop() {
+  var el = hxEl('tw-sky'), t = tw.F.d[0], T = tw.T[tw.k], d = T.W[0], W = Math.max(280, Math.min(560, el.clientWidth || 448)), f = W / 448, h1 = 244, h2 = 228, H = h1 + h2, L = b2Land(tw.city, tw.F.el), o = '', back = _b2Sun, c, id = function(x) { return Math.min(x, W - 12); };
+  _b2Sun = [[Date.UTC(2027, 0, 1, 7), Date.UTC(2027, 0, 1, 17)]]; try { c = b2SkyColors(Date.UTC(2027, 0, 1, 14), t.code); } finally { _b2Sun = back; } tw.top = c.top;
+  var kind = b2Kind(t.code), tk = d.s >= 0.3 ? 'snow' : d.p >= 0.05 ? 'rain' : 'sun', sunny = kind === 'sun' || kind === 'part', sc = f * 0.85, land = function(a, b, s) { return '<path d="' + L.far + '" fill="' + a + '"/>' + (L.snow ? '<path d="' + L.snow + '" fill="' + s + '" opacity="0.85"/>' : '') + '<path d="M0 309C40 299 76 306 112 300C160 293 196 307 244 301C300 294 350 306 448 298V340H0Z" fill="' + b + '"/>' + (L.mill ? '<path d="' + L.mill + '" fill="none" stroke="' + b + '" stroke-width="2.5" stroke-linecap="round"/>' : ''); };
+  var fall = function(k, y0, y1, s) { var x = '', i; for (i = 0; i < 46; i++) { var a = b2Rnd(i + s) * W, y = y0 + b2Rnd(i + s + 60) * (y1 - y0); x += k === 'snow' ? '<circle cx="' + a.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (1 + b2Rnd(i + 9) * 1.3).toFixed(1) + '" fill="#fff" opacity="0.75"/>' : '<path d="M' + a.toFixed(1) + ' ' + y.toFixed(1) + 'l-3 10" stroke="#d5e6f5" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>'; } return x; };
+  o = '<defs><linearGradient id="twa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c.top + '"/><stop offset="1" stop-color="' + c.low + '"/></linearGradient><linearGradient id="twb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3b2f2a"/><stop offset="1" stop-color="' + (tk === 'sun' ? '#c9a983' : '#9c8a78') + '"/></linearGradient><radialGradient id="twc"><stop offset="0" stop-color="#fff6dc" stop-opacity="0.95"/><stop offset="0.25" stop-color="#ffe3a0" stop-opacity="0.5"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient><radialGradient id="twd"><stop offset="0" stop-color="#eef3f7"/><stop offset="1" stop-color="#eef3f7" stop-opacity="0"/></radialGradient></defs><rect width="' + W + '" height="' + h1 + '" fill="url(#twa)"/><rect y="' + h1 + '" width="' + W + '" height="' + h2 + '" fill="url(#twb)"/>';
+  var sun = function(y, op) { return '<g opacity="' + op + '"><circle cx="' + W * 0.76 + '" cy="' + y + '" r="44" fill="url(#twc)"/><circle cx="' + W * 0.76 + '" cy="' + y + '" r="10" fill="#fff8e6"/></g>'; }; if (sunny) o += sun(h1 - 82, 1); if (kind !== 'sun') o += '<ellipse cx="' + W * 0.2 + '" cy="' + (h1 - 86) + '" rx="' + W * 0.42 + '" ry="17" fill="url(#twd)" opacity="0.6"/><ellipse cx="' + W * 0.78 + '" cy="' + (h1 - 74) + '" rx="' + W * 0.45 + '" ry="18" fill="url(#twd)" opacity="0.6"/>'; if (tk === 'sun') o += sun(h1 + 82, 0.65);
+  o += '<g transform="translate(0 ' + (h1 - 322 * sc).toFixed(1) + ') scale(' + f.toFixed(4) + ' ' + sc.toFixed(4) + ')">' + land(L.c, '#1c2a36', '#e6eef5') + '</g><g transform="translate(0 ' + (h1 + 322 * sc).toFixed(1) + ') scale(' + f.toFixed(4) + ' ' + (-sc).toFixed(4) + ')">' + land('#7d6550', '#3d2f26', '#f1e2cb') + '</g>';
+  if (kind === 'snow' || kind === 'rain' || kind === 'storm') o += fall(kind === 'snow' ? 'snow' : 'rain', 100, h1 - 30, 5); if (tk !== 'sun') o += fall(tk, h1 + 34, H - 96, 300);
+  var ht = hxT(t.h), hd = hxT(d.h), x1 = 30 + oxWide(ht, 66, 700), x2 = 30 + oxWide(hd, 66, 700), dy = Math.round((t.e - T.e) / 365.25), m = T.off === 0 && T.same ? 'Exact match' : T.off <= 4 ? 'Within ' + T.off + '°' : 'The closest yet', tag = m + ', ' + dy + ' year' + (dy === 1 ? '' : 's') + ' apart', tw1 = oxWide(tag, 15.5, 700) + 34;
+  o += hxTx(16, 30, 'Today', { s: 19, w: 700, c: '#fff' }) + hxTx(14, 92, ht, { s: 66, w: 700, c: '#fff' }) + hxTx(x1, 66, 'Low ' + hxT(t.l), { s: 16, c: '#fff' }) + hxTx(x1, 87, WMO_DESC(t.code) + (t.p >= 0.05 || t.s >= 0.3 ? ', ' + (t.s >= 0.3 ? twIn(t.s) : t.p.toFixed(2) + ' inches') : ''), { s: 16, c: '#fff' });
+  o += '<rect x="' + ((W - tw1) / 2).toFixed(1) + '" y="' + (h1 - 19) + '" width="' + tw1.toFixed(1) + '" height="38" rx="19" fill="#0b0e14"/>' + hxTx(W / 2, h1 + 5.5, tag, { s: 15.5, w: 700, a: 'middle', c: '#fff' });
+  o += hxTx(14, H - 46, hd, { s: 66, w: 700, c: '#fff' }) + hxTx(x2, H - 72, 'Low ' + hxT(d.l), { s: 16, c: '#fff' }) + hxTx(x2, H - 51, twSky(d), { s: 16, c: '#fff' }) + hxTx(16, H - 15, twDate(T.e), { s: 19, w: 700, c: '#fff' });
+  el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Today, ' + ht + ' and ' + hxT(t.l) + '. Twin: ' + twDate(T.e) + ', ' + hd + ' and ' + hxT(d.l) + '. ' + tag + '">' + o + '</svg>';
+  hxEl('tw-nx').textContent = twNext(T);
+  var mn = Infinity, mx = -Infinity; T.W.forEach(function(d) { if (d) { mn = Math.min(mn, d.l); mx = Math.max(mx, d.h); } }); var Y = function(v) { return 118 - (v - mn) / Math.max(12, mx - mn) * 92; }, s = '', wet = T.W.some(function(d) { return d && (d.s >= 0.1 || d.p >= 0.05); });
+  T.W.forEach(function(d, i) { var x = 26 + i * 52, p = hxP(T.e + i); s += hxTx(x, wet ? 196 : 158, i && p.d !== 1 ? p.d : HX_M3[p.m] + ' ' + p.d, { a: 'middle', s: 14, c: i ? '#c4c7d8' : '#fff' }); if (!d) { s += hxTx(x, 80, '–', { a: 'middle', s: 15 }); return; } s += hxBox(x - 7, Y(d.h), 14, Math.max(8, Y(d.l) - Y(d.h)), b2T(d.h), 7) + hxTx(x, Y(d.h) - 7, hxT(d.h), { a: 'middle', s: 15.5, w: 700, c: '#fff' }) + hxTx(x, Math.max(Y(d.h) + 8, Y(d.l)) + 17, hxT(d.l), { a: 'middle', s: 14, w: 500 }); var sn = d.s >= 0.1; if (sn || d.p >= 0.05) s += '<g transform="translate(' + (x - 10) + ' 143)">' + b2Icon(sn ? 'snow' : 'rain', 20, '#9cc6fd') + '</g>' + hxTx(x, 177, (sn ? d.s.toFixed(1) : d.p.toFixed(2)) + ' in', { a: 'middle', s: 13, c: '#9cc6fd' }); });
+  hxEl('tw-wk').innerHTML = hxSvg('tw-wks', wet ? 202 : 164, s, 'The week after ' + twDate(T.e)); hxEl('tw-wks').style.cursor = 'default';
+}
+function twPaths() {
+  var F = tw.F.d, T = tw.T, mn = Infinity, mx = -Infinity, o = '', i, t = F[0]; T.forEach(function(x) { x.W.forEach(function(d) { if (d) { mn = Math.min(mn, d.h); mx = Math.max(mx, d.h); } }); }); F.forEach(function(d) { mn = Math.min(mn, d.h); mx = Math.max(mx, d.h); }); mn -= 4; mx += 4;
+  var X = function(i) { return 30 + (i + 0.5) * 386 / 8; }, Y = function(v) { return 208 - (v - mn) / (mx - mn) * 192; }, st = mx - mn > 50 ? 20 : 10; for (i = Math.ceil(mn / st) * st; i <= mx; i += st) o += hxLine(30, Y(i), 416, Y(i), '#fff', 1, ' stroke-opacity="0.13"') + hxTx(24, Y(i) + 5, hxT(i).replace('°', ''), { a: 'end', s: 13.5, w: 500 });
+  if (mn < 32 && mx > 32) o += hxLine(30, Y(32), 416, Y(32), '#98c3fb', 1, ' stroke-opacity="0.65" stroke-dasharray="3 5"') + hxTx(414, Y(32) - 5, 'Freezing', { a: 'end', s: 13, c: '#98c3fb' });
+  o += '<rect class="hx-hl" x="30" y="6" width="' + (386 / 8).toFixed(2) + '" height="206" rx="4" fill="#fff" fill-opacity="0"/>';
+  var path = function(W) { var d = '', on = false; W.forEach(function(v, i) { if (!v) { on = false; return; } d += (on ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v.h).toFixed(1); on = true; }); return d; }, ord = T.map(function(x, i) { return i; }).filter(function(i) { return i !== tw.k; }).reverse().concat([tw.k]);
+  ord.forEach(function(k) { var x = T[k], on = k === tw.k; o += '<path d="' + path(x.W) + '" fill="none" stroke="' + TW_C[k] + '" stroke-width="' + (on ? 4 : 2.2) + '" stroke-opacity="' + (on ? 1 : 0.7) + '" stroke-linejoin="round" stroke-linecap="round"/>'; x.W.forEach(function(d, i) { if (i && d && d.s >= 0.3) o += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(d.h).toFixed(1) + '" r="9.5" fill="#0b0e14" stroke="' + TW_C[k] + '" stroke-width="2"/><g transform="translate(' + (X(i) - 6.5).toFixed(1) + ' ' + (Y(d.h) - 6.5).toFixed(1) + ')">' + b2Icon('snow', 13, '#fff') + '</g>'; }); });
+  o += '<path d="' + path(F) + '" fill="none" stroke="#68a7fa" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="' + X(0) + '" cy="' + Y(t.h).toFixed(1) + '" r="6.5" fill="#68a7fa" stroke="#000" stroke-width="2"/>'; for (i = 0; i < 8; i++) o += hxTx(X(i), 232, i ? B2_DAYS[hxP(t.e + i).w].slice(0, 3) : 'Today', { a: 'middle', s: 14, c: i ? '#c4c7d8' : '#fff' });
+  hxEl('tw-ch').innerHTML = hxSvg('tw-p', 238, o, 'Highs for the week after each twin, and this week’s forecast') + '<div class="hx-key"><span><i style="background:#68a7fa"></i>This week’s forecast</span><span>' + 'Snowflake: a day it snowed</span></div>';
+  var ro = hxEl('tw-r'), idle = function() { ro.innerHTML = '<span>Slide across to compare each day.</span>'; }; idle(); var hl = hxEl('tw-p').querySelector('.hx-hl');
+  b2Wire(hxEl('tw-p'), 416, function(x) { var i = Math.max(0, Math.min(7, Math.floor((x - 30) / (386 / 8)))), v = T.map(function(x) { return x.W[i] && x.W[i].h; }).filter(function(v) { return v != null; }); hl.setAttribute('x', 30 + i * 386 / 8); hl.setAttribute('fill-opacity', 0.13); ro.innerHTML = '<strong>' + (i ? B2_DAYS[hxP(t.e + i).w] : 'Today') + '</strong>' + (F[i] ? '<span style="color:#8fbefb">Forecast ' + hxT(F[i].h) + '</span>' : '') + '<span>Twins ' + hxT(Math.min.apply(null, v)) + ' to ' + hxT(Math.max.apply(null, v)) + '</span>'; }, function() { hl.setAttribute('fill-opacity', 0); idle(); });
+  hxEl('tw-l').innerHTML = T.map(function(x, k) { var d = x.W[0], sn = 0, lo = 999; x.W.forEach(function(v, i) { if (v && i) { sn += v.s >= 0.1 ? v.s : 0; lo = Math.min(lo, v.h); } }); return '<button type="button" class="tw-row" data-tk="' + k + '" aria-pressed="' + (k === tw.k) + '"><i style="background:' + TW_C[k] + '"></i><b>' + twDate(x.e) + '</b><b>' + hxT(d.h) + ' / ' + hxT(d.l) + '</b><span>Coldest day after: ' + hxT(lo) + '. ' + (sn ? 'Snow: ' + sn.toFixed(1) + ' in' : 'No snow') + '</span><em>' + (x.off === 0 && x.same ? 'Exact match' : '') + '</em></button>'; }).join('');
+}
+tw.body.addEventListener('scroll', function() { if (tw.F) twHead(); }, { passive: true });
+tw.body.addEventListener('click', function(e) { var t = e.target.closest('[data-tk]'); if (!t) return; tw.k = +t.getAttribute('data-tk'); twTop(); twPaths(); try { tw.body.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (x) { tw.body.scrollTop = 0; } });
+window.addEventListener('resize', function() { clearTimeout(tw.rz); tw.rz = setTimeout(function() { if (tw.F && hxEl('tw-sky') && tw.page.classList.contains('open')) twTop(); }, 150); });
+
+// ── Report card ──
+function gcActual(c) {
+  var n0 = acIso(-32), n1 = acIso(-1); if (!sxUS(c.latitude, c.longitude)) return Promise.resolve(null);
+  return acNear(c).then(function(S) {
+    // Airports measure midnight to midnight, the same way a forecast day runs
+    S = S.filter(function(s) { return s.air && s.mi < 35; }).sort(function(a, b) { return a.mi - b.mi; }).slice(0, 3);
+    var go = function(i) { if (i >= S.length) return null; return acGet('StnData', { sid: S[i].air, sdate: n0, edate: n1, elems: ['maxt', 'mint', 'pcpn'] }).then(function(d) { var o = { nm: S[i].name, mi: S[i].mi, d: {} }, n = 0; (d.data || []).forEach(function(r) { var h = acNum(r[1]), l = acNum(r[2]); if (h != null && l != null) n++; o.d[r[0]] = { h: h, l: l, p: acNum(r[3]) }; }); if (n < 12) throw new Error('gaps'); return o; }).catch(function() { return go(i + 1); }); }; return go(0);
+  }).catch(function() { return null; });
+}
+function gcSaid(c) {
+  return sxMemo('PR' + hxKey(c), 60, function() { return sxJ('https://previous-runs-api.open-meteo.com/v1/forecast?latitude=' + c.latitude + '&longitude=' + c.longitude + '&hourly=temperature_2m,temperature_2m_previous_day1,temperature_2m_previous_day3,temperature_2m_previous_day5,precipitation,precipitation_previous_day1&past_days=31&forecast_days=1&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=auto').then(function(d) {
+    if (!d.hourly || !d.hourly.time) throw new Error('runs'); var q = d.hourly, o = {}, today = q.time[q.time.length - 1].slice(0, 10), add = function(k, a, sum) { if (!a) return; var D = {}; q.time.forEach(function(t, i) { if (a[i] == null) return; var x = t.slice(0, 10), z = D[x] = D[x] || { n: 0, h: -999, l: 999, s: 0 }; z.n++; z.h = Math.max(z.h, a[i]); z.l = Math.min(z.l, a[i]); z.s += a[i]; }); Object.keys(D).forEach(function(x) { if (D[x].n < 21 || x === today) return; o[x] = o[x] || {}; o[x][k] = sum ? D[x].s : D[x]; }); };
+    add('a', q.temperature_2m); add('d1', q.temperature_2m_previous_day1); add('d3', q.temperature_2m_previous_day3); add('d5', q.temperature_2m_previous_day5); add('pa', q.precipitation, 1); add('p1', q.precipitation_previous_day1, 1); return o;
+  }); });
+}
+function gcGrade(m) { return m < 1 ? 'A+' : m < 1.6 ? 'A' : m < 2 ? 'A−' : m < 2.4 ? 'B+' : m < 3 ? 'B' : m < 3.6 ? 'B−' : m < 4.2 ? 'C+' : m < 5 ? 'C' : m < 5.7 ? 'C−' : m < 7 ? 'D' : 'F'; }
+function gcPct(p) { return p >= 0.97 ? 'A+' : p >= 0.93 ? 'A' : p >= 0.9 ? 'A−' : p >= 0.87 ? 'B+' : p >= 0.83 ? 'B' : p >= 0.8 ? 'B−' : p >= 0.75 ? 'C+' : p >= 0.7 ? 'C' : p >= 0.6 ? 'D' : 'F'; }
+function gcDeg(v) { v = Math.abs(v).toFixed(1).replace(/\.0$/, ''); return v + '°'; }
+function gcCol(v) { v = Math.abs(v); return v <= 2 ? '#4ade80' : v <= 4 ? '#fde047' : '#fb923c'; }
+function gcSign(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '°'; }
+var gc = pgMake('gc', 'grade-page', function(c, live) {
+  return Promise.all([gcSaid(c), gcActual(c), twWeek(c).catch(function() { return null; })]).then(function(r) {
+    if (!live()) return; var P = r[0], A = r[1], D = Object.keys(P).sort().map(function(x) { var p = P[x], a = A ? A.d[x] : p.a ? { h: Math.round(p.a.h), l: Math.round(p.a.l), p: p.pa } : null; return a && a.h != null && p.d1 ? { x: x, h: a.h, l: a.l, p: a.p, f: Math.round(p.d1.h), fl: Math.round(p.d1.l), f3: p.d3 ? Math.round(p.d3.h) : null, f5: p.d5 ? Math.round(p.d5.h) : null, fp: p.p1 == null ? null : p.p1 } : null; }).filter(Boolean).slice(-30);
+    if (D.length < 10) { var e = new Error('few'); e.say = 'There aren’t enough graded days for ' + b2Esc(c.name) + ' yet. Try again tomorrow.'; throw e; } gc.D = D; gc.A = A; gc.F = r[2]; gcDraw(c);
+  });
+}, 'Grading the forecast');
+function openGrade(c) { gc.open(c); }
+function closeGrade() { gc.close(); }
+function gcDay(x) { var p = x.split('-'); return HX_MON[p[1] - 1] + ' ' + (+p[2]); }
+function gcDraw(c) {
+  var D = gc.D, n = D.length, nm = b2Esc(c.name), ms = function(k, a) { return D.filter(function(d) { return d[k] != null && d[a || 'h'] != null; }).map(function(d) { return d[k] - d[a || 'h']; }); }, mae = function(a) { return hxMean(a.map(Math.abs)); }, m1 = ms('f'), ml = ms('fl', 'l'), m3 = ms('f3'), m5 = ms('f5'), rows = [['Tomorrow’s high', m1], ['Tonight’s low', ml], ['High 3 days out', m3], ['High 5 days out', m5]].filter(function(r) { return r[1].length >= 8; }), h, i;
+  h = '<div class="ox-in"><div class="gc-card"><div><h3>' + nm + '’s forecast</h3><span class="d">Last ' + n + ' days</span></div>' + rows.map(function(r) { var m = mae(r[1]); return '<div><p style="margin:0"><b>' + r[0] + '</b><span>Off by ' + gcDeg(m) + ' on average</span></p><em>' + gcGrade(m) + '</em></div>'; }).join('');
+  var wet = D.filter(function(d) { return d.p != null && d.fp != null && (d.p === 0 || d.p >= 0.01) && (d.fp < 0.005 || d.fp >= 0.02); }), ok = wet.filter(function(d) { return (d.p > 0) === (d.fp >= 0.02); }).length, was = wet.filter(function(d) { return d.p > 0; }).length; if (wet.length >= 10) h += '<div><p style="margin:0"><b>Rain or snow, yes or no</b><span>Right on ' + ok + ' of ' + wet.length + ' days' + (was ? '' : '. Every day was dry') + '</span></p><em>' + gcPct(ok / wet.length) + '</em></div>';
+  // Trimmed average, so one wild day doesn't set the correction
+  var so = m1.slice().sort(function(a, b) { return a - b; }), cut = Math.max(1, Math.round(n * 0.1)), bias = hxMean(so.slice(cut, n - cut)), side = m1.filter(function(v) { return v * bias > 0; }).length / n, in3 = m1.filter(function(v) { return Math.abs(v) <= 3; }).length, wi = 0; D.forEach(function(d, i) { if (Math.abs(d.f - d.h) >= Math.abs(D[wi].f - D[wi].h)) wi = i; });
+  h += '<div><b>Teacher’s notes</b><p>' + (Math.abs(bias) < 0.5 ? 'Doesn’t lean warm or cool.' : (Math.abs(bias) < 1.5 ? 'Runs a little too ' : 'Runs too ') + (bias < 0 ? 'cool' : 'warm') + ', by about ' + gcDeg(bias) + '.') + ' Within 3° on ' + in3 + ' of ' + n + ' days.</p><p>Worst miss: ' + gcDay(D[wi].x) + '. It said ' + hxT(D[wi].f) + ' and the high was ' + hxT(D[wi].h) + '.</p></div></div>';
+  var F = gc.F && gc.F.d[1], fix = Math.abs(bias) >= 1.5 && side >= 0.65; if (F) { var call = Math.round(F.h - (fix ? bias : 0)), at = function(q) { return so[Math.max(0, Math.min(n - 1, Math.round(q * (n - 1))))]; }, a = Math.round(F.h - at(0.9)), b = Math.round(F.h - at(0.1)); a = Math.min(a, call); b = Math.max(b, call); h += '<h4 class="hx-h">' + (fix ? 'Our call for tomorrow' : 'Tomorrow') + '</h4><div class="gc-call"><b>' + hxT(call) + '</b><p><strong>Most likely ' + (a === b ? hxT(a) : hxT(a) + ' to ' + hxT(b)) + '</strong>' + (fix ? 'The forecast says ' + hxT(F.h) + ', but it’s been running too ' + (bias < 0 ? 'cool' : 'warm') + ' here, so we moved it ' + Math.abs(call - Math.round(F.h)) + '°.' : 'Straight from the forecast. It’s been close enough here that we wouldn’t change it.') + '</p></div>'; }
+  h += '<h4 class="hx-h">How the misses fall</h4><p class="hx-sub">Each dot is a day. The middle is a perfect call.</p><div id="gc-dots"></div><h4 class="hx-h">How much to trust it</h4>' + [['Tomorrow', m1], ['3 days out', m3], ['5 days out', m5]].filter(function(r) { return r[1].length >= 8; }).map(function(r) { var k = r[1].filter(function(v) { return Math.abs(v) <= 3; }).length, t = r[1].length, s = ''; for (i = 0; i < t; i++) s += '<rect x="' + (i + 0.07) + '" width="0.86" height="1" fill="' + (i < k ? '#4ade80' : '#fff') + '"' + (i < k ? '' : ' fill-opacity="0.15"') + '/>'; return '<div class="gc-t"><div>' + r[0] + '<span>within 3° on ' + k + ' of ' + t + ' days</span></div><svg viewBox="0 0 ' + t + ' 1" preserveAspectRatio="none" aria-hidden="true">' + s + '</svg></div>'; }).join('');
+  h += '<h4 class="hx-h">Day by day</h4><p class="hx-sub">How far off the day-before forecast was.</p><div class="hx-read" id="gc-r"></div><div id="gc-bars"></div><p class="hx-note">' + (gc.A ? 'Graded against the ' + b2Esc(gc.A.nm) + ' weather station, ' + Math.round(gc.A.mi) + ' miles away.' : 'There’s no airport weather station to grade against here, so this compares earlier forecasts with the latest model’s picture of each day.') + ' Forecasts: Open-Meteo, the same source this app uses.</p></div>';
+  gc.body.innerHTML = h; gc.body.scrollTop = 0;
+  // Dots
+  var lim = 5; m1.forEach(function(v) { lim = Math.max(lim, Math.min(12, Math.abs(v))); }); var X = function(v) { return 208 + Math.max(-lim, Math.min(lim, v)) / lim * 190; }, cnt = {}, top = 0; m1.forEach(function(v) { v = Math.max(-lim, Math.min(lim, v)); cnt[v] = (cnt[v] || 0) + 1; top = Math.max(top, cnt[v]); }); var r = Math.min(9, 190 / lim / 2 - 0.7), st = Math.min(r * 2 + 1.6, 130 / top), y0 = 30 + top * st, o = hxLine(208, 22, 208, y0 + 4, '#fff', 1, ' stroke-opacity="0.5" stroke-dasharray="3 5"') + hxTx(208, 15, 'Spot on', { a: 'middle', s: 14.5, w: 700, c: '#fff' });
+  Object.keys(cnt).forEach(function(v) { for (var j = 0; j < cnt[v]; j++) o += '<circle cx="' + X(+v).toFixed(1) + '" cy="' + (y0 - r - j * st).toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + gcCol(+v) + '"/>'; }); o += hxLine(8, y0 + 4, 408, y0 + 4, '#fff', 1, ' stroke-opacity="0.5"'); var tk = lim > 7 ? [-9, -6, -3, 3, 6, 9] : [-5, -3, 3, 5]; tk.filter(function(v) { return Math.abs(v) <= lim; }).forEach(function(v) { o += hxTx(X(v), y0 + 23, gcSign(v), { a: 'middle', s: 14, w: 500 }); }); o += hxTx(8, y0 + 44, 'Forecast too cool', { s: 14 }) + hxTx(408, y0 + 44, 'Forecast too warm', { a: 'end', s: 14 });
+  hxEl('gc-dots').innerHTML = hxSvg('gc-d', Math.round(y0 + 50), o, 'How far off each day’s forecast was'); hxEl('gc-d').style.cursor = 'default';
+  // Bars
+  var w = 416 / n, mx = 4; m1.forEach(function(v) { mx = Math.max(mx, Math.abs(v)); }); var up = Math.max(3, Math.max.apply(null, m1)), dn = Math.max(3, -Math.min.apply(null, m1)), z = 130 / (up + dn), yy = 18 + up * z; o = hxHl(w, 172); D.forEach(function(d, i) { var v = d.f - d.h, q = Math.max(2.5, Math.abs(v) * z); o += hxBox(i * w + 1.5, v >= 0 ? yy - q : yy, w - 3, q, gcCol(v), 2); }); o += hxLine(0, yy, 416, yy, '#fff', 1, ' stroke-opacity="0.5"') + hxTx(0, 12, 'Too warm', { s: 13.5 }) + hxTx(0, yy + dn * z + 16, 'Too cool', { s: 13.5 });
+  for (i = 0; i < n; i += Math.ceil(n / 5)) { var pt = D[i].x.split('-'); o += hxTx(Math.max(0, i * w), 190, HX_M3[pt[1] - 1] + ' ' + (+pt[2]), { s: 13.5, w: 500 }); }
+  hxEl('gc-bars').innerHTML = hxSvg('gc-b', 196, o, 'Each day’s miss'); hxCols('gc-b', n, function(i) { var d = D[i], v = d.f - d.h; hxEl('gc-r').innerHTML = '<strong>' + gcDay(d.x) + '</strong><span>said ' + hxT(d.f) + ', got ' + hxT(d.h) + '</span><span style="color:' + gcCol(v) + '">' + (v ? Math.abs(v) + '° too ' + (v > 0 ? 'warm' : 'cool') : 'Spot on') + '</span>'; }, n - 1);
+}
 
 // Save a table as a file
 function downloadCSV(rows, filename) {
