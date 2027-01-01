@@ -2393,18 +2393,18 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 #aqi-map, #smoke-map, #rx-map { background: #15181f !important; }
 
 /* ═══════════ STORMS 2027 ═══════════ */
-#storm-page { position: fixed; inset: 0; z-index: 210; display: flex; flex-direction: column; background: var(--bg); color: var(--text); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(14px); transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; font-family: var(--sans); font-variant-numeric: tabular-nums; }
-#storm-page.open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity 0.2s, transform 0.2s; }
-@media (prefers-reduced-motion: reduce) { #storm-page, #storm-page.open { transition: none; transform: none; } }
+:is(#storm-page, #air-page) { position: fixed; inset: 0; z-index: 210; display: flex; flex-direction: column; background: var(--bg); color: var(--text); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(14px); transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+:is(#storm-page, #air-page).open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity 0.2s, transform 0.2s; }
+@media (prefers-reduced-motion: reduce) { :is(#storm-page, #air-page), :is(#storm-page, #air-page).open { transition: none; transform: none; } }
 .sx-head { flex: none; width: 100%; max-width: 560px; margin: 0 auto; box-sizing: border-box; padding: env(safe-area-inset-top, 0px) 16px 0; }
-#storm-page .hx-head { display: flex; flex-direction: row; align-items: center; justify-content: space-between; height: 52px; margin: 0 -10px 0 0; padding: 0; border: 0; }
-#storm-page .hx-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-#sx-search { padding-top: 12px; }
-#sx-search .search-in { font-family: var(--sans); font-size: 16px; }
-#sx-found .hcr-item { font-size: 16px; padding: 10px 4px; cursor: pointer; }
-#sx-body { flex: 1; min-height: 0; overflow-y: auto; }
+:is(#storm-page, #air-page) .hx-head { display: flex; flex-direction: row; align-items: center; justify-content: space-between; height: 52px; margin: 0 -10px 0 0; padding: 0; border: 0; }
+:is(#storm-page, #air-page) .hx-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:is(#sx-search, #ax-search) { padding-top: 12px; }
+:is(#sx-search, #ax-search) .search-in { font-family: var(--sans); font-size: 16px; }
+:is(#sx-found, #ax-found) .hcr-item { font-size: 16px; padding: 10px 4px; cursor: pointer; }
+:is(#sx-body, #ax-body) { flex: 1; min-height: 0; overflow-y: auto; }
 .sx-in { max-width: 560px; margin: 0 auto; padding: 4px 16px calc(40px + env(safe-area-inset-bottom, 0px)); }
-#sx-body .b2-btn { width: 100%; margin-top: 16px; }
+:is(#sx-body, #ax-body) .b2-btn { width: 100%; margin-top: 16px; }
 .sx-odds { display: grid; grid-template-columns: 74px minmax(0, 1fr) 76px; align-items: center; gap: 0 10px; margin-top: 8px; font-size: 16px; font-weight: 600; min-height: 30px; }
 .sx-odds i { display: block; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.1); overflow: hidden; }
 .sx-odds u { display: block; height: 12px; border-radius: 6px; text-decoration: none; }
@@ -2427,10 +2427,10 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 .sx-row span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.38; color: rgba(255,255,255,0.78); }
 .sx-at { display: block; width: 100%; min-height: 48px; margin-top: 10px; padding: 8px 14px; border: 1px solid #fbbf24; border-radius: 10px; background: none; color: #ffd873; font-family: var(--sans); font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; }
 .sx-at span { display: block; font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.8); }
-#sx-mapbox { flex: 1; min-height: 0; position: relative; margin-top: 12px; }
-#sx-mapbox[hidden], #sx-body[hidden] { display: none; }
-#sx-map { position: absolute; inset: 0; z-index: 0; background: #15181f !important; }
-#sx-map .leaflet-control-container { display: none; }
+:is(#sx-mapbox, #ax-mapbox) { flex: 1; min-height: 0; position: relative; margin-top: 12px; }
+:is(#sx-mapbox, #ax-mapbox)[hidden], :is(#sx-body, #ax-body)[hidden] { display: none; }
+:is(#sx-map, #ax-map) { position: absolute; inset: 0; z-index: 0; background: #15181f !important; }
+:is(#sx-map, #ax-map) .leaflet-control-container { display: none; }
 .sx-mtop, .sx-mbot { position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none; }
 .sx-mtop > *, .sx-mbot > * { pointer-events: auto; }
 .sx-mtop { top: 0; }
@@ -2444,14 +2444,43 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 .sx-days button.on { color: #fff; border-bottom-color: #68a7fa; }
 #sx-mkey .hx-seg { margin: 0 0 10px; }
 #sx-mkey p:not(.rx-src) { margin: 0 0 8px; font-size: 15.5px; line-height: 1.35; font-weight: 600; color: #fff; }
-#sx-card { background: rgba(10,13,20,0.96); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 12px 14px; max-width: 560px; margin: 0 auto 8px; position: relative; font-size: 15px; line-height: 1.42; color: rgba(255,255,255,0.9); }
-#sx-card strong { display: block; font-size: 19px; line-height: 1.25; padding-right: 36px; color: #fff; }
-#sx-card .x { position: absolute; right: 2px; top: 2px; }
-#sx-card .sx-at { min-height: 44px; margin-top: 8px; font-size: 15px; }
-#storm-page :focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
-@media (max-height: 620px) { #storm-page .hx-head { height: 46px; } #storm-page .hx-tabs { margin-top: 8px; } #sx-mkey .rx-src { display: none; } }
+:is(#sx-card, #ax-card) { background: rgba(10,13,20,0.96); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 12px 14px; max-width: 560px; margin: 0 auto 8px; position: relative; font-size: 15px; line-height: 1.42; color: rgba(255,255,255,0.9); }
+:is(#sx-card, #ax-card) strong { display: block; font-size: 19px; line-height: 1.25; padding-right: 36px; color: #fff; }
+:is(#sx-card, #ax-card) .x { position: absolute; right: 2px; top: 2px; }
+:is(#sx-card, #ax-card) .sx-at { min-height: 44px; margin-top: 8px; font-size: 15px; }
+:is(#storm-page, #air-page) :focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+@media (max-height: 620px) { :is(#storm-page, #air-page) .hx-head { height: 46px; } :is(#storm-page, #air-page) .hx-tabs { margin-top: 8px; } #sx-mkey .rx-src { display: none; } }
 @media (min-width: 760px) { .sx-mbot { left: auto; width: 460px; } }
 @media (max-height: 520px) and (min-width: 700px) { .sx-mbot { left: auto; right: 0; width: 380px; } .sx-mtop { right: 380px; } .sx-days { border-radius: 0 0 10px 0; } }
+
+/* ═══════════ AIR 2027 ═══════════ (shares the Storms page layout) */
+#air-page .hx-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ax-dial { display: block; width: 100%; max-width: 400px; margin: 4px auto 0; font-family: var(--sans); }
+.ax-src { margin: 2px 0 0; text-align: center; font-size: 15px; line-height: 1.4; color: rgba(255,255,255,0.8); }
+.ax-tip { margin: 16px 0 0; }
+.ax-tip p { margin: 0 0 8px; font-size: 16px; line-height: 1.45; color: rgba(255,255,255,0.88); }
+.ax-tip b { color: #fff; }
+.ax-act { margin: 14px 0 0; padding: 12px 14px; border: 1px solid #fbbf24; border-radius: 10px; color: #ffe2a0; font-size: 16px; line-height: 1.4; }
+.ax-act b { display: block; color: #ffd873; font-size: 17px; }
+.ax-p { display: grid; grid-template-columns: minmax(0, 1fr) 54px; align-items: center; gap: 4px 12px; margin-top: 14px; font-size: 16px; font-weight: 600; }
+.ax-p > b { text-align: right; font-size: 19px; }
+.ax-p i { grid-column: 1 / 3; display: block; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.ax-p u { display: block; height: 10px; border-radius: 5px; }
+.ax-p span { grid-column: 1 / 3; font-size: 14.5px; font-weight: 500; line-height: 1.35; color: rgba(255,255,255,0.74); }
+.ax-c { width: 100%; display: grid; grid-template-columns: 112px minmax(0, 1fr) 40px; align-items: center; gap: 10px; min-height: 46px; border: 0; border-bottom: 1px solid var(--card-border); background: none; color: #fff; font-family: var(--sans); font-size: 16px; font-weight: 600; text-align: left; padding: 0; cursor: pointer; }
+.ax-c i { display: block; height: 12px; border-radius: 6px; }
+.ax-c b { text-align: right; font-size: 18px; }
+.ax-n { display: inline-grid; place-items: center; min-width: 34px; height: 26px; margin-right: 10px; border-radius: 6px; color: #0b0e14; font-size: 15px; font-weight: 700; font-style: normal; vertical-align: 1px; }
+.ax-ico { display: grid; place-items: center; width: 44px; padding: 0; color: #fff; }
+.ax-dot { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #0b0e14; box-sizing: border-box; color: #0b0e14; font: 700 13px var(--sans); }
+#ax-panel .hx-seg { margin: 0; }
+#ax-tb { margin-top: 10px; }
+#ax-play { width: 46px; height: 46px; border: 0; border-radius: 50%; background: #68a7fa; color: #061020; display: grid; place-items: center; cursor: pointer; padding: 0; flex: none; }
+#ax-clock { display: block; font-size: 21px; line-height: 1.15; font-weight: 700; color: #fff; }
+#ax-ago { font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.78); }
+#ax-range { display: block; width: 100%; height: 36px; margin: 4px 0 0; accent-color: #68a7fa; touch-action: none; }
+#ax-key { margin-top: 10px; }
+#ax-key p:not(.rx-src) { margin: 0 0 8px; font-size: 15.5px; line-height: 1.35; font-weight: 600; color: #fff; }
 </style>
 
 <!-- PWA -->
@@ -2569,40 +2598,19 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
     </div></div>
 </div>
 
-<!-- AQI Detail Modal -->
-<div class="overlay" id="aqi-overlay">
-  <div class="modal modal-lg" style="max-width:440px">
-    <div class="modal-head">
-      <h3>🌬️ Air Quality</h3>
-      <button class="modal-close" id="aqi-close">✕</button>
-    </div>
-    <div id="aqi-detail-content"></div>
+<!-- Air -->
+<div id="air-page" role="dialog" aria-label="Air quality">
+  <div class="sx-head">
+    <header class="hx-head"><h2>Air</h2><button class="b2-ib" id="ax-close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="hx-cities" id="ax-cities"></div>
+    <div id="ax-search" hidden><div class="search-row"><input class="search-in" id="ax-in" placeholder="Any city" autocomplete="off" aria-label="Search any city"><button class="search-go" id="ax-go">Search</button></div><div id="ax-found"></div></div>
+    <div class="hx-tabs" id="ax-tabs" role="tablist"></div>
   </div>
-</div>
-
-<!-- Dedicated Air Quality Tab (full page) -->
-<div class="overlay aq-page-overlay" id="airquality-overlay">
-  <div class="aq-page">
-    <div class="aq-page-head">
-      <h3>🌬️ Air Quality</h3>
-      <button class="modal-close" id="airquality-close">✕</button>
-    </div>
-    <div class="aq-tabstrip" id="aq-tabstrip">
-      <button class="aq-tab active" data-aqtab="data">Air Quality</button>
-      <button class="aq-tab" data-aqtab="aqimap">AQI Map</button>
-      <button class="aq-tab" data-aqtab="smokemap">Smoke Map</button>
-    </div>
-    <div class="aq-tabpanes">
-      <div class="aq-tabpane active" id="aq-pane-data">
-        <div id="airquality-content"></div>
-      </div>
-      <div class="aq-tabpane" id="aq-pane-aqimap">
-        <div id="aqimap-content"></div>
-      </div>
-      <div class="aq-tabpane" id="aq-pane-smokemap">
-        <div id="smokemap-content"></div>
-      </div>
-    </div>
+  <div id="ax-body"></div>
+  <div id="ax-mapbox" hidden>
+    <div id="ax-map"></div>
+    <div class="sx-mtop"><div class="rx-tools"><button type="button" class="rx-tog" data-axl="mon" aria-pressed="true">Monitors</button><button type="button" class="rx-tog" data-axl="plume" aria-pressed="false">Smoke seen</button><button type="button" class="rx-tog" data-axl="fire" aria-pressed="false">Fires</button><span></span><button type="button" class="rx-tog ax-ico" id="ax-me" aria-label="Go to my location"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div></div>
+    <div class="sx-mbot"><div id="ax-card" hidden></div><div class="rx-panel" id="ax-panel"><div id="ax-kinds"></div><div id="ax-tb" hidden><div class="rx-time"><button type="button" id="ax-play" aria-label="Play"></button><div><strong id="ax-clock"></strong><span id="ax-ago"></span></div></div><input type="range" id="ax-range" min="0" max="15" step="1" value="0" aria-label="Forecast time"></div><div id="ax-key"></div></div></div>
   </div>
 </div>
 
@@ -3715,173 +3723,7 @@ const uvLbl = u => { if (u==null) return ''; u = Math.round(u); return u<=2?'Low
 // ── AirNow-style AQI gauge (semicircular dial with colored bands + needle) ──
 // Faithful to airnow.gov: 6 bands across a 180° arc, needle at current AQI,
 // value in a circle, big category label, pollutant + observed time below.
-function aqiGaugeSVG(aqi, col, cat, dominant, obsTime, measured) {
-  // AirNow gives each category roughly equal arc space (non-linear AQI scale).
-  // Band upper bounds and their share of the 180° sweep.
-  var bands = [
-    { max:50,  color:'#22c55e' },
-    { max:100, color:'#a3e635' },
-    { max:150, color:'#eab308' },
-    { max:200, color:'#f97316' },
-    { max:300, color:'#ef4444' },
-    { max:500, color:'#a855f7' }
-  ];
-  var W=260, H=170, cx=130, cy=150, rOuter=120, rInner=92;
-  // Angle sweeps left(180°) → right(0°) across the top semicircle.
-  function polar(r, angDeg){ var a=(angDeg)*Math.PI/180; return [cx + r*Math.cos(a), cy - r*Math.sin(a)]; }
-  // Map an AQI value to an angle (180°=left/0 AQI, 0°=right/500 AQI), equal per band.
-  function aqiToAngle(v){
-    var seg = 180/bands.length; // degrees per band
-    var lo=0;
-    for (var i=0;i<bands.length;i++){
-      var hi=bands[i].max;
-      if (v<=hi || i===bands.length-1){
-        var frac=(v-lo)/(hi-lo); if(frac<0)frac=0; if(frac>1)frac=1;
-        return 180 - (i+frac)*seg; // left→right
-      }
-      lo=hi;
-    }
-    return 0;
-  }
-  // Build each colored band as an arc segment.
-  var segDeg = 180/bands.length, arcs='';
-  for (var i=0;i<bands.length;i++){
-    var a0 = 180 - i*segDeg, a1 = 180 - (i+1)*segDeg;
-    var o0=polar(rOuter,a0), o1=polar(rOuter,a1), i1=polar(rInner,a1), i0=polar(rInner,a0);
-    var large=0;
-    arcs += '<path d="M'+o0[0]+' '+o0[1]+' A'+rOuter+' '+rOuter+' 0 '+large+' 1 '+o1[0]+' '+o1[1]+
-            ' L'+i1[0]+' '+i1[1]+' A'+rInner+' '+rInner+' 0 '+large+' 0 '+i0[0]+' '+i0[1]+' Z" fill="'+bands[i].color+'"/>';
-  }
-  // Tick labels at band boundaries (50/100/150/200/300).
-  var ticks='', labelVals=[50,100,150,200,300];
-  for (var t=0;t<labelVals.length;t++){
-    var ang=aqiToAngle(labelVals[t]); var lp=polar(rOuter+14, ang);
-    ticks += '<text x="'+lp[0]+'" y="'+lp[1]+'" fill="#8b93a7" font-size="9" font-family="monospace" text-anchor="middle" dominant-baseline="middle">'+labelVals[t]+'</text>';
-  }
-  // Needle.
-  var nAng=aqiToAngle(aqi), nTip=polar(rInner-6, nAng), nL=polar(14, nAng+90), nR=polar(14, nAng-90);
-  var needle='<polygon points="'+nTip[0]+','+nTip[1]+' '+nL[0]+','+nL[1]+' '+nR[0]+','+nR[1]+'" fill="#e8ecff"/>'+
-             '<circle cx="'+cx+'" cy="'+cy+'" r="9" fill="#0a0c12" stroke="#e8ecff" stroke-width="1.5"/>';
-  // Category text sits inside the arc; wrap long labels.
-  var catLines = cat.length>16 ? cat.replace(/ for /,' for\n').split('\n') : [cat];
-  var catSVG=''; var cy0 = cy-58 - (catLines.length-1)*8;
-  for (var cl=0; cl<catLines.length; cl++){
-    catSVG += '<text x="'+cx+'" y="'+(cy0+cl*15)+'" fill="'+col+'" font-size="'+(catLines.length>1?12:15)+'" font-weight="700" text-anchor="middle" font-family="var(--display),sans-serif">'+catLines[cl]+'</text>';
-  }
-
-  return '<div style="display:flex;flex-direction:column;align-items:center">'+
-    '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:300px;height:auto">'+
-      arcs + ticks + catSVG + needle +
-    '</svg>'+
-    // value circle + pollutant/time row, styled like AirNow's under-dial band
-    '<div style="display:flex;align-items:center;gap:0.9rem;margin-top:-0.2rem">'+
-      '<div style="display:flex;flex-direction:column;align-items:center">'+
-        '<div style="font-size:0.5rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em">Current AQI</div>'+
-        '<div style="width:44px;height:44px;border-radius:50%;border:2px solid '+col+';display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:800;font-size:1.1rem;color:'+col+'">'+aqi+'</div>'+
-      '</div>'+
-      (dominant ? '<div style="text-align:left;border-left:1px solid var(--card-border);padding-left:0.9rem">'+
-        '<div style="font-size:0.5rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em">Pollutant</div>'+
-        '<div style="font-size:0.78rem;font-weight:700;color:var(--text)">'+dominant+'</div>'+
-        '<div style="font-size:0.56rem;color:var(--muted);margin-top:0.1rem">'+obsTime+'</div>'+
-      '</div>' : '')+
-    '</div>';
-}
-function toggleAqiHero() {
-  try {
-    var cur = localStorage.getItem('ttweather_aqi_hero') || 'dial';
-    localStorage.setItem('ttweather_aqi_hero', cur === 'dial' ? 'compact' : 'dial');
-  } catch(e){}
-  openAirQuality(); // re-render with the new style
-}
-function aqiColor(a) {
-  if (a<=50) return '#22c55e'; if (a<=100) return '#a3e635';
-  if (a<=150) return '#eab308'; if (a<=200) return '#f97316';
-  if (a<=300) return '#ef4444'; return '#a855f7';
-}
-function aqiCat(a) {
-  if (a<=50) return 'Good'; if (a<=100) return 'Moderate';
-  if (a<=150) return 'Unhealthy for Sensitive Groups'; if (a<=200) return 'Unhealthy';
-  if (a<=300) return 'Very Unhealthy'; return 'Hazardous';
-}
-function aqiAdvice(a) {
-  if (a<=50)  return 'Air quality is satisfactory and poses little or no risk.';
-  if (a<=100) return 'Acceptable, though unusually sensitive people should consider limiting prolonged outdoor exertion.';
-  if (a<=150) return 'Sensitive groups (children, older adults, those with heart or lung conditions) may experience effects. Limit prolonged outdoor exertion.';
-  if (a<=200) return 'Everyone may begin to experience health effects; sensitive groups may experience more serious effects. Reduce outdoor activity.';
-  if (a<=300) return 'Health alert: everyone may experience more serious health effects. Avoid outdoor exertion.';
-  return 'Health warning of emergency conditions. Everyone should avoid all outdoor exertion.';
-}
-// Per-pollutant scale max (µg/m³) for the mini bars — rough US AQI breakpoints
-function pollPct(val, max) { if (val==null) return 0; return Math.max(2, Math.min(100, (val/max)*100)); }
-
-function openAqiDetail(i) {
-  const c = cities[i];
-  if (!c) return;
-  const k = `${c.latitude.toFixed(3)},${c.longitude.toFixed(3)}`;
-  const kpi = kpiCache[k];
-  const el = document.getElementById('aqi-detail-content');
-  if (!kpi || kpi.aqi == null) {
-    el.innerHTML = '<div class="r-note">Air quality data unavailable for this city.</div>';
-  } else {
-    const a = kpi.aqi;
-    const col = aqiColor(a);
-    const d = kpi.aqDetail || {};
-    const polls = [
-      {lbl:'PM2.5', val:d.pm2_5, unit:'µg/m³', max:75, desc:'Fine particulates'},
-      {lbl:'PM10',  val:d.pm10,  unit:'µg/m³', max:150, desc:'Coarse particulates'},
-      {lbl:'O₃ Ozone', val:d.ozone, unit:'µg/m³', max:200, desc:'Ground-level ozone'},
-      {lbl:'NO₂', val:d.no2, unit:'µg/m³', max:200, desc:'Nitrogen dioxide'},
-      {lbl:'CO', val:d.co, unit:'µg/m³', max:15000, desc:'Carbon monoxide'}
-    ].filter(p => p.val != null);
-
-    el.innerHTML = `
-      <div style="text-align:center;padding:0.5rem 0 0.9rem">
-        <div style="font-size:0.7rem;color:var(--muted);margin-bottom:0.35rem">${c.name}, ${c.admin1||c.country||''}</div>
-        <div style="font-family:var(--mono);font-size:3.2rem;font-weight:800;line-height:1;color:${col}">${a}</div>
-        <div style="font-size:0.82rem;font-weight:700;color:${col};margin-top:0.25rem">${aqiCat(a)}</div>
-        ${d.source === 'airnow' ? `<div style="display:inline-block;margin-top:0.3rem;font-size:0.5rem;font-family:var(--mono);letter-spacing:0.06em;text-transform:uppercase;color:#22c55e;background:#22c55e18;border:1px solid #22c55e44;border-radius:0.4rem;padding:0.12rem 0.4rem">● Measured · EPA AirNow</div>` : ''}
-        <div style="margin:0.7rem auto 0;max-width:320px;height:8px;border-radius:4px;overflow:hidden;background:linear-gradient(90deg,#22c55e,#a3e635,#eab308,#f97316,#ef4444,#a855f7)">
-          <div style="position:relative;height:100%">
-            <div style="position:absolute;top:-2px;left:${Math.min(100,(a/300)*100)}%;transform:translateX(-50%);width:3px;height:12px;background:#fff;border-radius:2px;box-shadow:0 0 4px rgba(0,0,0,0.6)"></div>
-          </div>
-        </div>
-        <div style="display:flex;justify-content:space-between;max-width:320px;margin:0.25rem auto 0;font-family:var(--mono);font-size:0.5rem;color:var(--muted)">
-          <span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300+</span>
-        </div>
-      </div>
-
-      <div style="background:rgba(255,255,255,0.03);border:1px solid var(--card-border);border-radius:0.7rem;padding:0.7rem 0.85rem;margin-bottom:0.9rem;font-size:0.72rem;line-height:1.5;color:var(--text)">
-        ${aqiAdvice(a)}
-      </div>
-
-      <div style="font-size:0.56rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:700;margin-bottom:0.55rem">Pollutant Breakdown</div>
-      ${polls.map(p => `
-        <div style="margin-bottom:0.7rem">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.2rem">
-            <span style="font-size:0.7rem;font-weight:600;color:var(--text)">${p.lbl} <span style="font-size:0.56rem;color:var(--muted);font-weight:400">${p.desc}</span></span>
-            <span style="font-family:var(--mono);font-size:0.7rem;font-weight:700;color:var(--text)">${p.val.toFixed(1)} <span style="font-size:0.55rem;color:var(--muted);font-weight:400">${p.unit}</span></span>
-          </div>
-          <div style="height:5px;border-radius:3px;background:rgba(255,255,255,0.07);overflow:hidden">
-            <div style="height:100%;width:${pollPct(p.val,p.max).toFixed(0)}%;border-radius:3px;background:${col}"></div>
-          </div>
-        </div>`).join('')}
-
-      <div style="font-size:0.55rem;color:var(--muted);font-family:var(--mono);margin-top:0.6rem;text-align:center">${
-        d.source === 'airnow'
-          ? '🛰️ US AQI · AirNow (measured' + (d.airnowArea ? ', ' + d.airnowArea : '') + ')'
-          : 'US AQI · Open-Meteo (modeled)'
-      }</div>
-      ${d.source === 'airnow'
-        ? '<div style="font-size:0.5rem;color:var(--muted);font-family:var(--mono);margin-top:0.15rem;text-align:center;opacity:0.75">Pollutant breakdown modeled · Open-Meteo</div>'
-        : ''}
-    `;
-  }
-  document.getElementById('aqi-overlay').classList.add('open');
-}
-function closeAqiDetail() { document.getElementById('aqi-overlay').classList.remove('open'); }
-
-// ─────────────────── DEDICATED AIR QUALITY TAB ───────────────────
-// Segmented health guidance by AQI band — richer than the single-line modal advice.
+// Health advice by band, from the EPA’s guide
 function aqiHealthByGroup(a) {
   // returns [{who, text, icon}] tailored to the AQI band
   if (a <= 50) return [
@@ -3911,748 +3753,6 @@ function aqiHealthByGroup(a) {
     { icon:'🫁', who:'At-risk', text:'Seek medical help promptly if you experience breathing difficulty, chest tightness, or dizziness.' }
   ];
 }
-
-// Dominant pollutant label from Open-Meteo concentrations (rough US breakpoint proximity)
-function aqiDominant(d) {
-  if (!d) return null;
-  if (d.airnowPollutant) return d.airnowPollutant; // AirNow already tells us the driver
-  // crude fallback: compare each pollutant to its scale max, highest ratio wins
-  var polls = [
-    {lbl:'PM2.5', val:d.pm2_5, max:75}, {lbl:'PM10', val:d.pm10, max:150},
-    {lbl:'Ozone', val:d.ozone, max:200}, {lbl:'NO₂', val:d.no2, max:200}
-  ];
-  var best=null;
-  for (var i=0;i<polls.length;i++){ var p=polls[i]; if(p.val!=null){ var r=p.val/p.max; if(!best||r>best.r) best={lbl:p.lbl,r:r}; } }
-  return best ? best.lbl : null;
-}
-
-// Build the hourly AQI trend SVG (past 6h → next 24h) with tap/hover tooltip.
-function buildAqiTrend(aqi) {
-  if (!aqi || !aqi.hourly || !aqi.hourly.time || !aqi.hourly.us_aqi) return '';
-  var times = aqi.hourly.time, vals = aqi.hourly.us_aqi;
-  // Window: from 6h before now to 24h after now
-  var now = new Date();
-  var pts = [];
-  for (var i=0;i<times.length;i++){
-    var t = new Date(times[i]);
-    var hrsFromNow = (t - now)/3600000;
-    if (hrsFromNow >= -6 && hrsFromNow <= 24 && vals[i] != null) {
-      pts.push({ t:t, v:vals[i], idx:i });
-    }
-  }
-  if (pts.length < 2) return '';
-  var W=440, H=140, padL=30, padR=10, padT=14, padB=22; // wider left pad for Y-axis labels
-  var maxV = 0; for (var j=0;j<pts.length;j++) maxV=Math.max(maxV,pts[j].v);
-  var scaleMax = Math.max(60, Math.ceil(maxV/50)*50); // at least one band headroom
-  var innerW = W-padL-padR, innerH = H-padT-padB;
-  function px(i){ return padL + (i/(pts.length-1))*innerW; }
-  function py(v){ return padT + innerH - (v/scaleMax)*innerH; }
-
-  // ── Y-AXIS: AQI band gridlines + labels (0/50/100/150/200/300 as they fit) ──
-  var bands = [0,50,100,150,200,300,500];
-  var grid='', ylabels='';
-  for (var b=0;b<bands.length;b++){
-    var bv = bands[b];
-    if (bv > scaleMax) continue;
-    var gy = py(bv).toFixed(1);
-    // faint gridline
-    grid += '<line x1="'+padL+'" y1="'+gy+'" x2="'+(W-padR)+'" y2="'+gy+'" stroke="var(--card-border)" stroke-width="0.5" opacity="0.5"></line>';
-    // colored tick label (skip 0 label clutter unless it's the floor)
-    var lblCol = bv===0 ? 'var(--muted)' : aqiColor(bv);
-    ylabels += '<text x="'+(padL-5)+'" y="'+(parseFloat(gy)+2.5)+'" fill="'+lblCol+'" font-size="7.5" text-anchor="end" font-family="var(--mono)">'+bv+'</text>';
-  }
-
-  // area + line path
-  var line='', area='M'+px(0)+','+ (padT+innerH);
-  for (var k=0;k<pts.length;k++){ var X=px(k).toFixed(1), Y=py(pts[k].v).toFixed(1); line += (k===0?'M':'L')+X+','+Y+' '; area += 'L'+X+','+Y+' '; }
-  area += 'L'+px(pts.length-1)+','+(padT+innerH)+' Z';
-
-  // "now" marker — nearest point to hrsFromNow 0
-  var nowX=null, best=1e9;
-  for (var m=0;m<pts.length;m++){ var hh=Math.abs((pts[m].t-now)/3600000); if(hh<best){best=hh; nowX=px(m);} }
-
-  // hour ticks every 6h (X axis)
-  var ticks='';
-  for (var q=0;q<pts.length;q++){ var hr=pts[q].t.getHours(); if(hr%6===0){ var lbl=(hr===0?'12a':hr<12?hr+'a':hr===12?'12p':(hr-12)+'p'); ticks += '<text x="'+px(q).toFixed(1)+'" y="'+(H-6)+'" fill="var(--muted)" font-size="7" text-anchor="middle" font-family="var(--mono)">'+lbl+'</text>'; } }
-
-  var col = aqiColor(Math.round(maxV));
-  var nowLine = nowX!=null ? '<line x1="'+nowX.toFixed(1)+'" y1="'+padT+'" x2="'+nowX.toFixed(1)+'" y2="'+(padT+innerH)+'" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2,2" opacity="0.6"></line><text x="'+nowX.toFixed(1)+'" y="'+(padT-4)+'" fill="var(--muted)" font-size="7" text-anchor="middle" font-family="var(--mono)">now</text>' : '';
-
-  // ── SCRUBBER elements (hidden until finger/pointer touches): vertical line + dot ──
-  var scrub = '<line id="aqt-scrub-line" x1="0" y1="'+padT+'" x2="0" y2="'+(padT+innerH)+'" stroke="'+col+'" stroke-width="1" opacity="0" pointer-events="none"></line>'+
-    '<circle id="aqt-scrub-dot" cx="0" cy="0" r="4" fill="'+col+'" stroke="#fff" stroke-width="1.5" opacity="0" pointer-events="none"></circle>';
-
-  // Transparent capture rect over the plot area drives the scrubber (whole-width drag).
-  var capture = '<rect id="aqt-capture" x="'+padL+'" y="'+padT+'" width="'+innerW+'" height="'+innerH+'" fill="transparent" style="cursor:crosshair;touch-action:none"></rect>';
-
-  // Embed point geometry for the scrubber JS (x pixel, value, hour) as a JSON data-attr.
-  var geo = [];
-  for (var p2=0;p2<pts.length;p2++){ geo.push({ x:+px(p2).toFixed(1), v:pts[p2].v, h:pts[p2].t.getHours() }); }
-  var geoAttr = encodeURIComponent(JSON.stringify(geo));
-
-  return '<svg id="aqt-svg" viewBox="0 0 '+W+' '+H+'" width="100%" data-geo="'+geoAttr+'" data-pl="'+padL+'" data-pr="'+padR+'" data-iw="'+innerW+'" style="display:block;overflow:visible;touch-action:none">'+
-    '<defs><linearGradient id="aqtGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+col+'" stop-opacity="0.35"/><stop offset="100%" stop-color="'+col+'" stop-opacity="0.02"/></linearGradient></defs>'+
-    grid +
-    '<path d="'+area+'" fill="url(#aqtGrad)"></path>'+
-    '<path d="'+line+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>'+
-    nowLine + ticks + ylabels + scrub + capture +
-    '</svg>';
-}
-
-function openAirQuality() {
-  var i = active;
-  var c = cities[i];
-  var el = document.getElementById('airquality-content');
-  if (!c) { el.innerHTML = '<div class="r-note">Add a city to see air quality.</div>'; document.getElementById('airquality-overlay').classList.add('open'); return; }
-  var k = c.latitude.toFixed(3) + ',' + c.longitude.toFixed(3);
-  var aqi = (cache[k] && cache[k].aqi) ? cache[k].aqi : null;
-  var cur = aqi && aqi.current ? aqi.current : null;
-  var a = cur && cur.us_aqi != null ? Math.round(cur.us_aqi) : null;
-
-  if (a == null) {
-    el.innerHTML = '<div class="r-note" style="padding:1rem;text-align:center">Air quality data unavailable for '+c.name+'. Open this city on the main screen first, then return here.</div>';
-    document.getElementById('airquality-overlay').classList.add('open');
-    return;
-  }
-
-  var col = aqiColor(a);
-  var measured = cur._source === 'airnow';
-  var dominant = aqiDominant(cur);
-  var groups = aqiHealthByGroup(a);
-  var polls = [
-    {lbl:'PM2.5', val:cur.pm2_5, unit:'µg/m³', max:75, desc:'Fine particulates'},
-    {lbl:'PM10',  val:cur.pm10,  unit:'µg/m³', max:150, desc:'Coarse particulates'},
-    {lbl:'O₃ Ozone', val:cur.ozone, unit:'µg/m³', max:200, desc:'Ground-level ozone'},
-    {lbl:'NO₂', val:cur.nitrogen_dioxide, unit:'µg/m³', max:200, desc:'Nitrogen dioxide'},
-    {lbl:'CO', val:cur.carbon_monoxide, unit:'µg/m³', max:15000, desc:'Carbon monoxide'}
-  ].filter(function(p){ return p.val != null; });
-
-  // ── §1 HERO + dominant + health ──
-  // Two hero styles: the compact native one, and an AirNow-style dial. Toggle persists.
-  var heroStyle = (function(){ try { return localStorage.getItem('ttweather_aqi_hero') || 'dial'; } catch(e){ return 'dial'; } })();
-  var obsTime = (function(){
-    // Prefer AirNow's observed time if present, else now.
-    if (cur._airnowHour != null) return cur._airnowHour;
-    var d = new Date();
-    var hr = d.getHours(); var ap = hr>=12?'PM':'AM'; var h12 = hr%12; if(h12===0) h12=12;
-    var mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];
-    return h12+' '+ap+' · '+mo+' '+d.getDate();
-  })();
-
-  var heroInner = (heroStyle === 'dial')
-    ? aqiGaugeSVG(a, col, aqiCat(a), dominant, obsTime, measured)
-    : '<div style="font-family:var(--mono);font-size:3rem;font-weight:800;line-height:1;color:'+col+'">'+a+'</div>'+
-      '<div style="font-size:0.82rem;font-weight:700;color:'+col+';margin-top:0.2rem">'+aqiCat(a)+'</div>'+
-      (dominant ? '<div style="font-size:0.62rem;color:var(--muted);margin-top:0.4rem">Dominant pollutant: <span style="color:var(--text);font-weight:600">'+dominant+'</span></div>' : '');
-
-  var html = '<div style="text-align:center;padding:0.4rem 0 0.4rem">'+
-    '<div style="font-size:0.7rem;color:var(--muted);margin-bottom:0.3rem">'+c.name+', '+(c.admin1||c.country||'')+'</div>'+
-    heroInner+
-    '<div style="margin-top:0.3rem">'+(measured ? '<span style="display:inline-block;font-size:0.5rem;font-family:var(--mono);letter-spacing:0.06em;text-transform:uppercase;color:#22c55e;background:#22c55e18;border:1px solid #22c55e44;border-radius:0.4rem;padding:0.12rem 0.4rem">● Measured · EPA AirNow</span>' : '<span style="display:inline-block;font-size:0.5rem;font-family:var(--mono);letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,0.04);border:1px solid var(--card-border);border-radius:0.4rem;padding:0.12rem 0.4rem">Modeled · Open-Meteo</span>')+'</div>'+
-    '<div style="margin-top:0.5rem"><button onclick="toggleAqiHero()" style="font-size:0.55rem;font-family:var(--mono);color:var(--muted);background:rgba(255,255,255,0.04);border:1px solid var(--card-border);border-radius:0.4rem;padding:0.2rem 0.55rem;cursor:pointer">'+(heroStyle==='dial'?'▭ Compact view':'◑ Dial view')+'</button></div>'+
-    '</div>';
-
-
-  // hyperlocal PurpleAir card (filled async; never blocks the tab)
-  html += '<div id="pa-hyperlocal" style="display:none;margin:0.2rem 0 0.6rem"></div>';
-
-  // health guidance cards
-  html += '<div style="font-size:0.56rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:700;margin:0.2rem 0 0.5rem">Health Guidance</div>';
-  for (var g=0; g<groups.length; g++){
-    html += '<div style="display:flex;gap:0.55rem;align-items:flex-start;background:rgba(255,255,255,0.03);border:1px solid var(--card-border);border-radius:0.6rem;padding:0.55rem 0.65rem;margin-bottom:0.5rem">'+
-      '<span style="font-size:0.95rem;line-height:1;flex-shrink:0;margin-top:0.05rem">'+groups[g].icon+'</span>'+
-      '<div><div style="font-size:0.64rem;font-weight:700;color:var(--text);margin-bottom:0.15rem">'+groups[g].who+'</div>'+
-      '<div style="font-size:0.68rem;line-height:1.45;color:var(--muted)">'+groups[g].text+'</div></div></div>';
-  }
-
-  // ── §2a OFFICIAL OUTLOOK (EnviroFlash: tomorrow forecast + Action Day) ──
-  // Placeholder filled async after render. Currently wired for Fort Collins area
-  // (the active-city measured reading resolves to Fort Collins). Expandable later.
-  html += '<div id="aqi-outlook-strip"></div>';
-
-  // ── §2 TREND ──
-  var trend = buildAqiTrend(aqi);
-  if (trend) {
-    html += '<div style="font-size:0.56rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:700;margin:0.9rem 0 0.15rem">AQI Trend · Next 24h</div>'+
-      '<div style="font-size:0.55rem;color:var(--muted);margin-bottom:0.4rem">Hourly forecast · Open-Meteo · tap for detail</div>'+
-      '<div style="background:rgba(255,255,255,0.02);border:1px solid var(--card-border);border-radius:0.7rem;padding:0.5rem 0.35rem 0.2rem">'+trend+'</div>';
-  }
-
-  // ── §1b POLLUTANT BREAKDOWN ──
-  html += '<div style="font-size:0.56rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:700;margin:0.9rem 0 0.55rem">Pollutant Breakdown</div>';
-  html += polls.map(function(p){
-    return '<div style="margin-bottom:0.65rem">'+
-      '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.2rem">'+
-      '<span style="font-size:0.7rem;font-weight:600;color:var(--text)">'+p.lbl+' <span style="font-size:0.56rem;color:var(--muted);font-weight:400">'+p.desc+'</span></span>'+
-      '<span style="font-family:var(--mono);font-size:0.7rem;font-weight:700;color:var(--text)">'+p.val.toFixed(1)+' <span style="font-size:0.55rem;color:var(--muted);font-weight:400">'+p.unit+'</span></span></div>'+
-      '<div style="height:5px;border-radius:3px;background:rgba(255,255,255,0.07);overflow:hidden"><div style="height:100%;width:'+pollPct(p.val,p.max).toFixed(0)+'%;border-radius:3px;background:'+col+'"></div></div></div>';
-  }).join('');
-  if (measured) html += '<div style="font-size:0.5rem;color:var(--muted);font-family:var(--mono);margin-top:0.1rem;opacity:0.75">Headline AQI measured by EPA AirNow · pollutant concentrations modeled by Open-Meteo</div>';
-
-  // ── §3 NEAREST MONITOR ──
-  html += '<div style="font-size:0.56rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:700;margin:0.9rem 0 0.5rem">Monitoring Source</div>';
-  if (measured) {
-    html += '<div style="background:rgba(34,197,94,0.06);border:1px solid #22c55e33;border-radius:0.6rem;padding:0.6rem 0.7rem;font-size:0.68rem;line-height:1.5;color:var(--text)">'+
-      '🛰️ Live reading from the <strong>'+(cur._airnowArea||'nearest')+'</strong> EPA AirNow reporting area — real measured air quality from ground monitors, updated roughly twice per hour.</div>';
-  } else {
-    html += '<div style="background:rgba(255,255,255,0.03);border:1px solid var(--card-border);border-radius:0.6rem;padding:0.6rem 0.7rem;font-size:0.68rem;line-height:1.5;color:var(--muted)">'+
-      'No EPA AirNow monitoring station was found near this location, so the AQI shown is <strong>modeled</strong> by Open-Meteo\u2019s atmospheric forecast rather than measured directly.</div>';
-  }
-
-  // ── §4 MULTI-CITY COMPARE ──
-  if (cities.length > 1) {
-    html += '<div style="font-size:0.56rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:700;margin:0.9rem 0 0.5rem">Your Cities</div>';
-    for (var ci=0; ci<cities.length; ci++){
-      var cc = cities[ci];
-      var kk = cc.latitude.toFixed(3)+','+cc.longitude.toFixed(3);
-      var aa = (cache[kk] && cache[kk].aqi && cache[kk].aqi.current && cache[kk].aqi.current.us_aqi!=null) ? Math.round(cache[kk].aqi.current.us_aqi) : null;
-      var meas2 = cache[kk] && cache[kk].aqi && cache[kk].aqi.current && cache[kk].aqi.current._source==='airnow';
-      var cCol = aa!=null ? aqiColor(aa) : 'var(--muted)';
-      html += '<button onclick="switchAqiCity('+ci+')" style="display:flex;width:100%;align-items:center;justify-content:space-between;gap:0.5rem;background:'+(ci===i?'rgba(var(--accent-rgb),0.08)':'rgba(255,255,255,0.02)')+';border:1px solid '+(ci===i?'rgba(var(--accent-rgb),0.4)':'var(--card-border)')+';border-radius:0.55rem;padding:0.5rem 0.65rem;margin-bottom:0.4rem;cursor:pointer;text-align:left">'+
-        '<span style="display:flex;align-items:center;gap:0.5rem"><span style="width:9px;height:9px;border-radius:50%;background:'+cCol+';box-shadow:0 0 5px '+cCol+';flex-shrink:0"></span>'+
-        '<span style="font-size:0.72rem;font-weight:600;color:var(--text)">'+cc.name+'</span>'+
-        (meas2?'<span style="font-size:0.45rem;font-family:var(--mono);color:#22c55e;border:1px solid #22c55e44;border-radius:0.3rem;padding:0.05rem 0.25rem">MEAS</span>':'')+'</span>'+
-        '<span style="font-family:var(--mono);font-size:0.82rem;font-weight:700;color:'+cCol+'">'+(aa!=null?aa:'—')+'</span></button>';
-    }
-    html += '<div style="font-size:0.5rem;color:var(--muted);margin-top:0.15rem">Cities you haven\u2019t opened yet show \u201c\u2014\u201d until loaded.</div>';
-  }
-
-  el.innerHTML = html;
-  document.getElementById('airquality-overlay').classList.add('open');
-  setAqTab('data'); // always open on the Data tab (maps build lazily when their tab is tapped)
-  loadAqiOutlook(); // fill the official outlook strip async (never blocks the tab)
-  loadHyperlocalPA(c); // fill the nearby PurpleAir reading async
-
-  // Wire the drag-scrubber on the trend chart. Press + slide anywhere across the
-  // plot; a marker line snaps to the nearest hour and the tooltip follows.
-  var svg = document.getElementById('aqt-svg');
-  if (svg) {
-    var tt = document.getElementById('dm-tooltip');
-    var geo, padLeft, innerWidth;
-    try { geo = JSON.parse(decodeURIComponent(svg.getAttribute('data-geo'))); } catch(e){ geo = null; }
-    padLeft = parseFloat(svg.getAttribute('data-pl')) || 0;
-    innerWidth = parseFloat(svg.getAttribute('data-iw')) || 1;
-    var scrubLine = document.getElementById('aqt-scrub-line');
-    var scrubDot  = document.getElementById('aqt-scrub-dot');
-    var vbW = 440; // viewBox width — matches buildAqiTrend W
-
-    if (geo && geo.length && scrubLine && scrubDot) {
-      // Convert a client X into a viewBox X, then snap to nearest geo point.
-      function scrubAt(clientX, clientY) {
-        var rect = svg.getBoundingClientRect();
-        var rel = (clientX - rect.left) / rect.width;      // 0..1 across rendered svg
-        var vbX = rel * vbW;                                // into viewBox coords
-        // nearest point by x
-        var nearest = geo[0], nd = 1e9;
-        for (var g=0; g<geo.length; g++){ var d=Math.abs(geo[g].x - vbX); if(d<nd){ nd=d; nearest=geo[g]; } }
-        // position marker (in viewBox units → set attrs directly)
-        // find the y for this value: replicate py() math
-        var scaleMax = (function(){ var mx=0; for(var z=0;z<geo.length;z++) mx=Math.max(mx,geo[z].v); return Math.max(60, Math.ceil(mx/50)*50); })();
-        var padT=14, padB=22, H=140, innerH=H-padT-padB;
-        var cy = padT + innerH - (nearest.v/scaleMax)*innerH;
-        scrubLine.setAttribute('x1', nearest.x); scrubLine.setAttribute('x2', nearest.x);
-        scrubLine.setAttribute('opacity','0.9');
-        scrubDot.setAttribute('cx', nearest.x); scrubDot.setAttribute('cy', cy.toFixed(1));
-        scrubDot.setAttribute('opacity','1');
-        // tooltip
-        var v = Math.round(nearest.v), hr = nearest.h;
-        var lbl = hr===0?'12 AM':hr<12?hr+' AM':hr===12?'12 PM':(hr-12)+' PM';
-        tt.innerHTML = '<strong>'+lbl+'</strong><br>AQI '+v+' · '+aqiCat(v);
-        tt.classList.add('show');
-        positionTooltip(tt, clientX, (clientY!=null?clientY:(rect.top+10)));
-      }
-      function scrubEnd(){ tt.classList.remove('show'); scrubLine.setAttribute('opacity','0'); scrubDot.setAttribute('opacity','0'); }
-
-      // Pointer (mouse) — drag while button held
-      var mouseDown = false;
-      svg.addEventListener('mousedown', function(ev){ mouseDown=true; scrubAt(ev.clientX, ev.clientY); ev.preventDefault(); });
-      window.addEventListener('mousemove', function(ev){ if(mouseDown) scrubAt(ev.clientX, ev.clientY); });
-      window.addEventListener('mouseup', function(){ if(mouseDown){ mouseDown=false; scrubEnd(); } });
-      // Hover (no button) also scrubs on desktop
-      svg.addEventListener('mousemove', function(ev){ if(!mouseDown) scrubAt(ev.clientX, ev.clientY); });
-      svg.addEventListener('mouseleave', function(){ if(!mouseDown) scrubEnd(); });
-
-      // Touch — drag finger across
-      svg.addEventListener('touchstart', function(ev){ var t=ev.touches[0]; scrubAt(t.clientX, t.clientY); ev.preventDefault(); }, {passive:false});
-      svg.addEventListener('touchmove', function(ev){ var t=ev.touches[0]; scrubAt(t.clientX, t.clientY); ev.preventDefault(); }, {passive:false});
-      svg.addEventListener('touchend', scrubEnd);
-      svg.addEventListener('touchcancel', scrubEnd);
-    }
-  }
-}
-
-function closeAirQuality() { document.getElementById('airquality-overlay').classList.remove('open'); document.getElementById('dm-tooltip').classList.remove('show'); }
-
-// ─────────── AIR QUALITY PAGE TABS ───────────
-function setAqTab(name) {
-  var tabs = document.querySelectorAll('#aq-tabstrip .aq-tab');
-  for (var i=0;i<tabs.length;i++){ tabs[i].classList.toggle('active', tabs[i].getAttribute('data-aqtab')===name); }
-  var panes = { data:'aq-pane-data', aqimap:'aq-pane-aqimap', smokemap:'aq-pane-smokemap' };
-  for (var key in panes){ var el = document.getElementById(panes[key]); if(el) el.classList.toggle('active', key===name); }
-  // Maps need a size-invalidate when first shown (Leaflet renders 0×0 if hidden at init).
-  if (name==='aqimap') { renderAqiMapTab(); if (window._aqiMap) setTimeout(function(){ window._aqiMap.invalidateSize(); }, 60); }
-  if (name==='smokemap') { renderSmokeMapTab(); if (window._smokeMap) setTimeout(function(){ window._smokeMap.invalidateSize(); }, 60); }
-}
-
-// ─────────── AQI MAP (Leaflet + AirNow bbox monitors) ───────────
-var AIRNOW_BBOX_PROXY = 'https://weather-proxy.tymckinney2222.workers.dev/airnow/bbox';
-var _aqiMapBuilt = false;
-
-async function renderAqiMapTab() {
-  var el = document.getElementById('aqimap-content');
-  if (!el) return;
-  // Give the pane a dedicated map div + legend once.
-  if (!_aqiMapBuilt) {
-    el.innerHTML = '<div id="aqi-map" style="width:100%;height:100%;min-height:60vh"></div>'+
-      '<div id="aqi-map-legend" style="position:absolute;left:10px;bottom:14px;z-index:500;background:rgba(10,12,18,0.85);border:1px solid var(--card-border);border-radius:0.5rem;padding:0.4rem 0.55rem;font-size:0.5rem;font-family:var(--mono);color:var(--muted);line-height:1.5;backdrop-filter:blur(8px)">'+
-        '<div style="color:var(--text);font-weight:700;margin-bottom:0.2rem;font-size:0.52rem">US AQI</div>'+
-        '<div><span style="color:#22c55e">●</span> 0–50 Good</div>'+
-        '<div><span style="color:#a3e635">●</span> 51–100 Moderate</div>'+
-        '<div><span style="color:#eab308">●</span> 101–150 USG</div>'+
-        '<div><span style="color:#f97316">●</span> 151–200 Unhealthy</div>'+
-        '<div><span style="color:#ef4444">●</span> 201–300 V.Unhealthy</div>'+
-        '<div><span style="color:#a855f7">●</span> 301+ Hazardous</div>'+
-      '</div>'+
-      '<button id="aqi-source-toggle" style="position:absolute;right:10px;top:10px;z-index:500;background:rgba(10,12,18,0.85);border:1px solid var(--card-border);border-radius:0.5rem;padding:0.35rem 0.6rem;font-size:0.55rem;font-family:var(--mono);color:var(--text);backdrop-filter:blur(8px);cursor:pointer">◉ EPA AirNow</button>'+
-      '<div id="aqi-map-status" style="position:absolute;right:10px;top:44px;z-index:500;background:rgba(10,12,18,0.85);border:1px solid var(--card-border);border-radius:0.5rem;padding:0.28rem 0.5rem;font-size:0.48rem;font-family:var(--mono);color:var(--muted);backdrop-filter:blur(8px);display:none"></div>';
-    el.style.position = 'relative';
-    el.style.height = '100%';
-  }
-
-  // Lazy-load Leaflet (shared with radar/chase maps).
-  if (!window.L) {
-    await new Promise(function(res){
-      var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);
-      var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=res;document.head.appendChild(s);
-    });
-  }
-  var mapEl = document.getElementById('aqi-map');
-  if (!mapEl) return;
-
-  var city = cities.length ? cities[active] : null;
-  var center = city ? [city.latitude, city.longitude] : [39.5, -98.35];
-
-  if (!window._aqiMap) {
-    window._aqiMap = L.map('aqi-map', { zoomControl: true, attributionControl: false }).setView(center, 8);
-    b2Base(window._aqiMap);
-    window._aqiMonitorLayer = L.layerGroup().addTo(window._aqiMap);
-    window._purpleLayer = L.layerGroup(); // added on toggle
-    window._aqiSource = 'epa'; // 'epa' | 'purpleair'
-    // Refetch whenever the user stops panning/zooming (active source only).
-    window._aqiMap.on('moveend', function(){ if (window._aqiSource==='epa') loadAqiMonitors(); else loadPurpleAir(); });
-    _aqiMapBuilt = true;
-    // Source toggle: EPA AirNow ⇄ PurpleAir.
-    var sBtn = document.getElementById('aqi-source-toggle');
-    if (sBtn) sBtn.onclick = function(){
-      if (window._aqiSource === 'epa') {
-        window._aqiSource = 'purpleair';
-        window._aqiMap.removeLayer(window._aqiMonitorLayer);
-        window._purpleLayer.addTo(window._aqiMap);
-        sBtn.textContent = '◉ PurpleAir';
-        sBtn.style.color = '#c084fc';
-        sBtn.style.borderColor = '#c084fc88';
-        loadPurpleAir();
-      } else {
-        window._aqiSource = 'epa';
-        window._aqiMap.removeLayer(window._purpleLayer);
-        window._aqiMonitorLayer.addTo(window._aqiMap);
-        sBtn.textContent = '◉ EPA AirNow';
-        sBtn.style.color = 'var(--text)';
-        sBtn.style.borderColor = 'var(--card-border)';
-        loadAqiMonitors();
-      }
-    };
-  } else {
-    window._aqiMap.setView(center, 8);
-  }
-  setTimeout(function(){ window._aqiMap.invalidateSize(); loadAqiMonitors(); }, 120);
-}
-
-var _aqiMonitorTimer = null;
-function loadAqiMonitors() {
-  if (!window._aqiMap || !window._aqiMonitorLayer) return;
-  // Debounce rapid moveend bursts.
-  if (_aqiMonitorTimer) clearTimeout(_aqiMonitorTimer);
-  _aqiMonitorTimer = setTimeout(function(){
-    var b = window._aqiMap.getBounds();
-    var bbox = b.getWest().toFixed(3)+','+b.getSouth().toFixed(3)+','+b.getEast().toFixed(3)+','+b.getNorth().toFixed(3);
-    _fetchTO(AIRNOW_BBOX_PROXY + '?bbox=' + encodeURIComponent(bbox), 9000)
-      .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(rows){
-        window._aqiMonitorLayer.clearLayers();
-        if (!Array.isArray(rows)) return;
-        // Collapse to one worst-AQI marker per lat/lon (a site reports multiple pollutants).
-        var byLoc = {};
-        for (var i=0;i<rows.length;i++){
-          var row = rows[i];
-          // /aq/data may deliver the index as AQI (dataType=A) or Value; accept either.
-          var aqiVal = (row.AQI != null) ? row.AQI : (row.Value != null ? row.Value : null);
-          if (row.Latitude==null || row.Longitude==null || aqiVal==null || aqiVal < 0) continue;
-          row._aqi = aqiVal;
-          var key = row.Latitude.toFixed(4)+','+row.Longitude.toFixed(4);
-          if (!byLoc[key] || aqiVal > byLoc[key]._aqi) byLoc[key] = row;
-        }
-        for (var k in byLoc){
-          var m = byLoc[k];
-          var mAqi = m._aqi;
-          var col = aqiColor(mAqi);
-          var marker = L.circleMarker([m.Latitude, m.Longitude], {
-            radius: 7, color: '#0a0c12', weight: 1.5, fillColor: col, fillOpacity: 0.95
-          });
-          var site = m.SiteName || m.ReportingArea || 'Monitor';
-          var param = m.Parameter || '';
-          marker.bindPopup('<div style="font-family:var(--sans)"><div style="font-weight:700;color:'+col+';font-size:0.9rem">'+Math.round(mAqi)+' AQI</div>'+
-            '<div style="font-size:0.72rem;color:#e8ecff;margin-top:0.15rem">'+site+'</div>'+
-            (param?'<div style="font-size:0.62rem;color:#9aa4bf">'+param+' · '+aqiCat(mAqi)+'</div>':'<div style="font-size:0.62rem;color:#9aa4bf">'+aqiCat(mAqi)+'</div>')+'</div>');
-          window._aqiMonitorLayer.addLayer(marker);
-        }
-      })
-      .catch(function(){ /* leave existing markers on error */ });
-  }, 350);
-}
-
-// PurpleAir dense sensor layer (EPA-corrected AQI, via proxy). Diamond markers to
-// visually distinguish from EPA's round monitor dots.
-var PURPLEAIR_PROXY = 'https://weather-proxy.tymckinney2222.workers.dev/purpleair/bbox';
-var _purpleTimer = null;
-function loadPurpleAir() {
-  if (!window._aqiMap || !window._purpleLayer) return;
-  if (_purpleTimer) clearTimeout(_purpleTimer);
-  _purpleTimer = setTimeout(function(){
-    var status = document.getElementById('aqi-map-status');
-    if (status) { status.style.display='block'; status.textContent='Loading PurpleAir…'; }
-    var b = window._aqiMap.getBounds();
-    var bbox = b.getWest().toFixed(3)+','+b.getSouth().toFixed(3)+','+b.getEast().toFixed(3)+','+b.getNorth().toFixed(3);
-    _fetchTO(PURPLEAIR_PROXY + '?bbox=' + encodeURIComponent(bbox), 9000)
-      .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(d){
-        window._purpleLayer.clearLayers();
-        var sensors = (d && Array.isArray(d.sensors)) ? d.sensors : [];
-        for (var i=0;i<sensors.length;i++){
-          var s = sensors[i];
-          if (s.aqi == null) continue;
-          var col = aqiColor(s.aqi);
-          // Diamond marker (rotated square) to distinguish PurpleAir from EPA circles.
-          var icon = L.divIcon({
-            className: 'pa-diamond',
-            html: '<div style="width:11px;height:11px;background:'+col+';border:1px solid #0a0c12;transform:rotate(45deg);box-shadow:0 0 3px rgba(0,0,0,0.5)"></div>',
-            iconSize: [11,11], iconAnchor: [6,6]
-          });
-          var marker = L.marker([s.lat, s.lon], { icon: icon });
-          marker.bindPopup('<div style="font-family:var(--sans)"><div style="font-weight:700;color:'+col+';font-size:0.9rem">'+s.aqi+' AQI</div>'+
-            '<div style="font-size:0.72rem;color:#e8ecff;margin-top:0.15rem">'+(s.name||'PurpleAir')+'</div>'+
-            '<div style="font-size:0.6rem;color:#9aa4bf">PM2.5 '+s.pm25+' µg/m³ · '+aqiCat(s.aqi)+'</div>'+
-            '<div style="font-size:0.52rem;color:#9aa4bf;opacity:0.8;margin-top:0.15rem">PurpleAir · EPA-corrected</div></div>');
-          window._purpleLayer.addLayer(marker);
-        }
-        if (status) { status.style.display='block'; status.textContent = sensors.length ? (sensors.length+' PurpleAir sensors · EPA-corrected') : 'No PurpleAir sensors in view'; }
-      })
-      .catch(function(){ if (status){ status.style.display='block'; status.textContent='PurpleAir unavailable'; } });
-  }, 350);
-}
-// ─────────── FIRE & SMOKE MAP (Leaflet + NASA FIRMS) ───────────
-var FIRMS_PROXY = 'https://weather-proxy.tymckinney2222.workers.dev/firms/fires';
-var _smokeMapBuilt = false;
-
-async function renderSmokeMapTab() {
-  var el = document.getElementById('smokemap-content');
-  if (!el) return;
-  if (!_smokeMapBuilt) {
-    el.innerHTML = '<div id="smoke-map" style="width:100%;height:100%;min-height:60vh"></div>'+
-      '<div style="position:absolute;left:10px;bottom:14px;z-index:500;background:rgba(10,12,18,0.85);border:1px solid var(--card-border);border-radius:0.5rem;padding:0.4rem 0.55rem;font-size:0.5rem;font-family:var(--mono);color:var(--muted);line-height:1.5;backdrop-filter:blur(8px)">'+
-        '<div style="color:var(--text);font-weight:700;margin-bottom:0.2rem;font-size:0.52rem">Active Fires · 24h</div>'+
-        '<div><span style="color:#fca5a5">●</span> Low confidence</div>'+
-        '<div><span style="color:#f97316">●</span> Nominal</div>'+
-        '<div><span style="color:#dc2626">●</span> High confidence</div>'+
-        '<div style="margin-top:0.2rem;opacity:0.7">Size = fire power (FRP)</div>'+
-        '<div style="opacity:0.7">NASA FIRMS · VIIRS</div>'+
-      '</div>'+
-      '<div id="smoke-map-status" style="position:absolute;right:10px;top:10px;z-index:500;background:rgba(10,12,18,0.85);border:1px solid var(--card-border);border-radius:0.5rem;padding:0.3rem 0.5rem;font-size:0.5rem;font-family:var(--mono);color:var(--muted);backdrop-filter:blur(8px);display:none"></div>'+
-      '<button id="smoke-density-toggle" style="position:absolute;right:10px;top:44px;z-index:500;background:rgba(10,12,18,0.85);border:1px solid var(--card-border);border-radius:0.5rem;padding:0.35rem 0.6rem;font-size:0.55rem;font-family:var(--mono);color:var(--muted);backdrop-filter:blur(8px);cursor:pointer">🔥 Density: Off</button>'+
-      '<button id="smoke-plume-toggle" style="position:absolute;right:10px;top:80px;z-index:500;background:rgba(10,12,18,0.85);border:1px solid var(--card-border);border-radius:0.5rem;padding:0.35rem 0.6rem;font-size:0.55rem;font-family:var(--mono);color:var(--muted);backdrop-filter:blur(8px);cursor:pointer">💨 Smoke: Off</button>';
-    el.style.position = 'relative';
-    el.style.height = '100%';
-  }
-
-  if (!window.L) {
-    await new Promise(function(res){
-      var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);
-      var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=res;document.head.appendChild(s);
-    });
-  }
-  var mapEl = document.getElementById('smoke-map');
-  if (!mapEl) return;
-
-  var city = cities.length ? cities[active] : null;
-  var center = city ? [city.latitude, city.longitude] : [39.5, -98.35];
-
-  if (!window._smokeMap) {
-    window._smokeMap = L.map('smoke-map', { zoomControl: true, attributionControl: false }).setView(center, 6);
-    b2Base(window._smokeMap);
-    // WMS density layer (FIRMS fire tiles, 24h) — proxied so the MAP_KEY stays server-side.
-    // Added but NOT shown by default; the toggle controls visibility. Sits under the dots.
-    window._smokeDensityLayer = L.tileLayer.wms('https://weather-proxy.tymckinney2222.workers.dev/firms/wms', {
-      layers: 'fires_viirs_24', format: 'image/png', transparent: true, version: '1.1.1', opacity: 0.75
-    });
-    window._smokeDensityOn = false;
-    window._fireLayer = L.layerGroup().addTo(window._smokeMap);
-    window._smokePlumeLayer = L.layerGroup(); // HMS analyst smoke polygons (added on toggle)
-    window._smokePlumeLoaded = false;
-    window._smokePlumeOn = false;
-    window._smokeMap.on('moveend', function(){ loadFires(); });
-    _smokeMapBuilt = true;
-    // Wire the density toggle.
-    var dBtn = document.getElementById('smoke-density-toggle');
-    if (dBtn) dBtn.onclick = function(){
-      window._smokeDensityOn = !window._smokeDensityOn;
-      if (window._smokeDensityOn) {
-        window._smokeDensityLayer.addTo(window._smokeMap);
-        dBtn.textContent = '🔥 Density: On';
-        dBtn.style.color = '#f97316';
-        dBtn.style.borderColor = '#f9731688';
-      } else {
-        window._smokeMap.removeLayer(window._smokeDensityLayer);
-        dBtn.textContent = '🔥 Density: Off';
-        dBtn.style.color = 'var(--muted)';
-        dBtn.style.borderColor = 'var(--card-border)';
-      }
-    };
-    // Wire the HMS smoke plume toggle (analyst-drawn light/medium/heavy polygons).
-    var pBtn = document.getElementById('smoke-plume-toggle');
-    if (pBtn) pBtn.onclick = function(){
-      window._smokePlumeOn = !window._smokePlumeOn;
-      if (window._smokePlumeOn) {
-        window._smokePlumeLayer.addTo(window._smokeMap);
-        pBtn.textContent = '💨 Smoke: On';
-        pBtn.style.color = '#a3e635';
-        pBtn.style.borderColor = '#a3e63588';
-        if (!window._smokePlumeLoaded) loadSmokePlumes();
-      } else {
-        window._smokeMap.removeLayer(window._smokePlumeLayer);
-        pBtn.textContent = '💨 Smoke: Off';
-        pBtn.style.color = 'var(--muted)';
-        pBtn.style.borderColor = 'var(--card-border)';
-      }
-    };
-  } else {
-    window._smokeMap.setView(center, 6);
-  }
-  setTimeout(function(){ window._smokeMap.invalidateSize(); loadFires(); }, 120);
-}
-
-var _firesTimer = null;
-function loadFires() {
-  if (!window._smokeMap || !window._fireLayer) return;
-  if (_firesTimer) clearTimeout(_firesTimer);
-  _firesTimer = setTimeout(function(){
-    var status = document.getElementById('smoke-map-status');
-    var b = window._smokeMap.getBounds();
-    // FIRMS wants west,south,east,north
-    var bbox = b.getWest().toFixed(3)+','+b.getSouth().toFixed(3)+','+b.getEast().toFixed(3)+','+b.getNorth().toFixed(3);
-    _fetchTO(FIRMS_PROXY + '?bbox=' + encodeURIComponent(bbox) + '&days=1', 9000)
-      .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(d){
-        window._fireLayer.clearLayers();
-        var fires = (d && Array.isArray(d.fires)) ? d.fires : [];
-        if (status) {
-          status.style.display = 'block';
-          status.textContent = fires.length ? (fires.length + ' fire detections · 24h') : 'No active fires in view';
-        }
-        for (var i=0;i<fires.length;i++){
-          var f = fires[i];
-          // confidence: VIIRS uses l/n/h (low/nominal/high); MODIS uses 0-100.
-          var conf = (f.confidence||'').toString().toLowerCase();
-          var col = '#f97316';
-          if (conf==='h' || parseInt(conf,10)>=80) col = '#dc2626';
-          else if (conf==='l' || (parseInt(conf,10)>=0 && parseInt(conf,10)<30)) col = '#fca5a5';
-          // radius scales with fire radiative power (MW), clamped.
-          var rad = 4; if (f.frp!=null && !isNaN(f.frp)) rad = Math.max(3, Math.min(14, 3 + Math.sqrt(f.frp)));
-          var marker = L.circleMarker([f.lat, f.lon], {
-            radius: rad, color: '#1a0a00', weight: 1, fillColor: col, fillOpacity: 0.85
-          });
-          var t = f.acqTime ? (f.acqTime.slice(0,2)+':'+f.acqTime.slice(2,4)+' UTC') : '';
-          marker.bindPopup('<div style="font-family:var(--sans)"><div style="font-weight:700;color:'+col+';font-size:0.85rem">🔥 Fire detection</div>'+
-            (f.frp!=null?'<div style="font-size:0.68rem;color:#e8ecff;margin-top:0.15rem">Power: '+f.frp+' MW</div>':'')+
-            '<div style="font-size:0.6rem;color:#9aa4bf">'+(f.acqDate||'')+' '+t+'</div>'+
-            '<div style="font-size:0.55rem;color:#9aa4bf;opacity:0.8">Confidence: '+(conf==='h'?'High':conf==='l'?'Low':conf==='n'?'Nominal':conf)+' · '+(f.satellite||'VIIRS')+'</div></div>');
-          window._fireLayer.addLayer(marker);
-        }
-      })
-      .catch(function(){ if (status){ status.style.display='block'; status.textContent='Fire data unavailable'; } });
-  }, 350);
-}
-
-var HMS_SMOKE_PROXY = 'https://weather-proxy.tymckinney2222.workers.dev/hms/smoke';
-function smokeDensityStyle(d) {
-  var s = (d||'').toLowerCase();
-  // NOAA HMS palette + a visual hierarchy: heavy must read strongly, light stays faint
-  // so overlapping light plumes don't wash out the (smaller, important) heavy areas.
-  if (s === 'heavy')  return { color:'#e8843c', fill:'#e8843c', fillOpacity:0.55, weight:1.4, lineOpacity:0.95 }; // orange-tan, bold
-  if (s === 'medium') return { color:'#c4d82e', fill:'#c4d82e', fillOpacity:0.32, weight:0.9, lineOpacity:0.7 };  // yellow-green
-  if (s === 'light')  return { color:'#7ec850', fill:'#7ec850', fillOpacity:0.12, weight:0.5, lineOpacity:0.4 };  // green, faint
-  return { color:'#9ca3af', fill:'#9ca3af', fillOpacity:0.12, weight:0.5, lineOpacity:0.4 };
-}
-function smokeDensityColor(d) { return smokeDensityStyle(d).color; }
-function loadSmokePlumes() {
-  if (!window._smokePlumeLayer) return;
-  var pBtn = document.getElementById('smoke-plume-toggle');
-  if (pBtn) pBtn.textContent = '💨 Loading…';
-  _fetchTO(HMS_SMOKE_PROXY, 9000)
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(d){
-      window._smokePlumeLayer.clearLayers();
-      var polys = (d && Array.isArray(d.smoke)) ? d.smoke : [];
-      // Draw light → medium → heavy so heavy sits on top of lighter overlapping smoke.
-      var order = { 'Light':0, 'Medium':1, 'Heavy':2, 'Unknown':0 };
-      polys.sort(function(a,b){ return (order[a.density]||0) - (order[b.density]||0); });
-      for (var i=0;i<polys.length;i++){
-        var p = polys[i];
-        var rings = p.rings || (p.ring ? [p.ring] : null); // back-compat
-        if (!rings || !rings[0] || rings[0].length < 3) continue;
-        var st = smokeDensityStyle(p.density);
-        var poly = L.polygon(rings, {
-          color: st.color, weight: st.weight, opacity: st.lineOpacity, fillColor: st.fill, fillOpacity: st.fillOpacity
-        });
-        poly.bindPopup('<div style="font-family:var(--sans)"><div style="font-weight:700;color:'+st.color+';font-size:0.82rem">💨 '+p.density+' smoke</div>'+
-          '<div style="font-size:0.6rem;color:#9aa4bf">NOAA HMS · analyst-drawn</div></div>');
-        window._smokePlumeLayer.addLayer(poly);
-      }
-      window._smokePlumeLoaded = true;
-      if (pBtn) pBtn.textContent = '💨 Smoke: On';
-      // status readout
-      var status = document.getElementById('smoke-map-status');
-      if (status) { status.style.display='block'; status.textContent = (polys.length? polys.length+' smoke areas'+(d.stamp?' · '+d.stamp+' UTC':'') : 'No smoke areas'); }
-    })
-    .catch(function(){
-      if (pBtn) pBtn.textContent = '💨 Smoke: On';
-      var status = document.getElementById('smoke-map-status');
-      if (status){ status.style.display='block'; status.textContent='Smoke data unavailable'; }
-    });
-}
-
-// Fetch the EnviroFlash official outlook (tomorrow forecast + Action Day) and
-// fill the strip. Cached ~30 min since forecasts issue roughly once per day.
-// Single-area (Fort Collins) for now; only shown when a strip element exists.
-function loadHyperlocalPA(c) {
-  var card = document.getElementById('pa-hyperlocal');
-  if (!card || !c || c.latitude == null) return;
-  // Small box (~25km) around the city.
-  var d = 0.22;
-  var bbox = (c.longitude-d).toFixed(3)+','+(c.latitude-d).toFixed(3)+','+(c.longitude+d).toFixed(3)+','+(c.latitude+d).toFixed(3);
-  _fetchTO(PURPLEAIR_PROXY + '?bbox=' + encodeURIComponent(bbox), 9000)
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(res){
-      var sensors = (res && Array.isArray(res.sensors)) ? res.sensors : [];
-      if (!sensors.length) return; // stay hidden if no nearby sensors
-      // Nearest sensor to the city center.
-      var best=null, bestD=1e9;
-      for (var i=0;i<sensors.length;i++){
-        var s=sensors[i]; if (s.aqi==null) continue;
-        var dd=(s.lat-c.latitude)*(s.lat-c.latitude)+(s.lon-c.longitude)*(s.lon-c.longitude);
-        if (dd<bestD){ bestD=dd; best=s; }
-      }
-      if (!best) return;
-      var col = aqiColor(best.aqi);
-      var km = Math.round(Math.sqrt(bestD)*111);
-      card.innerHTML = '<div style="background:linear-gradient(135deg,#c084fc11,rgba(255,255,255,0.02));border:1px solid #c084fc44;border-radius:0.7rem;padding:0.6rem 0.75rem;display:flex;align-items:center;gap:0.7rem">'+
-        '<div style="width:12px;height:12px;background:'+col+';transform:rotate(45deg);flex-shrink:0;box-shadow:0 0 4px '+col+'"></div>'+
-        '<div style="flex:1;text-align:left">'+
-          '<div style="font-size:0.5rem;text-transform:uppercase;letter-spacing:0.06em;color:#c084fc;font-weight:700">Hyperlocal · PurpleAir</div>'+
-          '<div style="font-size:0.62rem;color:var(--text);margin-top:0.1rem"><span style="font-family:var(--mono);font-weight:700;color:'+col+'">'+best.aqi+' AQI</span> · '+aqiCat(best.aqi)+'</div>'+
-          '<div style="font-size:0.54rem;color:var(--muted)">'+(best.name||'sensor')+' · ~'+km+' km away · EPA-corrected</div>'+
-        '</div></div>';
-      card.style.display = 'block';
-    })
-    .catch(function(){ /* stay hidden on error */ });
-}
-function loadAqiOutlook() {
-  var strip = document.getElementById('aqi-outlook-strip');
-  if (!strip) return;
-  function render(d) {
-    if (!d || d.error) { strip.innerHTML = ''; return; }
-    var hasAnything = d.tomorrow || (d.observations && d.observations.length) || d.actionDay;
-    if (!hasAnything) { strip.innerHTML = ''; return; }
-    var parts = '';
-    // Action Day banner (amber) when active
-    if (d.actionDay) {
-      parts += '<div style="display:flex;align-items:center;gap:0.5rem;background:rgba(234,179,8,0.1);border:1px solid rgba(234,179,8,0.4);border-radius:0.6rem;padding:0.55rem 0.7rem;margin-bottom:0.5rem">'+
-        '<span style="font-size:0.95rem;line-height:1">⚠️</span>'+
-        '<div><div style="font-size:0.64rem;font-weight:700;color:#eab308">Action Day in effect</div>'+
-        (d.actionDayText?'<div style="font-size:0.62rem;color:var(--muted);line-height:1.4;margin-top:0.1rem">'+d.actionDayText+'</div>':'')+'</div></div>';
-    }
-    // Tomorrow forecast pill
-    if (d.tomorrow) {
-      var catCol = aqiCatColor(d.tomorrow.category);
-      parts += '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;background:rgba(255,255,255,0.03);border:1px solid var(--card-border);border-radius:0.6rem;padding:0.55rem 0.7rem;margin-bottom:0.5rem">'+
-        '<div><div style="font-size:0.56rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);font-weight:700">Tomorrow\u2019s Outlook</div>'+
-        '<div style="font-size:0.7rem;color:var(--text);margin-top:0.15rem">'+d.tomorrow.pollutant+'</div></div>'+
-        '<div style="text-align:right"><div style="font-size:0.8rem;font-weight:700;color:'+catCol+'">'+d.tomorrow.category+'</div>'+
-        '<div style="font-size:0.5rem;font-family:var(--mono);color:var(--muted)">EPA AirNow forecast</div></div></div>';
-    }
-    // Current EPA per-pollutant observations
-    if (d.observations && d.observations.length) {
-      var obsRows = '';
-      for (var i=0;i<d.observations.length;i++){
-        var o = d.observations[i];
-        var oc = aqiColor(o.aqi);
-        obsRows += '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.3rem 0;border-top:'+(i===0?'none':'1px solid var(--card-border)')+'">'+
-          '<span style="display:flex;align-items:center;gap:0.45rem"><span style="width:7px;height:7px;border-radius:50%;background:'+oc+';box-shadow:0 0 4px '+oc+';flex-shrink:0"></span>'+
-          '<span style="font-size:0.66rem;color:var(--text)">'+o.pollutant+'</span></span>'+
-          '<span style="display:flex;align-items:baseline;gap:0.35rem"><span style="font-size:0.56rem;color:'+oc+';font-weight:600">'+o.category+'</span>'+
-          '<span style="font-family:var(--mono);font-size:0.74rem;font-weight:700;color:'+oc+'">'+o.aqi+'<span style="font-size:0.5rem;color:var(--muted);font-weight:400;margin-left:0.15rem">AQI</span></span></span></div>';
-      }
-      parts += '<div style="background:rgba(255,255,255,0.03);border:1px solid var(--card-border);border-radius:0.6rem;padding:0.5rem 0.7rem">'+
-        '<div style="font-size:0.56rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);font-weight:700;margin-bottom:0.2rem">Current \u00b7 EPA AirNow measured</div>'+
-        obsRows +
-        (d.observedAt?'<div style="font-size:0.48rem;font-family:var(--mono);color:var(--muted);margin-top:0.3rem">Observed '+d.observedAt+'</div>':'')+'</div>';
-    }
-    if (parts) {
-      strip.innerHTML = '<div style="font-size:0.56rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:700;margin:0.9rem 0 0.5rem">Official Outlook</div>' + parts;
-    } else { strip.innerHTML = ''; }
-  }
-  // serve from cache if fresh (<30min)
-  if (_outlookCache && (Date.now() - _outlookCacheTs) < 1800000) { render(_outlookCache); return; }
-  _fetchTO(ENVIROFLASH_PROXY, 8000)
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(d){ _outlookCache = d; _outlookCacheTs = Date.now(); render(d); })
-    .catch(function(){ strip.innerHTML = ''; }); // fail silent — outlook is a bonus, never blocks the tab
-}
-
-// Map an AQI category NAME (from EnviroFlash) to the same palette as numeric AQI.
-function aqiCatColor(cat) {
-  if (!cat) return 'var(--muted)';
-  var c = cat.toLowerCase();
-  if (c.indexOf('good') >= 0) return '#22c55e';
-  if (c.indexOf('moderate') >= 0) return '#a3e635';
-  if (c.indexOf('sensitive') >= 0) return '#eab308';
-  if (c.indexOf('very unhealthy') >= 0) return '#a855f7';
-  if (c.indexOf('unhealthy') >= 0) return '#f97316';
-  if (c.indexOf('hazardous') >= 0) return '#7f1d1d';
-  return 'var(--muted)';
-}
-
-
-// Switch active city from within the AQI tab; loads it if not cached, then re-renders the tab.
-function switchAqiCity(i) {
-  if (i === active) return;
-  active = i;
-  var c = cities[i];
-  var k = c.latitude.toFixed(3)+','+c.longitude.toFixed(3);
-  if (cache[k] && cache[k].aqi) {
-    openAirQuality(); // already loaded — just re-render
-  } else {
-    // load it, then re-render the tab
-    var content = document.getElementById('airquality-content');
-    content.innerHTML = '<div class="loading" style="padding:2rem 0"><div class="spin"></div>Loading '+c.name+'…</div>';
-    Promise.all([getWeather(c.latitude, c.longitude), getAQI(c.latitude, c.longitude)]).then(function(res){
-      cache[k] = {wx:res[0], aqi:res[1]}; cacheTs[k] = Date.now();
-      openAirQuality();
-    }).catch(function(){
-      content.innerHTML = '<div class="r-note" style="padding:1rem;text-align:center">Could not load '+c.name+'.</div>';
-    });
-  }
-}
-
 
 // ─────────────────── STATE ───────────────────
 let cities = JSON.parse(localStorage.getItem('ttweather_v1') || '[]');
@@ -4713,13 +3813,6 @@ async function getWeather(lat, lon) {
   }
 }
 
-// AirNow proxy (measured NowCast AQI). Key lives in the Worker as a secret.
-var AIRNOW_PROXY = 'https://weather-proxy.tymckinney2222.workers.dev/airnow/observation';
-var ENVIROFLASH_PROXY = 'https://weather-proxy.tymckinney2222.workers.dev/enviroflash/forecast';
-var _outlookCache = null;      // {data, ts} — the EnviroFlash feed is single-area for now
-var _outlookCacheTs = 0;
-var _airnowCache = {}; // key "lat,lon,hour" → parsed AirNow result (rate-limit friendly)
-
 // fetch with a hard timeout so a stalled socket can never hang the spinner
 function _fetchTO(url, ms) {
   var ctrl = new AbortController();
@@ -4728,79 +3821,47 @@ function _fetchTO(url, ms) {
     function(e){ clearTimeout(timer); throw e; });
 }
 
-// Pull the best measured US AQI out of AirNow's per-pollutant array.
-// AirNow returns one row per pollutant (O3/PM2.5/PM10); the reported AQI for a
-// location is the MAX across pollutants (the dominant pollutant). Returns
-// { aqi, area, pollutant } or null if no station/empty.
-function _airnowBest(rows) {
-  if (!rows || !rows.length) return null;
-  var best = null;
-  for (var i = 0; i < rows.length; i++) {
-    var row = rows[i];
-    if (row && typeof row.AQI === 'number' && row.AQI >= 0) {
-      if (!best || row.AQI > best.aqi) {
-        best = {
-          aqi: row.AQI,
-          area: row.ReportingArea || '',
-          pollutant: row.ParameterName || ''
-        };
-      }
-    }
-  }
-  return best;
+// Computer estimate (Open-Meteo, everywhere) plus real EPA monitors (AirNow, through the worker).
+// The old AirNow address was shut down on Oct 1, 2026, so this uses the monitor feed instead.
+// Each pollutant uses the nearest monitor within 30 miles, or the estimate if there is none. The worst one is the AQI.
+var ENVIROFLASH_PROXY = 'https://weather-proxy.tymckinney2222.workers.dev/enviroflash/forecast';
+var AIRNOW_BBOX_PROXY = 'https://weather-proxy.tymckinney2222.workers.dev/airnow/bbox';
+var AX_KEYS = { 'PM2.5': 'pm2_5', 'PM10': 'pm10', 'OZONE': 'ozone', 'O3': 'ozone', 'NO2': 'nitrogen_dioxide', 'CO': 'carbon_monoxide', 'SO2': 'sulphur_dioxide' };
+function axSite(n) { return String(n || 'Monitor').replace(/\s+-\s+\d.*$/, '').replace(/^Ft\.? /, 'Fort ').trim(); }
+// Monitors in a box, one entry per site with its worst pollutant first
+function axBox(w, s, e, n) {
+  return _fetchTO(AIRNOW_BBOX_PROXY + '?bbox=' + encodeURIComponent([w, s, e, n].map(function(v) { return v.toFixed(2); }).join(',')), 12000).then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(d) {
+    if (!Array.isArray(d)) throw new Error('airnow');
+    var by = {}, out = [];
+    d.forEach(function(r) {
+      var k = AX_KEYS[String(r.Parameter || '').toUpperCase()], v = r.AQI, t = Date.parse((r.UTC || '') + 'Z');
+      if (!k || typeof v !== 'number' || v < 0 || r.Latitude == null || Date.now() - t > 5 * 3600000) return;
+      var id = r.Latitude.toFixed(4) + ',' + r.Longitude.toFixed(4), m = by[id];
+      if (!m) { m = by[id] = { lat: r.Latitude, lon: r.Longitude, name: axSite(r.SiteName), t: t, p: {}, aqi: -1 }; out.push(m); }
+      m.p[k] = v; if (v > m.aqi) { m.aqi = v; m.top = k; }
+    });
+    return out;
+  });
 }
-
 async function getAQI(lat, lon) {
-  // 1) Open-Meteo is ALWAYS fetched — it supplies every field the app relies on
-  //    (us_aqi, pm2_5, pm10, co, no2, ozone) and works everywhere (modeled).
-  //    We also pull hourly us_aqi (past 6h + next 24h) to power the AQI trend chart.
-  var omPromise = _fetchTO(
-    'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + lat + '&longitude=' + lon +
-    '&current=us_aqi,pm2_5,pm10,carbon_monoxide,nitrogen_dioxide,ozone' +
-    '&hourly=us_aqi&past_days=1&forecast_days=2&timezone=auto', 8000
-  ).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
-
-  // 2) AirNow (measured) is fetched in parallel via the proxy. Cached per hour
-  //    per rounded location because AirNow is rate-limited and updates ~2x/hr.
-  var hourKey = lat.toFixed(2) + ',' + lon.toFixed(2) + ',' + new Date().getHours();
-  var anPromise;
-  if (_airnowCache[hourKey] !== undefined) {
-    anPromise = Promise.resolve(_airnowCache[hourKey]);
-  } else {
-    anPromise = _fetchTO(AIRNOW_PROXY + '?lat=' + lat + '&lon=' + lon + '&distance=25', 8000)
-      .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(d){
-        // Proxy returns the raw AirNow array on success, or {error:true} on failure.
-        var rows = Array.isArray(d) ? d : null;
-        var best = _airnowBest(rows);
-        _airnowCache[hourKey] = best; // may be null (no station) — cache that too
-        return best;
-      })
-      .catch(function(){ _airnowCache[hourKey] = null; return null; });
-  }
-
-  var results = await Promise.all([omPromise, anPromise]);
-  var om = results[0];
-  var airnow = results[1];
-
-  // If Open-Meteo failed entirely, synthesize a minimal shell so the app's
-  // aqi.current reads don't throw. (AirNow-only can still populate the number.)
-  if (!om || !om.current) {
-    om = { current: { us_aqi: null, pm2_5: null, pm10: null,
-      carbon_monoxide: null, nitrogen_dioxide: null, ozone: null } };
-  }
-
-  // 3) Merge: when AirNow has a measured reading, it WINS for the headline AQI.
-  //    Pollutant concentrations stay from Open-Meteo (AirNow's obs endpoint
-  //    reports AQI per pollutant, not the µg/m³ the breakdown bars expect).
-  if (airnow && airnow.aqi != null) {
-    om.current.us_aqi = airnow.aqi;
-    om.current._source = 'airnow';
-    om.current._airnowArea = airnow.area;
-    om.current._airnowPollutant = airnow.pollutant;
-  } else {
-    om.current._source = 'openmeteo';
-  }
+  var P = ['pm2_5', 'pm10', 'ozone', 'nitrogen_dioxide', 'carbon_monoxide', 'sulphur_dioxide'];
+  var res = await Promise.all([
+    _fetchTO('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + lat + '&longitude=' + lon + '&current=us_aqi,' + P.join(',') + ',' + P.map(function(p) { return 'us_aqi_' + p; }).join(',') +
+      '&hourly=us_aqi,us_aqi_pm2_5,us_aqi_pm10,us_aqi_ozone&past_days=1&forecast_days=5&timezone=auto', 9000).then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; }),
+    sxUS(lat, lon) ? sxMemo('MO' + lat.toFixed(2) + ',' + lon.toFixed(2), 10, function() { return axBox(lon - 0.75, lat - 0.6, lon + 0.75, lat + 0.6); }).catch(function() { return null; }) : null
+  ]);
+  var om = res[0] && res[0].current ? res[0] : { current: {} }, c = om.current, me = { latitude: lat, longitude: lon }, S = res[1] || [], best = null;
+  S.forEach(function(m) { m.mi = sxMiles(me, m.lat, m.lon); }); S = S.slice().sort(function(a, b) { return a.mi - b.mi; });
+  c._p = {};
+  P.forEach(function(k) {
+    var m = S.filter(function(x) { return x.p[k] != null && x.mi <= 30; })[0], v = m ? m.p[k] : c['us_aqi_' + k];
+    if (v == null) return;
+    c._p[k] = { aqi: Math.round(v), site: m || null }; if (!best || c._p[k].aqi > best.aqi) best = { k: k, aqi: c._p[k].aqi, site: m || null };
+  });
+  c._sites = S; c._monOk = !!res[1];
+  if (best) { c.us_aqi = best.aqi; c._top = best.k; } else if (c.us_aqi === undefined) c.us_aqi = null;
+  P.forEach(function(k) { if (c[k] === undefined) c[k] = null; });
+  c._source = best && best.site ? 'airnow' : 'openmeteo'; c._airnowArea = best && best.site ? best.site.name : '';
   return om;
 }
 
@@ -5817,16 +4878,7 @@ const overlay = document.getElementById('overlay');
 document.getElementById('add-btn').onclick = openModal;
 document.getElementById('modal-close').onclick = closeModal;
 overlay.addEventListener('click', e => { if (e.target===overlay) closeModal(); });
-document.addEventListener('keydown', e => { if (e.key==='Escape') { b2CloseSheets(); closeYearDetail(); closeModal(); closeDayModal(); closeHistory(); if (hxEl('alert-detail-overlay').classList.contains('open')) { hxEl('alert-detail-overlay').classList.remove('open'); return; } closeStorms(); closeTrip(); closeOutlook(); closeRadar(); closeAqiDetail(); closeAirQuality(); document.getElementById('aurora-overlay').classList.remove('open'); document.getElementById('compare-overlay').classList.remove('open'); document.getElementById('alert-detail-overlay').classList.remove('open'); } });
-document.getElementById('aqi-close').onclick = closeAqiDetail;
-document.getElementById('aqi-overlay').addEventListener('click', e => { if (e.target === document.getElementById('aqi-overlay')) closeAqiDetail(); });
-document.getElementById('airquality-overlay').addEventListener('click', e => { if (e.target === document.getElementById('airquality-overlay')) closeAirQuality(); });
-document.getElementById('airquality-close').onclick = closeAirQuality;
-document.getElementById('aq-tabstrip').addEventListener('click', function(e){
-  var btn = e.target.closest ? e.target.closest('.aq-tab') : null;
-  if (btn && btn.getAttribute('data-aqtab')) setAqTab(btn.getAttribute('data-aqtab'));
-});
-
+document.addEventListener('keydown', e => { if (e.key==='Escape') { b2CloseSheets(); closeYearDetail(); closeModal(); closeDayModal(); closeHistory(); if (hxEl('alert-detail-overlay').classList.contains('open')) { hxEl('alert-detail-overlay').classList.remove('open'); return; } closeStorms(); closeTrip(); closeOutlook(); closeRadar(); closeAirQuality(); document.getElementById('aurora-overlay').classList.remove('open'); document.getElementById('compare-overlay').classList.remove('open'); document.getElementById('alert-detail-overlay').classList.remove('open'); } });
 function openModal() {
   overlay.classList.add('open');
   document.getElementById('city-in').value = '';
@@ -7266,6 +6318,270 @@ document.querySelectorAll('[data-sxl]').forEach(function(b) { b.onclick = functi
 hxEl('sx-me').onclick = function() {
   if (!navigator.geolocation) { sxCard('<strong>This device can’t share its location</strong>'); return; }
   navigator.geolocation.getCurrentPosition(function(p) { var ll = [p.coords.latitude, p.coords.longitude]; sx.map.setView(ll, 7); sxTap(ll); }, function() { sxCard('<strong>Location is off</strong>Allow location for this site in your browser settings.'); }, { timeout: 10000 });
+};
+
+// ─────────────────── AIR 2027 ───────────────────
+// Monitors: EPA AirNow. Smoke areas: NOAA HMS. Fires: NASA FIRMS. All three come through the worker.
+// Forecast maps: NOAA air quality models, no key. Hour by hour: Open-Meteo.
+var AX_W = 'https://weather-proxy.tymckinney2222.workers.dev/', AX_R = 'https://mapservices.weather.noaa.gov/raster/rest/services/air_quality/';
+var AX_BAND = [[50, 'Good', '#4ade80'], [100, 'Moderate', '#fde047'], [150, 'Unhealthy for some', '#fb923c'], [200, 'Unhealthy', '#f87171'], [300, 'Very unhealthy', '#c084fc'], [500, 'Hazardous', '#c2607a']];
+var AX_NAME = { pm2_5: ['Fine particles', 'PM2.5', 'Smoke, exhaust and wood burning'], ozone: ['Ozone', 'O₃', 'Forms on hot, sunny days'], pm10: ['Dust and coarse particles', 'PM10', 'Blowing dust, roads, construction'], nitrogen_dioxide: ['Nitrogen dioxide', 'NO₂', 'Traffic and power plants'], carbon_monoxide: ['Carbon monoxide', 'CO', 'Engines and fires'], sulphur_dioxide: ['Sulfur dioxide', 'SO₂', 'Coal and industry'] };
+var AX_KIND = [['mon', 'Now'], ['pm', 'Particles'], ['o3', 'Ozone'], ['smoke', 'Smoke']], AX_SVC = { pm: 'ndgd_apm25_hr01_bc', o3: 'ndgd_ozone_1hr_avg_time_bc', smoke: 'ndgd_smoke_sfc_1hr_avg_time' };
+var ax = { tab: 'air', city: null, kind: 'mon', on: { mon: true, plume: false, fire: false }, F: [], i: 0, tok: 0 };
+function axB(a) { for (var i = 0; i < 5; i++) if (a <= AX_BAND[i][0]) return AX_BAND[i]; return AX_BAND[5]; }
+function aqiColor(a) { return axB(a)[2]; }
+function aqiCat(a) { return a > 100 && a <= 150 ? 'Unhealthy for Sensitive Groups' : axB(a)[1]; }
+
+// ── Data ──
+function axAir(c) { return sxMemo('AQ' + hxKey(c), 10, function() { return getAQI(c.latitude, c.longitude).then(function(d) { if (!d || d.current.us_aqi == null) throw new Error('air'); return d; }); }); }
+function axPlumes() { return sxMemo('HMS', 30, function() { return sxJ(AX_W + 'hms/smoke').then(function(d) {
+  var m = String(d.stamp || '').match(/^(\d{4})(\d{3}) (\d{2})(\d{2})/);
+  return { t: m ? Date.UTC(+m[1], 0, +m[2], +m[3], +m[4]) : 0, a: (d.smoke || []).filter(function(s) { return s.rings && s.rings[0] && s.rings[0].length > 2; }) };
+}); }); }
+function axFires(w, s, e, n) { var b = [w, s, e, n].map(function(v) { return v.toFixed(1); }).join(','); return sxMemo('FR' + b, 15, function() { return sxJ(AX_W + 'firms/fires?bbox=' + b + '&days=1').then(function(d) { return (d.fires || []).map(function(f) { var t = ('000' + (f.acqTime || '0')).slice(-4); f.t = Date.parse(f.acqDate + 'T' + t.slice(0, 2) + ':' + t.slice(2) + ':00Z'); return f; }); }); }); }
+function axIn(c, rings) { var odd = false; rings.forEach(function(r) { for (var i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][0] > c.latitude) !== (r[j][0] > c.latitude) && c.longitude < (r[j][1] - r[i][1]) * (c.latitude - r[i][0]) / (r[j][0] - r[i][0]) + r[i][1]) odd = !odd; }); return odd; }
+
+// ── Page ──
+function openAirQuality(c) {
+  c = c && c.latitude != null ? c : cities[active]; if (c) ax.city = { name: c.name, latitude: c.latitude, longitude: c.longitude };
+  ax.tab = 'air'; hxEl('air-page').classList.add('open'); axShell(); axShow();
+}
+function openAqiDetail(i) { if (cities[i]) openAirQuality(cities[i]); }
+function closeAirQuality() { hxEl('air-page').classList.remove('open'); hxEl('ax-search').hidden = true; axStop(); axCard(''); }
+function axShell() {
+  var list = cities.slice(), same = function(c) { return ax.city && hxKey(c) === hxKey(ax.city); };
+  if (ax.city && !list.some(same)) list.push(ax.city);
+  ax.list = list;
+  hxEl('ax-cities').innerHTML = list.map(function(c, i) { return '<button type="button" data-ac="' + i + '" class="' + (same(c) ? 'on' : '') + '" aria-pressed="' + !!same(c) + '">' + b2Esc(c.name) + '</button>'; }).join('') + '<button type="button" class="hx-find" data-ac="find" aria-label="Search any city"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5L20 20"/></svg></button>';
+  hxEl('ax-tabs').innerHTML = [['air', 'Your air'], ['map', 'Map']].map(function(t) { var on = t[0] === ax.tab; return '<button type="button" role="tab" data-at="' + t[0] + '" aria-selected="' + on + '" class="' + (on ? 'on' : '') + '">' + t[1] + '</button>'; }).join('');
+  hxEl('ax-body').hidden = ax.tab === 'map'; hxEl('ax-mapbox').hidden = ax.tab !== 'map';
+}
+function axShow() {
+  var tok = ++ax.tok, el = hxEl('ax-body'), c = ax.city;
+  if (ax.tab === 'map') { axMap(); return; } axStop();
+  if (!c) { el.innerHTML = '<div class="sx-in"><p class="hx-wait">Search for a city to see its air.</p></div>'; hxEl('ax-search').hidden = false; return; }
+  el.innerHTML = '<div class="sx-in"><div class="hx-wait"><div class="spin"></div>Checking the air</div></div>'; el.scrollTop = 0;
+  axAir(c).then(function(d) { if (tok === ax.tok) axDraw(d, tok); }).catch(function() { if (tok === ax.tok) el.innerHTML = '<div class="sx-in"><div class="hx-wait">The air readings didn’t load. Check your connection, or try again in a minute.<br><button class="b2-btn" type="button" onclick="axShow()">Try again</button></div></div>'; });
+}
+
+// ── Your air tab ──
+function axDial(a) {
+  var cx = 208, cy = 176, R = 132, lim = [0, 50, 100, 150, 200, 300, 500], s = '', i, b = axB(a), at = function(f, r) { var t = Math.PI * (1 - f); return (cx + r * Math.cos(t)).toFixed(1) + ' ' + (cy - r * Math.sin(t)).toFixed(1); };
+  for (i = 0; i < 6; i++) {
+    s += '<path d="M' + at(i / 6 + 0.006, R) + ' A' + R + ' ' + R + ' 0 0 1 ' + at((i + 1) / 6 - 0.006, R) + '" fill="none" stroke="' + AX_BAND[i][2] + '" stroke-width="24" stroke-opacity="' + (AX_BAND[i] === b ? 1 : 0.38) + '"/>';
+    if (i) { var p = at(i / 6, R + 25).split(' '); s += hxTx(+p[0], +p[1] + 4, lim[i], { a: 'middle', s: 14, c: '#c4c7d8' }); }
+  }
+  var v = Math.min(500, a), k = 0; while (k < 5 && v > lim[k + 1]) k++;
+  var q = at((k + (v - lim[k]) / (lim[k + 1] - lim[k])) / 6, R).split(' ');
+  s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="15" fill="#fff" stroke="#0b0e14" stroke-width="4"/>' + hxTx(cx, cy - 26, a, { a: 'middle', s: 72, w: 700, c: '#fff' }) + hxTx(cx, cy + 4, b[1], { a: 'middle', s: b[1].length > 12 ? 19 : 23, w: 700, c: b[2] });
+  return '<svg class="ax-dial" viewBox="0 0 416 196" role="img" aria-label="Air quality index ' + a + ', ' + b[1] + '">' + s + '</svg>';
+}
+function axFrom(c, s) { return s.mi < 2 ? 'in town' : Math.round(s.mi) + ' mi ' + sxDir(c, s.lat, s.lon); }
+function axDraw(d, tok) {
+  var c = ax.city, u = d.current, a = u.us_aqi, top = u._top, P = u._p || {}, t = P[top] || {}, nm = b2Esc(c.name), h;
+  h = axDial(a) + '<p class="ax-src">' + (top ? 'Mostly ' + AX_NAME[top][0].toLowerCase() + (t.site ? ', measured ' + sxTime(t.site.t) + ' at ' + b2Esc(t.site.name) + ', ' + axFrom(c, t.site) : '. This is a computer estimate' + (u._monOk === false && sxUS(c.latitude, c.longitude) ? ' because the monitors didn’t load' : '; no monitor for it within 30 miles')) + '.' : 'Computer estimate.') + '</p><div id="ax-off"></div>';
+  h += '<div class="ax-tip">' + aqiHealthByGroup(a).map(function(g) { return '<p><b>' + g.who + '.</b> ' + g.text + '</p>'; }).join('') + '</div>';
+  h += '<h4 class="hx-h">The next few days</h4><div id="ax-fc"></div>';
+  h += '<h4 class="hx-h">What’s in the air</h4>';
+  var mx = 100; Object.keys(P).forEach(function(k) { mx = Math.max(mx, P[k].aqi); });
+  h += Object.keys(AX_NAME).filter(function(k) { return P[k]; }).sort(function(x, y) { return P[y].aqi - P[x].aqi; }).map(function(k) { var p = P[k], n = AX_NAME[k]; return '<div class="ax-p"><div>' + n[0] + '</div><b>' + p.aqi + '</b><i><u style="width:' + Math.max(2, p.aqi / mx * 100).toFixed(0) + '%;background:' + aqiColor(p.aqi) + '"></u></i><span>' + n[2] + '. ' + (p.site ? 'Measured, ' + axFrom(c, p.site) : 'Estimated' + (u[k] != null ? ', ' + (u[k] < 10 ? u[k].toFixed(1) : Math.round(u[k])) + ' µg/m³' : '')) + '.</span></div>'; }).join('');
+  h += '<h4 class="hx-h">Smoke and fires</h4><p class="hx-sub" id="ax-sm">Checking</p><button class="b2-btn" type="button" data-axmap="smoke">See the smoke forecast map</button>';
+  if (sxUS(c.latitude, c.longitude)) h += '<h4 class="hx-h">Nearby monitors</h4>' + (u._sites && u._sites.length ? u._sites.slice(0, 5).map(function(s) { return '<div class="sx-row"><button type="button" data-axs="' + s.lat + ',' + s.lon + '"><strong><em class="ax-n" style="background:' + aqiColor(s.aqi) + '">' + s.aqi + '</em>' + b2Esc(s.name) + '</strong><span>' + AX_NAME[s.top][0] + ', ' + axFrom(c, s) + ', ' + sxTime(s.t) + ' reading</span></button><button type="button" class="p" data-axs="' + s.lat + ',' + s.lon + '" aria-label="Show on the map">' + sxPin() + '</button></div>'; }).join('') : '<p class="hx-sub">' + (u._monOk ? 'None within about 40 miles.' : 'They didn’t load. Try again in a minute.') + '</p>');
+  if (cities.length > 1) h += '<h4 class="hx-h">Your cities</h4><div id="ax-all"></div>';
+  hxEl('ax-body').innerHTML = '<div class="sx-in">' + h + '<p class="hx-note">0 to 50 is good; over 100 is a problem for some people. Monitors: EPA AirNow. Estimates and hourly forecast: Open-Meteo. Advice follows the EPA’s air quality guide.</p></div>';
+  axHours(d); axSmokeLine(c, tok); axOfficial(c, tok); if (cities.length > 1) axCities(tok);
+}
+function axHours(d) {
+  var H = d.hourly, el = hxEl('ax-fc'); if (!H || !H.time) { el.innerHTML = '<p class="hx-sub">The hourly forecast didn’t load.</p>'; return; }
+  var off = (d.utc_offset_seconds || 0) * 1000, now = Math.floor((Date.now() + off) / 3600000) * 3600000, R = [];
+  H.time.forEach(function(t, i) { var ms = Date.parse(t + 'Z'), v = H.us_aqi[i]; if (v == null || ms < now - 12 * 3600000) return; var k = ['pm2_5', 'ozone', 'pm10'].sort(function(a, b) { return ((H['us_aqi_' + b] || [])[i] || 0) - ((H['us_aqi_' + a] || [])[i] || 0); })[0]; R.push({ t: ms, v: Math.round(v), k: k }); });
+  if (R.length < 3) { el.innerHTML = '<p class="hx-sub">No hourly forecast here.</p>'; return; }
+  var n = R.length, o = 30, w = (416 - o) / n, mx = 100, pk = null, ni = 0; R.forEach(function(r, i) { mx = Math.max(mx, r.v); if (r.t === now) ni = i; if (r.t >= now && (!pk || r.v > pk.v)) pk = r; });
+  mx = Math.ceil(mx / 50) * 50; var y0 = 168, y = function(v) { return y0 - v / mx * 142; }, s = '<rect class="hx-hl" x="0" y="0" width="' + Math.max(3, w).toFixed(2) + '" height="' + y0 + '" fill="#fff" fill-opacity="0.4"/>';
+  var day = function(t, l) { return b2DayOf(t) === b2DayOf(now) ? (l ? 'today' : 'Today') : b2DayOf(t) === b2DayOf(now) + 1 && l ? 'tomorrow' : new Date(t).toLocaleDateString('en-US', { weekday: l ? 'long' : 'short', timeZone: 'UTC' }); };
+  (mx > 200 ? [100, 200, 300] : [50, 100, 150]).forEach(function(v) { if (v <= mx) s += hxLine(o, y(v), 416, y(v), 'rgba(255,255,255,0.22)', 1, ' stroke-dasharray="3 4"') + hxTx(o - 6, y(v) + 5, v, { a: 'end', s: 13 }); });
+  R.forEach(function(r, i) { s += hxBox(o + i * w, y(r.v), Math.max(1, w - 0.7), y0 - y(r.v), aqiColor(r.v), 1, r.t < now ? 0.4 : 1); if (new Date(r.t).getUTCHours() === 0 && i) s += hxLine(o + i * w, 14, o + i * w, y0, 'rgba(255,255,255,0.3)', 1); if (new Date(r.t).getUTCHours() === 12 && i > 2 && i < n - 2) s += hxTx(o + (i + 0.5) * w, y0 + 19, day(r.t), { a: 'middle', s: 14 }); });
+  s += hxLine(o, y0, 416, y0, 'rgba(255,255,255,0.35)', 1) + hxLine(o + ni * w, 4, o + ni * w, y0, '#fff', 2) + hxTx(o + ni * w + 5, 13, 'Now', { a: 'start', s: 13, w: 700, c: '#fff' });
+  var last = R[n - 1], say = pk.v <= 50 ? 'Expected to stay good through ' + day(last.t, 1) + '.' : 'Worst around ' + b2Hr(pk.t) + ' ' + day(pk.t, 1) + ' at ' + pk.v + ', ' + axB(pk.v)[1].toLowerCase() + '.';
+  var bt = null; for (var i = 0; i < n - 2; i++) { var hh = new Date(R[i].t).getUTCHours(); if (R[i].t > now && R[i].t < now + 36 * 3600000 && hh >= 7 && hh <= 17) { var m = (R[i].v + R[i + 1].v + R[i + 2].v) / 3; if (!bt || m < bt.m) bt = { m: m, t: R[i].t }; } }
+  if (bt && bt.m <= 100 && pk.v > 50 && pk.v - bt.m > 12) say += ' Cleanest daytime stretch: ' + b2Hr(bt.t) + ' to ' + b2Hr(bt.t + 3 * 3600000) + ' ' + day(bt.t, 1) + '.';
+  var cur = d.current.us_aqi, gap = cur - R[ni].v;
+  if (d.current._source === 'airnow' && Math.abs(gap) > 25) say = 'Heads up: the monitor reads ' + cur + ' right now, but this forecast says ' + R[ni].v + '. Trust the monitor, and expect ' + (gap > 0 ? 'worse' : 'better') + ' air than shown for the next few hours.';
+  el.innerHTML = '<p class="hx-sub">' + say + '</p><div class="hx-read" id="ax-hr"></div>' + hxSvg('ax-hc', 190, s, 'Hourly air quality forecast');
+  hxCols('ax-hc', n, function(i) { var r = R[i]; hxEl('ax-hr').innerHTML = '<strong>' + day(r.t) + ' ' + b2Hr(r.t) + '</strong><span style="color:' + aqiColor(r.v) + '">' + r.v + ', ' + axB(r.v)[1].toLowerCase() + '</span><span>' + AX_NAME[r.k][0] + '</span>'; }, R.indexOf(pk), o);
+}
+function axSmokeLine(c, tok) {
+  var no = function() { return null; };
+  Promise.all([axPlumes().catch(no), axFires(c.longitude - 1.9, c.latitude - 1.45, c.longitude + 1.9, c.latitude + 1.45).catch(no)]).then(function(r) {
+    var el = hxEl('ax-sm'); if (tok !== ax.tok || !el) return; var S = r[0], F = r[1], o = [], wst = null;
+    if (!S) o.push('The smoke map didn’t load.');
+    else if (!(c.latitude > 5 && c.latitude < 72 && c.longitude > -170 && c.longitude < -50)) o.push('NOAA’s smoke map covers North America only.');
+    else { ['Heavy', 'Medium', 'Light'].forEach(function(k) { if (!wst && S.a.some(function(s) { return s.density === k && axIn(c, s.rings); })) wst = k; }); o.push((wst ? wst + ' smoke overhead' : 'No smoke overhead') + (S.t ? ' on NOAA’s ' + sxWhen(S.t) + ' satellite map.' : '.')); }
+    if (!F) o.push('Fire detections didn’t load.');
+    else { F = F.map(function(f) { return { f: f, m: sxMiles(c, f.lat, f.lon) }; }).filter(function(f) { return f.m <= 100; }).sort(function(a, b) { return a.m - b.m; }); o.push(F.length ? 'Satellites saw ' + F.length + ' hot spot' + (F.length > 1 ? 's' : '') + ' within 100 miles today, the closest ' + Math.round(F[0].m) + ' miles ' + sxDir(c, F[0].f.lat, F[0].f.lon) + '. Gas flares and factories can show up too.' : 'Satellites saw no fires within 100 miles today.'); }
+    el.textContent = o.join(' ');
+  });
+}
+// The state forecast feed covers the Fort Collins area only
+function axOfficial(c, tok) {
+  if (sxMiles({ latitude: 40.585, longitude: -105.084 }, c.latitude, c.longitude) > 30) return;
+  sxMemo('EF', 30, function() { return sxJ(ENVIROFLASH_PROXY); }).then(function(d) {
+    var el = hxEl('ax-off'); if (tok !== ax.tok || !el || !d || d.error) return;
+    var n = new Date(), k = function(x) { var z = function(v) { return (v < 10 ? '0' : '') + v; }; return z(x.getMonth() + 1) + '/' + z(x.getDate()) + '/' + x.getFullYear(); }, tm = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1), F = d.forecasts || [], A = F.filter(function(f) { return f.date === k(n); })[0], B = F.filter(function(f) { return f.date === k(tm); })[0], w = function(f) { return f.category.toLowerCase() + (f.pollutant ? ' for ' + f.pollutant.replace(/Particle Pollution \(2\.5 microns\)/i, 'fine particles').replace(/Particle Pollution \(10 microns\)/i, 'dust').toLowerCase() : ''); }, h = '';
+    if (d.actionDay && (A || B)) h += '<div class="ax-act"><b>Air quality action day</b>' + b2Esc(d.actionDayText || 'The state asks people to drive less and avoid burning.') + '</div>';
+    if (A || B) h += '<p class="ax-src" style="margin-top:8px">State forecast for the Fort Collins area: ' + (A ? w(A) + ' today' : '') + (A && B ? (A.category === B.category && A.pollutant === B.pollutant ? ' and tomorrow' : ', ' + w(B) + ' tomorrow') : B ? w(B) + ' tomorrow' : '') + '.</p>';
+    el.innerHTML = h;
+  }).catch(function() {});
+}
+function axCities(tok) {
+  var V = cities.map(function() { return undefined; }), draw = function() {
+    var el = hxEl('ax-all'); if (!el || tok !== ax.tok) return; var mx = 100; V.forEach(function(v) { if (v) mx = Math.max(mx, v); });
+    el.innerHTML = cities.map(function(c, i) { var v = V[i]; return '<button type="button" class="ax-c" data-ac="' + i + '"><span>' + b2Esc(c.name) + '</span><i style="width:' + (v ? Math.max(3, v / mx * 100).toFixed(0) : 0) + '%;background:' + (v ? aqiColor(v) : 'none') + '"></i><b>' + (v === undefined ? '…' : v === null ? '–' : v) + '</b></button>'; }).join('');
+  };
+  draw(); cities.forEach(function(c, i) { axAir(c).then(function(d) { V[i] = d.current.us_aqi; }).catch(function() { V[i] = null; }).then(draw); });
+}
+
+// ── Map tab ──
+function axMap() {
+  b2Leaflet().then(function() {
+    if (ax.tab !== 'map') return;
+    if (!ax.map) {
+      var m = ax.map = L.map('ax-map', { zoomControl: false, attributionControl: false, minZoom: 3, maxZoom: 12, zoomSnap: 0.5 }).setView([39, -98], 4);
+      [['axr', 355], ['axs', 365], ['axl', 450], ['axm', 458], ['axv', 460]].forEach(function(p) { m.createPane(p[0]); m.getPane(p[0]).style.zIndex = p[1]; if (p[0] !== 'axv' && p[0] !== 'axm') m.getPane(p[0]).style.pointerEvents = 'none'; });
+      b2Base(m, 'axl'); ['plumes', 'fires', 'pins', 'mons'].forEach(function(k) { ax[k] = L.layerGroup().addTo(m); });
+      m.on('click', function(e) { axTap(e.latlng); });
+      m.on('moveend', function() { clearTimeout(ax.mv); ax.mv = setTimeout(function() { axMons(); axFireDots(); axField(true); }, 400); });
+    }
+    ax.map.invalidateSize();
+    var c = ax.city, k = c ? hxKey(c) : '';
+    if (ax.go) { ax.map.setView(ax.go, 9, { animate: false }); ax.go = null; ax.at = k; }
+    else if (ax.at !== k) { ax.at = k; ax.map.setView(c ? [c.latitude, c.longitude] : [39, -98], c ? 7 : 4, { animate: false }); if (c) ax.map.panBy([0, 70], { animate: false }); }
+    ax.pins.clearLayers(); ax.list.forEach(function(c) { var on = ax.city && hxKey(c) === hxKey(ax.city); L.circleMarker([c.latitude, c.longitude], { radius: on ? 6 : 4, color: '#000', weight: 2, fillColor: on ? '#fff' : '#68a7fa', fillOpacity: 1, pane: 'axv', interactive: false }).addTo(ax.pins).bindTooltip(b2Esc(c.name), { permanent: true, direction: 'right', offset: [8, 0], className: 'rx-city' }); });
+    axTogs(); axMons(); axPlumeDraw(); axFireDots(); axField();
+  }).catch(function() { hxEl('ax-key').innerHTML = '<p>The map didn’t load. Check your connection.</p><button class="b2-btn" type="button" onclick="axShow()">Try again</button>'; });
+}
+function axTogs() { document.querySelectorAll('[data-axl]').forEach(function(b) { b.setAttribute('aria-pressed', ax.on[b.getAttribute('data-axl')]); }); }
+function axMons() {
+  var tok = ax.mt = (ax.mt || 0) + 1; if (!ax.map || ax.tab !== 'map') return; if (!ax.on.mon) { ax.mons.clearLayers(); return; }
+  var b = ax.map.getBounds().pad(0.1), z = ax.map.getZoom(), r = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map(function(v) { return Math.round(v * 5) / 5; });
+  sxMemo('MB' + r.join(','), 10, function() { return axBox(r[0], r[1], r[2], r[3]); }).then(function(S) {
+    if (tok !== ax.mt) return; ax.mons.clearLayers(); ax.nm = S.length;
+    S.slice().sort(function(a, b) { return a.aqi - b.aqi; }).forEach(function(s) {
+      var o = z >= 6.5 && S.length < 150 ? L.marker([s.lat, s.lon], { pane: 'axm', zIndexOffset: s.aqi, icon: L.divIcon({ className: '', html: '<div class="ax-dot" style="background:' + aqiColor(s.aqi) + '">' + s.aqi + '</div>', iconSize: [30, 30] }) }) : L.circleMarker([s.lat, s.lon], { pane: 'axm', radius: 6, color: '#0b0e14', weight: 1.5, fillColor: aqiColor(s.aqi), fillOpacity: 1, bubblingMouseEvents: false });
+      o.on('click', function() { axCard('<strong>' + s.aqi + ', ' + axB(s.aqi)[1].toLowerCase() + '</strong>' + b2Esc(s.name) + ', ' + sxTime(s.t) + ' reading<br>' + Object.keys(s.p).sort(function(x, y) { return s.p[y] - s.p[x]; }).map(function(k) { return AX_NAME[k][0] + ' ' + s.p[k]; }).join(', ')); }).addTo(ax.mons);
+    });
+  }).catch(function() { if (tok === ax.mt && ax.kind === 'mon') axCard('<strong>Monitors didn’t load</strong>Move the map or try again in a minute.'); });
+}
+function axPlumeDraw() {
+  if (!ax.map) return; if (!ax.on.plume) { ax.plumes.clearLayers(); return; }
+  axPlumes().then(function(d) { if (!ax.on.plume) return; ax.plumes.clearLayers(); var S = { Light: ['#d9c9a8', 0.16], Medium: ['#d99f5c', 0.3], Heavy: ['#c9622f', 0.48] }; ['Light', 'Medium', 'Heavy'].forEach(function(k) { d.a.forEach(function(p) { if (p.density === k) L.polygon(p.rings, { pane: 'axs', color: S[k][0], weight: 1.5, fillColor: S[k][0], fillOpacity: S[k][1], interactive: false }).addTo(ax.plumes); }); }); axKey(); }).catch(function() { axCard('<strong>Smoke areas didn’t load</strong>Try the Smoke seen button again in a minute.'); });
+}
+function axFireDots() {
+  var tok = ax.ft = (ax.ft || 0) + 1; if (!ax.map || ax.tab !== 'map') return; if (!ax.on.fire) { ax.fires.clearLayers(); return; }
+  var b = ax.map.getBounds();
+  axFires(Math.max(-179, b.getWest()), b.getSouth(), Math.min(179, b.getEast()), b.getNorth()).then(function(F) {
+    if (tok !== ax.ft) return; ax.fires.clearLayers(); var all = F.length; F = F.slice().sort(function(a, b) { return (b.frp || 0) - (a.frp || 0); }).slice(0, 800);
+    F.forEach(function(f) { L.circleMarker([f.lat, f.lon], { pane: 'axv', radius: Math.max(4, Math.min(13, 3 + Math.sqrt(f.frp || 0))), color: '#3b0a00', weight: 1, fillColor: '#ff5a1f', fillOpacity: 0.9, bubblingMouseEvents: false }).on('click', function() { axCard('<strong>Hot spot seen ' + sxWhen(f.t) + '</strong>Strength ' + (f.frp == null ? 'unknown' : f.frp + ' megawatts' + (f.frp < 5 ? ', small' : f.frp < 50 ? ', moderate' : ', strong')) + '<br>Could be a wildfire, a planned burn, or an industrial flare.'); }).addTo(ax.fires); });
+    if (!all && !ax.fq) axCard('<strong>No hot spots in this area today</strong>'); ax.fq = true;
+  }).catch(function() { if (tok === ax.ft) axCard('<strong>Fire detections didn’t load</strong>Try the Fires button again in a minute.'); });
+}
+function axKey() {
+  var k = ax.kind, ramp = function(c, a, b) { return '<div class="rx-ramp" style="background:linear-gradient(90deg,' + c + ')"></div><div class="rx-lab"><span>' + a + '</span><span>' + b + '</span></div>'; }, sw = function(a) { return '<div class="rx-sw">' + a.map(function(s) { return '<span><i style="background:' + s[0] + '"></i>' + s[1] + '</span>'; }).join('') + '</div>'; }, h = '';
+  if (k === 'mon') h = sw(AX_BAND.map(function(b) { return [b[2], b[1]]; }));
+  else if (k === 'pm') h = ramp('#009a00,#7ccc2a,#ffff4d,#f5a742,#ee1c25', 'Cleaner', 'Dirtier');
+  else if (k === 'o3') h = ramp('#0f7be0,#1fb0a8,#6cb800,#e6e000,#f5a742,#ee1c25', 'Lower', 'Higher');
+  else h = ramp('rgba(196,160,150,0.35),#a5705f,#5b2a20,#2a0d08', 'Thin', 'Thick');
+  if (ax.on.plume) h += '<div style="height:8px"></div>' + sw([['#d9c9a8', 'Light smoke'], ['#d99f5c', 'Medium'], ['#c9622f', 'Heavy']]);
+  hxEl('ax-key').innerHTML = h + '<p class="rx-src">' + (k === 'mon' ? 'Monitors: EPA AirNow. Tap a number, or anywhere for an estimate.' : 'Forecast: NOAA ' + ({ pm: 'fine particle', o3: 'ozone', smoke: 'ground-level smoke' })[k] + ' model. Tap the map for an estimate.') + ' Map: Esri.</p>';
+}
+
+// ── Forecast pictures: one per 3 hours out to 2 days, loaded two at a time ──
+function axField(move) {
+  if (!ax.map || ax.tab !== 'map') return;
+  hxEl('ax-kinds').innerHTML = hxSegs('ax-kind', AX_KIND, ax.kind); if (!move) axKey();
+  var tok = ax.rt = (ax.rt || 0) + 1, old = ax.F.map(function(f) { return f.layer; }).filter(Boolean).concat(ax.old || []); ax.old = old; ax.F = [];
+  var c = ax.map.getCenter(), svc = AX_SVC[ax.kind];
+  if (!svc || !sxUS(c.lat, c.lng)) { axClear(); axStop(); axFull(); hxEl('ax-tb').hidden = true; if (svc) hxEl('ax-key').innerHTML = '<p>NOAA’s forecast maps cover the lower 48 states.</p>'; return; }
+  // Each forecast ends at a different hour. Past its end the picture is blank, which would look like clean air, so stop there.
+  sxMemo('TX' + svc, 20, function() { return sxJ(AX_R + svc + '/ImageServer?f=json').then(function(d) { var e = d.timeInfo && d.timeInfo.timeExtent; if (!e) throw new Error('time'); return e[1]; }); }).catch(function() { return Date.now() + 86400000; }).then(function(end) { if (tok === ax.rt && ax.tab === 'map') axFrames(tok, svc, end, move); });
+}
+function axFrames(tok, svc, end, move) {
+  var b = ax.map.getBounds().pad(0.1), a = L.CRS.EPSG3857.project(b.getSouthWest()), z = L.CRS.EPSG3857.project(b.getNorthEast()), s = ax.map.getSize(), t0 = Math.floor(Date.now() / 3600000) * 3600000, i;
+  for (i = 0; i < 16 && t0 + i * 10800000 <= end; i++) ax.F.push({ t: t0 + i * 10800000, b: b, url: AX_R + svc + '/ImageServer/exportImage?bbox=' + [a.x, a.y, z.x, z.y].map(Math.round).join(',') + '&bboxSR=3857&imageSR=3857&size=' + Math.round(s.x * 1.2) + ',' + Math.round(s.y * 1.2) + '&format=png32&transparent=true&time=' + (t0 + i * 10800000) + '&f=image' });
+  if (!ax.F.length) { axClear(); axStop(); axFull(); hxEl('ax-tb').hidden = true; hxEl('ax-key').innerHTML = '<p>NOAA’s newest forecast isn’t out yet. Try again in an hour or so.</p>'; return; }
+  hxEl('ax-tb').hidden = false; hxEl('ax-range').max = ax.F.length - 1; ax.ok = ax.bad = 0; ax.i = move ? Math.min(ax.i, ax.F.length - 1) : 0; axFrame(ax.i); axPump(tok);
+}
+function axClear() { (ax.old || []).forEach(function(l) { ax.map.removeLayer(l); }); ax.old = []; }
+function axGet(f, tok) {
+  f.layer = L.imageOverlay(f.url, f.b, { opacity: 0, pane: 'axr', className: 'rx-img' });
+  f.layer.on('load', function() { f.done = f.ready = true; if (tok !== ax.rt) return; ax.ok++; if (ax.F[ax.i] === f) axFrame(ax.i); axPump(tok); });
+  f.layer.on('error', function() {
+    if (!f.again) { f.again = true; setTimeout(function() { if (tok === ax.rt) f.layer.setUrl(f.url + '&r=1'); }, 900); return; }   // NOAA's map server drops a request now and then
+    f.done = f.dead = true; if (tok !== ax.rt) return; ax.bad++; if (ax.F[ax.i] === f) axFrame(ax.i);
+    if (!ax.ok && ax.bad >= 3) { axClear(); axStop(); axFull(); hxEl('ax-tb').hidden = true; hxEl('ax-key').innerHTML = '<p>NOAA’s forecast map isn’t answering right now.</p><button class="b2-btn" type="button" onclick="axField()">Try again</button>'; ax.rt++; return; } axPump(tok);
+  });
+  f.layer.addTo(ax.map);
+}
+function axPump(tok) {
+  if (tok !== ax.rt) return; var F = ax.F, busy = F.filter(function(f) { return f.layer && !f.done; }).length, k;
+  for (k = 0; k < F.length && busy < 2; k++) { var f = F[(ax.i + k) % F.length]; if (!f.layer && (ax.play || k < 3)) { axGet(f, tok); busy++; } }
+}
+function axFrame(i) {
+  var F = ax.F, f = F[i]; if (!f) return; ax.i = i; ax.map.getPane('axm').style.opacity = i ? 0.3 : 1;   // monitor readings are for now, not later
+  if (!f.layer) axGet(f, ax.rt);
+  if (f.ready) { F.forEach(function(g) { if (g.layer && g !== f) g.layer.setOpacity(0); }); f.layer.setOpacity(ax.kind === 'smoke' ? 0.9 : 0.5); axClear(); }
+  var h = Math.round((f.t - Date.now()) / 3600000), d = new Date(f.t);
+  hxEl('ax-clock').textContent = (d.toDateString() === new Date().toDateString() ? 'Today' : d.toLocaleDateString('en-US', { weekday: 'long' })) + ' ' + sxTime(f.t);
+  hxEl('ax-ago').textContent = f.dead ? 'This hour is missing' : !f.ready ? 'Loading' : i ? 'Forecast, in ' + h + ' hours' : 'Forecast for this hour';
+  hxEl('ax-range').value = i; hxEl('ax-range').setAttribute('aria-valuetext', hxEl('ax-clock').textContent);
+  hxEl('ax-play').innerHTML = '<svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + (ax.play ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4l13 8-13 8z') + '"/></svg>'; hxEl('ax-play').setAttribute('aria-label', ax.play ? 'Pause' : 'Play');
+}
+function axFull() { if (ax.map) ax.map.getPane('axm').style.opacity = 1; }
+function axStop() { ax.play = false; clearTimeout(ax.pt); if (ax.F.length) axFrame(ax.i); }
+function axGo() {
+  ax.play = true; axFrame(ax.i); axPump(ax.rt); var wait = 0;
+  (function go() { if (!ax.play) return; var n = (ax.i + 1) % ax.F.length, k = 0; while (ax.F[n] && ax.F[n].dead && k++ < ax.F.length) n = (n + 1) % ax.F.length; if (ax.F[n] && ax.F[n].ready) { wait = 0; axFrame(n); ax.pt = setTimeout(go, n === ax.F.length - 1 ? 1300 : 480); } else { if (!ax.F.length || ++wait > 120) { axStop(); return; } axPump(ax.rt); ax.pt = setTimeout(go, 200); } })();
+}
+function axCard(h) { var c = hxEl('ax-card'); c.hidden = !h; c.innerHTML = h ? h + '<button type="button" class="b2-ib x" aria-label="Close" onclick="axUntap()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : ''; if (!h && ax.spot) { ax.map.removeLayer(ax.spot); ax.spot = null; } }
+function axUntap() { ax.sk = (ax.sk || 0) + 1; axCard(''); }
+function axTap(ll) {
+  ll = L.latLng(ll).wrap(); axCard(''); var k = ax.sk = (ax.sk || 0) + 1, c = { latitude: ll.lat, longitude: ll.lng };
+  ax.spot = L.circleMarker(ll, { radius: 9, color: '#fff', weight: 3, fill: false, pane: 'axv', interactive: false }).addTo(ax.map); axCard('<strong>Checking this spot</strong>');
+  axAir(c).then(function(d) {
+    if (k !== ax.sk) return; var u = d.current, t = (u._p || {})[u._top] || {}, H = d.hourly, h = '<strong>' + u.us_aqi + ', ' + axB(u.us_aqi)[1].toLowerCase() + '</strong>' + (u._top ? AX_NAME[u._top][0] + (t.site ? ', measured at ' + b2Esc(t.site.name) + ', ' + axFrom(c, t.site) : ', computer estimate') : ''), pk = null, now = Date.now() + (d.utc_offset_seconds || 0) * 1000;
+    if (H && H.time) H.time.forEach(function(x, i) { var ms = Date.parse(x + 'Z'); if (H.us_aqi[i] != null && ms > now && ms < now + 86400000 && (!pk || H.us_aqi[i] > pk.v)) pk = { v: Math.round(H.us_aqi[i]), t: ms }; });
+    if (pk) h += '<br>Next 24 hours: up to ' + pk.v + ' around ' + b2Hr(pk.t) + ' local time'; axCard(h);
+  }).catch(function() { if (k === ax.sk) axCard('<strong>No reading for this spot right now</strong>'); });
+}
+
+// ── Wiring ──
+hxEl('ax-close').onclick = closeAirQuality;
+function axPickCity(c) { ax.city = { name: c.name, latitude: c.latitude, longitude: c.longitude }; hxEl('ax-search').hidden = true; axUntap(); axShell(); axShow(); }
+hxEl('ax-tabs').addEventListener('click', function(e) { var t = e.target.closest('[data-at]'); if (!t) return; ax.tab = t.getAttribute('data-at'); axShell(); axShow(); });
+hxEl('ax-cities').addEventListener('click', function(e) {
+  var t = e.target.closest('[data-ac]'); if (!t) return; var v = t.getAttribute('data-ac'), s = hxEl('ax-search');
+  if (v === 'find') { s.hidden = !s.hidden; if (!s.hidden) { hxEl('ax-in').value = ''; hxEl('ax-found').innerHTML = ''; hxEl('ax-in').focus(); } return; } axPickCity(ax.list[+v]);
+});
+function axFind() {
+  var q = hxEl('ax-in').value.trim(), r = hxEl('ax-found'); if (!q) return; r.innerHTML = '<div class="hcr-item">Searching</div>';
+  geocode(q).then(function(g) { ax.geo = g; r.innerHTML = g.length ? g.map(function(c, i) { return '<div class="hcr-item" role="button" tabindex="0" data-ag="' + i + '"><div class="hcr-name">' + b2Esc(c.name) + '</div><div class="hcr-sub">' + b2Esc([c.admin1, c.country].filter(Boolean).join(', ')) + '</div></div>'; }).join('') : '<div class="hcr-item">No city found. Check the spelling.</div>'; }).catch(function() { r.innerHTML = '<div class="hcr-item">Search failed. Check your connection.</div>'; });
+}
+hxEl('ax-go').onclick = axFind;
+hxEl('ax-in').addEventListener('keydown', function(e) { if (e.key === 'Enter') axFind(); });
+hxEl('ax-found').addEventListener('click', function(e) { var t = e.target.closest('[data-ag]'); if (t) axPickCity(ax.geo[+t.getAttribute('data-ag')]); });
+hxEl('ax-body').addEventListener('click', function(e) {
+  var t = e.target.closest('button'); if (!t) return;
+  if (t.getAttribute('data-ac')) axPickCity(cities[+t.getAttribute('data-ac')]);
+  else if (t.getAttribute('data-axmap')) { ax.kind = t.getAttribute('data-axmap'); ax.tab = 'map'; axShell(); axShow(); }
+  else if (t.getAttribute('data-axs')) { ax.go = t.getAttribute('data-axs').split(',').map(Number); ax.kind = 'mon'; ax.on.mon = true; ax.tab = 'map'; axShell(); axShow(); }
+});
+hxEl('ax-panel').addEventListener('click', function(e) { var t = e.target.closest('#ax-kind [data-v]'); if (t) { axStop(); ax.kind = t.getAttribute('data-v'); axField(); } });
+document.querySelectorAll('[data-axl]').forEach(function(b) { b.onclick = function() { var k = b.getAttribute('data-axl'); ax.on[k] = !ax.on[k]; if (k === 'fire') ax.fq = false; axTogs(); if (ax.map) { ({ mon: axMons, plume: axPlumeDraw, fire: axFireDots })[k](); if (k === 'plume') axKey(); } }; });
+hxEl('ax-play').onclick = function() { if (ax.play) axStop(); else axGo(); };
+hxEl('ax-range').addEventListener('input', function() { ax.play = false; clearTimeout(ax.pt); axFrame(+this.value); axPump(ax.rt); });
+hxEl('ax-me').onclick = function() {
+  if (!navigator.geolocation) { axCard('<strong>This device can’t share its location</strong>'); return; }
+  navigator.geolocation.getCurrentPosition(function(p) { var ll = [p.coords.latitude, p.coords.longitude]; ax.map.setView(ll, 9); axTap(ll); }, function() { axCard('<strong>Location is off</strong>Allow location for this site in your browser settings.'); }, { timeout: 10000 });
 };
 
 // ─────────────────── TRIP PLANNER ───────────────────
