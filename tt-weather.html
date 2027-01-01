@@ -2266,6 +2266,77 @@ header {
   .app.ready .b2-hero, .app.ready #alert-banner, .app.ready .footer { grid-column: 1; }
   .b2-right .b2-sec.first { margin-top: 4px; }
 }
+
+/* ═══════════ WEATHER HISTORY 2027 ═══════════ */
+#history-overlay { position: fixed; inset: 0; z-index: 210; display: block; background: var(--bg); color: var(--text); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(14px); transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; overflow-y: auto; overscroll-behavior: contain; --b2-soft: rgba(255,255,255,0.68); font-size: 15px; font-variant-numeric: tabular-nums; }
+#history-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity 0.2s, transform 0.2s; }
+@media (prefers-reduced-motion: reduce) { #history-overlay, #history-overlay.open { transition: none; transform: none; } }
+.hx-page { max-width: 560px; margin: 0 auto; padding: env(safe-area-inset-top, 0px) 16px calc(40px + env(safe-area-inset-bottom, 0px)); }
+#history-overlay .hx-head { display: flex; flex-direction: row; align-items: center; justify-content: space-between; height: 52px; margin: 0 -10px 0 0; padding: 0; border: 0; }
+.hx-head h2 { margin: 0; font-size: 20px; font-weight: 700; font-family: var(--sans); }
+.hx-cities { display: flex; overflow-x: auto; scrollbar-width: none; }
+.hx-cities::-webkit-scrollbar { display: none; }
+.hx-cities button { flex: 1 0 auto; height: 44px; border: 0; border-bottom: 3px solid rgba(255,255,255,0.18); background: none; color: var(--b2-soft); font-family: var(--sans); font-size: 16px; font-weight: 600; text-align: left; padding: 0 14px 0 0; cursor: pointer; white-space: nowrap; }
+.hx-cities button.on { color: #fff; border-bottom-color: #68a7fa; }
+.hx-cities .hx-find { flex: 0 0 auto; padding: 0 6px 0 10px; }
+.hx-cities .hx-find svg { display: block; }
+#hx-search { padding-top: 12px; }
+#hx-search .search-in { font-family: var(--sans); font-size: 16px; }
+.hx-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 14px 0 0; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; overflow: hidden; }
+.hx-tabs button { height: 44px; border: 0; background: none; color: var(--b2-soft); font-family: var(--sans); font-size: 15px; font-weight: 600; cursor: pointer; padding: 0; }
+.hx-tabs button:nth-child(n+5) { border-top: 1px solid rgba(255,255,255,0.14); }
+.hx-tabs button.on { background: #68a7fa; color: #061020; font-weight: 700; }
+.hx-pick { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; margin: 14px -10px 0; }
+.hx-pick button { width: 44px; height: 44px; border: 0; background: none; color: #fff; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.hx-pick button:disabled { opacity: 0.25; }
+.hx-pick > div { display: flex; justify-content: center; gap: 6px; }
+.hx-sel { height: 44px; border: 0; border-bottom: 1px solid rgba(255,255,255,0.3); border-radius: 0; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 2px center no-repeat; -webkit-appearance: none; appearance: none; color: #fff; font-family: var(--sans); font-size: 18px; font-weight: 700; padding: 0 20px 0 4px; max-width: 100%; }
+.hx-sel option { background: #12151d; color: #fff; font-weight: 500; }
+input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
+.hx-big { margin: 14px 0 0; font-size: 25px; line-height: 1.15; font-weight: 700; font-family: var(--sans); text-wrap: balance; }
+.hx-sub { margin: 6px 0 0; font-size: 16px; line-height: 1.4; font-weight: 500; color: rgba(255,255,255,0.78); }
+.hx-read { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 14px; min-height: 46px; align-content: flex-end; margin-top: 10px; font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.85); }
+.hx-read strong { font-size: 19px; color: #fff; font-weight: 700; }
+.hx-svg { display: block; width: 100%; height: auto; margin-top: 6px; touch-action: pan-y; -webkit-user-select: none; user-select: none; font-family: var(--sans); cursor: crosshair; overflow: visible; }
+.hx-h { margin: 28px 0 0; font-size: 18px; font-weight: 700; font-family: var(--sans); }
+.hx-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 14px; color: var(--b2-soft); }
+.hx-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+#history-content .b2-grid { margin-top: 18px; }
+#history-content .b2-btn { width: 100%; margin-top: 14px; }
+#history-content details { margin-top: 26px; border-top: 1px solid var(--card-border); }
+#history-content summary { font-size: 17px; font-weight: 700; min-height: 48px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; }
+#history-content summary::-webkit-details-marker { display: none; }
+#history-content summary svg { transition: transform 0.2s; }
+#history-content details[open] summary svg { transform: rotate(180deg); }
+.hx-tw { overflow-x: auto; }
+.hx-tw .b2-hours td, .hx-tw .b2-hours th { padding-left: 10px; white-space: nowrap; }
+.hx-tw .b2-hours td:first-child, .hx-tw .b2-hours th:first-child { padding-left: 0; }
+.hx-tw tr[data-day] { cursor: pointer; }
+.hx-tw tr[data-day] td:first-child { text-decoration: underline; text-decoration-color: rgba(255,255,255,0.4); text-underline-offset: 3px; }
+.hx-seg { display: flex; gap: 0; margin-top: 12px; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; overflow: hidden; }
+.hx-seg button { flex: 1; height: 42px; border: 0; border-left: 1px solid rgba(255,255,255,0.14); background: none; color: var(--b2-soft); font-family: var(--sans); font-size: 14.5px; font-weight: 600; cursor: pointer; padding: 0 4px; }
+.hx-seg button:first-child { border-left: 0; }
+.hx-seg button.on { background: rgba(255,255,255,0.16); color: #fff; }
+.hx-top { width: 100%; display: grid; grid-template-columns: 24px 108px minmax(0, 1fr) 70px; align-items: center; gap: 8px; min-height: 46px; border: 0; border-bottom: 1px solid var(--card-border); background: none; color: #fff; font-family: var(--sans); font-size: 15px; font-weight: 600; text-align: left; padding: 0; cursor: pointer; }
+.hx-top em { font-style: normal; color: var(--b2-soft); }
+.hx-top u { display: block; height: 10px; border-radius: 5px; text-decoration: none; }
+.hx-top b { text-align: right; font-size: 18px; }
+.hx-sea { width: 100%; display: grid; grid-template-columns: 62px minmax(0, 1fr); align-items: center; gap: 2px 10px; border: 0; border-bottom: 1px solid var(--card-border); background: none; color: #fff; font-family: var(--sans); text-align: left; padding: 11px 8px; cursor: pointer; }
+.hx-sea.on { background: rgba(255,255,255,0.1); }
+.hx-sea b { font-size: 17px; }
+.hx-sea .r { position: relative; display: block; height: 24px; }
+.hx-sea .r i { position: absolute; top: 0; height: 24px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; padding: 0 9px; box-sizing: border-box; color: #061020; font-style: normal; font-weight: 700; font-size: 15px; }
+.hx-sea .s { grid-column: 2; font-size: 14px; color: var(--b2-soft); }
+.hx-ab { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); align-items: center; gap: 4px; margin-top: 14px; }
+.hx-ab label { display: block; min-width: 0; }
+.hx-ab .hx-sel { width: 100%; }
+.hx-ab label:first-child .hx-sel { border-bottom: 3px solid #68a7fa; } .hx-ab label:last-child .hx-sel { border-bottom: 3px solid #fbbf24; }
+.hx-note { margin: 22px 0 0; font-size: 14px; line-height: 1.45; color: var(--b2-soft); }
+.hx-wait { padding: 48px 0; text-align: center; font-size: 16px; line-height: 1.45; color: rgba(255,255,255,0.8); }
+.hx-wait .spin { margin: 0 auto 14px; }
+.hx-more { color: #fbbf24; }
+#history-overlay :focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+#history-overlay .hcr-item { font-size: 16px; padding: 10px 4px; cursor: pointer; }
 </style>
 
 <!-- PWA -->
@@ -2552,50 +2623,14 @@ header {
   </div>
 </div>
 
-<!-- History Modal -->
-<div id="history-overlay">
-  <div class="hist-scrim" id="hist-scrim"></div>
-  <div class="hist-drawer">
-    <div class="hist-drawer-head">
-      <div class="hist-drawer-title">📜 Weather History</div>
-      <button class="modal-close" id="history-close">✕</button>
-    </div>
-    <div class="hist-drawer-body">
-      <div class="hist-city-row">
-        <div class="hist-city-label">City</div>
-        <div class="hist-city-search">
-          <input class="search-in" id="hist-city-in" placeholder="Search any city…" autocomplete="off" style="font-size:0.78rem;padding:0.38rem 0.75rem">
-          <button class="search-go" id="hist-city-go" style="font-size:0.76rem;padding:0.38rem 0.9rem">Search</button>
-        </div>
-        <div id="hist-city-active"></div>
-        <div id="hist-city-results" class="hist-city-results"></div>
-      </div>
-      <div class="hist-tabs">
-        <button class="hist-tab active" data-ht="date">Date Lookup</button>
-        <button class="hist-tab" data-ht="normals">Normals</button>
-        <button class="hist-tab" data-ht="monthly">Monthly</button>
-        <button class="hist-tab" data-ht="daily">Daily</button>
-        <button class="hist-tab" data-ht="compare">Compare</button>
-        <button class="hist-tab" data-ht="yoy">Year vs Year</button>
-        <button class="hist-tab" data-ht="records">Records</button>
-        <button class="hist-tab" data-ht="seasons">Seasons</button>
-      </div>
-      <div id="history-content"></div>
-    </div>
-  </div>
-</div>
-
-<!-- Year Detail Popup -->
-<div class="yd-overlay" id="yd-overlay">
-  <div class="yd-modal">
-    <div class="yd-head">
-      <div>
-        <div class="yd-title" id="yd-title"></div>
-        <div class="yd-sub" id="yd-sub"></div>
-      </div>
-      <button class="modal-close" id="yd-close">✕</button>
-    </div>
-    <div id="yd-content"></div>
+<!-- Weather history -->
+<div id="history-overlay" role="dialog" aria-label="Weather history">
+  <div class="hx-page">
+    <header class="hx-head"><h2>Weather history</h2><button class="b2-ib" id="history-close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="hx-cities" id="hx-cities"></div>
+    <div id="hx-search" hidden><div class="search-row"><input class="search-in" id="hist-city-in" placeholder="Any city" autocomplete="off" aria-label="Search any city"><button class="search-go" id="hist-city-go">Search</button></div><div id="hist-city-results"></div></div>
+    <div class="hx-tabs" id="hx-tabs" role="tablist"></div>
+    <div id="history-content"></div>
   </div>
 </div>
 
@@ -5217,7 +5252,7 @@ function b2Mix(a, b, f) {
 var B2_SKY = [[0,'#050817','#0c1230'],[5.5,'#070b20','#151d44'],[6.8,'#1b2550','#7a5168'],[7.4,'#34507f','#e39a6b'],[8.5,'#2a629c','#9cc3dc'],[12,'#1f5fa2','#8fc0e2'],[15,'#1f5fa2','#8fc0e2'],[16,'#2b5b92','#d9b48c'],[16.75,'#37437a','#e8824f'],[17.6,'#1c2350','#6b3f63'],[19,'#080c22','#141a3c'],[24.01,'#050817','#0c1230']];
 // Where a moment sits between sunrise and sunset. Returns day fraction or night fraction.
 function b2SunAt(ms) {
-  var s = _b2 && _b2.sun ? _b2.sun : [], i, prevSet = null;
+  var s = _b2Sun || (_b2 && _b2.sun ? _b2.sun : []), i, prevSet = null;
   for (i = 0; i < s.length; i++) {
     if (ms < s[i][0]) { var start = prevSet == null ? s[i][0] - 50400000 : prevSet; return { day: false, f: Math.max(0, Math.min(1, (ms - start) / (s[i][0] - start))) }; }
     if (ms <= s[i][1]) return { day: true, f: (ms - s[i][0]) / (s[i][1] - s[i][0]) };
@@ -5301,7 +5336,7 @@ function b2PaintSky(ms, code) {
 }
 
 // ── Top readout: shows now, or the hour under your finger ──
-var _b2 = null, _b2Idle = null;
+var _b2 = null, _b2Sun = null;
 function b2Readout(i) {
   var b = _b2, el = document.getElementById('b2-read');
   if (!b || !el) return;
@@ -6481,590 +6516,533 @@ function openDayModal(di) {
   document.getElementById('day-overlay').classList.add('open');
 }
 
-// ─────────────────── HISTORY ───────────────────
-let histMode = 'date';
-let histCity = null; // separate from favorites — null means use active city
+// ═══════════ WEATHER HISTORY 2027 ═══════════
+// One download per city (daily weather since 1991) feeds every section.
+// It is saved on the phone (IndexedDB), so it only downloads once a year.
+// Days are counted as whole days since 1970 ("e"), which keeps time zones out of it.
+var HX_MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var HX_M3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var HX_DAILY = 'temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_speed_10m_max';
+var HX_UNITS = '&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto';
+var HX_TABS = [['date','Date'],['normals','Normals'],['month','Month'],['day','Day'],['compare','Compare'],['years','Years'],['records','Records'],['seasons','Seasons']];
+var hx = { sec: 'date', city: null, tok: 0, yrs: 30, rec: 'hot', sea: 0 };
+var hxMem = {}, hxHourMem = {};
 
-document.getElementById('history-close').onclick = closeHistory;
-document.getElementById('hist-scrim').addEventListener('click', closeHistory);
-function closeHistory() { document.getElementById('history-overlay').classList.remove('open'); }
+function hxE(y, m, d) { return Math.round(Date.UTC(y, m, d) / 86400000); }   // m is 0 to 11
+function hxP(e) { var d = new Date(e * 86400000); return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate(), w: d.getUTCDay() }; }
+function hxIso(e) { return new Date(e * 86400000).toISOString().slice(0, 10); }
+function hxToday() { var n = new Date(); return hxE(n.getFullYear(), n.getMonth(), n.getDate()); }
+function hxDim(y, m) { return new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); }
+function hxDate(e, noYear) { var p = hxP(e); return HX_M3[p.m] + ' ' + p.d + (noYear ? '' : ', ' + p.y); }
+function hxT(v) { return v == null || isNaN(v) ? '–' : String(Math.round(v)).replace('-', '−').replace(/^−0$/, '0') + '°'; }
+function hxIn(v) { return v == null ? '–' : v.toFixed(2) + ' in'; }
+function hxMean(a) { if (!a.length) return null; var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return s / a.length; }
+function hxDiff(v, warm, cold) { var r = Math.abs(v) < 9.95 ? Math.abs(v).toFixed(1).replace(/\.0$/, '') : Math.round(Math.abs(v)); return r + '° ' + (v >= 0 ? (warm || 'warmer') : (cold || 'colder')); }
+function hxOrd(n) { var s = ['th','st','nd','rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+function hxKey(c) { return c.latitude.toFixed(2) + ',' + c.longitude.toFixed(2); }
+function hxEl(id) { return document.getElementById(id); }
 
-// History city search
-document.getElementById('hist-city-go').onclick = doHistCitySearch;
-document.getElementById('hist-city-in').addEventListener('keydown', e => { if (e.key==='Enter') doHistCitySearch(); });
+// ── Saved copies ──
+function hxDb() {
+  return new Promise(function(ok, no) {
+    var r = indexedDB.open('ttweather_history', 1);
+    r.onupgradeneeded = function() { r.result.createObjectStore('days'); };
+    r.onsuccess = function() { ok(r.result); }; r.onerror = function() { no(r.error); };
+  });
+}
+function hxSaved(k) { return hxDb().then(function(db) { return new Promise(function(ok) { var q = db.transaction('days').objectStore('days').get(k); q.onsuccess = function() { ok(q.result || null); }; q.onerror = function() { ok(null); }; }); }).catch(function() { return null; }); }
+function hxKeep(k, v) { return hxDb().then(function(db) { db.transaction('days', 'readwrite').objectStore('days').put(v, k); }).catch(function() {}); }
 
-let _histGeoResults = [];
-async function doHistCitySearch() {
-  const q = document.getElementById('hist-city-in').value.trim();
-  if (!q) return;
-  const res = document.getElementById('hist-city-results');
-  res.innerHTML = '<div class="hcr-item" style="color:var(--muted)">Searching…</div>';
-  try {
-    _histGeoResults = await geocode(q);
-    if (!_histGeoResults.length) {
-      res.innerHTML = '<div class="hcr-item" style="color:var(--muted)">No results found.</div>';
-      return;
-    }
-    res.innerHTML = _histGeoResults.map((r,i) => `
-      <div class="hcr-item" data-hci="${i}">
-        <div class="hcr-name">${r.name}</div>
-        <div class="hcr-sub">${[r.admin1, r.country].filter(Boolean).join(', ')}</div>
-      </div>`).join('');
-  } catch { res.innerHTML = '<div class="hcr-item" style="color:var(--muted)">Search failed.</div>'; }
+// ── Downloads. The free weather service limits requests per minute: if we hit that, wait and carry on. ──
+function hxJson(url, tok, tries) {
+  return fetch(url).then(function(r) { return r.json().catch(function() { return { error: true, reason: 'The weather service sent back an error (' + r.status + ').' }; }); }).then(function(d) {
+    if (!d.error) return d;
+    if (/minute/i.test(d.reason || '') && (tries || 0) < 3) return hxPause(62, tok).then(function() { return hxJson(url, tok, (tries || 0) + 1); });
+    var e = new Error(/hour|daily/i.test(d.reason || '') ? 'You have reached the free limit of the weather service for now. Try again later.' : (d.reason || 'No data came back.')); e.plain = true; throw e;
+  });
+}
+function hxPause(s, tok) {
+  return new Promise(function(ok) { (function go() { if (s <= 0 || tok !== hx.tok) { ok(); return; } hxSay('The weather service needs a short break. Carrying on in ' + s + ' seconds.'); s--; setTimeout(go, 1000); })(); });
+}
+function hxSay(t) { var el = hxEl('hx-say'); if (el) el.textContent = t; }
+function hxSeg(daily) {
+  var r = function(a, k) { return (a || []).map(function(v) { return v == null ? null : Math.round(v * k) / k; }); };
+  return { e0: Math.round(b2Ms(daily.time[0]) / 86400000), hi: r(daily.temperature_2m_max, 10), lo: r(daily.temperature_2m_min, 10), pr: r(daily.precipitation_sum, 1000), sn: r(daily.snowfall_sum, 100), wd: r(daily.wind_speed_10m_max, 10) };
+}
+function hxArchive(c, a, b, tok) { return hxJson('https://archive-api.open-meteo.com/v1/archive?latitude=' + c.latitude + '&longitude=' + c.longitude + '&start_date=' + a + '&end_date=' + b + '&daily=' + HX_DAILY + HX_UNITS, tok).then(function(d) { return hxSeg(d.daily); }); }
+// Recent days and the forecast: cheap, so refreshed every 30 minutes
+function hxRecent(c, tok) { return hxJson('https://api.open-meteo.com/v1/forecast?latitude=' + c.latitude + '&longitude=' + c.longitude + '&past_days=92&forecast_days=16&daily=' + HX_DAILY + HX_UNITS, tok).then(function(d) { return hxSeg(d.daily); }); }
+
+function hxData(segs) {
+  this.segs = segs; this.today = hxToday();
+}
+hxData.prototype.get = function(e) {
+  for (var i = 0; i < this.segs.length; i++) {
+    var s = this.segs[i], k = e - s.e0;
+    if (k >= 0 && k < s.hi.length && s.hi[k] != null && s.lo[k] != null) return { e: e, hi: s.hi[k], lo: s.lo[k], pr: s.pr[k] || 0, sn: s.sn[k] || 0, wd: s.wd[k] == null ? null : s.wd[k], fc: e >= this.today };
+  }
+  return null;
+};
+hxData.prototype.range = function(a, b) { var o = [], r; for (var e = a; e <= b; e++) { r = this.get(e); if (r) o.push(r); } return o; };
+
+// Daily weather since 1991 plus this year and the forecast
+function hxLoad(c, tok) {
+  var k = hxKey(c), m = hxMem[k] || (hxMem[k] = {}), Y = new Date().getFullYear(), end = Y - 1;
+  if (m.D && Date.now() - m.at < 1800000) return Promise.resolve(m.D);
+  var base = m.base ? Promise.resolve(m.base) : hxSaved(k + '|1991').then(function(s) {
+    // Early January can miss the last days of December, so that copy is replaced later
+    var early = s && s.got < Date.UTC(Y, 0, 12) && Date.now() >= Date.UTC(Y, 0, 12);
+    if (s && s.end === end && !early) return s;
+    hxSay('Getting daily weather since 1991 for ' + c.name + '. This happens once, then it is saved on your phone.');
+    return hxArchive(c, '1991-01-01', end + '-12-31', tok).then(function(g) { g.end = end; g.got = Date.now(); hxKeep(k + '|1991', g); return g; });
+  });
+  return base.then(function(b) {
+    m.base = b;
+    var t = hxToday(), jan = hxE(Y, 0, 1), jobs = [hxRecent(c, tok).catch(function() { return null; })];
+    if (t - jan > 85) jobs.push(hxArchive(c, Y + '-01-01', hxIso(t - 7), tok).catch(function() { return null; }));
+    return Promise.all(jobs);
+  }).then(function(r) {
+    m.D = new hxData([m.base].concat(r.filter(Boolean)).concat(m.old || []));
+    m.at = r[0] ? Date.now() : 0; m.N = null;
+    return m.D;
+  });
+}
+// 1940 to 1990, only when a section needs it
+function hxLoadOld(c, tok) {
+  var k = hxKey(c), m = hxMem[k];
+  if (m.old) return Promise.resolve(m.D);
+  var part = function(a, b) { return hxSaved(k + '|' + a).then(function(s) { return s || hxArchive(c, a + '-01-01', b + '-12-31', tok).then(function(g) { hxKeep(k + '|' + a, g); return g; }); }); };
+  return part(1966, 1990).then(function(p) { return part(1940, 1965).then(function(q) { m.old = [p, q]; if (m.D) m.D.segs = m.D.segs.concat(m.old); return m.D; }); });
+}
+// One month for any city, using saved days when we have them
+function hxMonthDays(c, y, m, tok) {
+  var k = hxKey(c), M = hxMem[k] || (hxMem[k] = {}), a = hxE(y, m, 1), b = a + hxDim(y, m) - 1, D = M.D, t = hxToday(), have = D ? D.range(a, b) : [];
+  if (have.length && (have.length >= b - a + 1 || (b >= t && have[have.length - 1].e >= t))) return Promise.resolve(have);
+  M.mon = M.mon || {};
+  if (M.mon[y + '-' + m]) return Promise.resolve(M.mon[y + '-' + m]);
+  return (b > t - 88 ? hxRecent(c, tok) : hxArchive(c, hxIso(a), hxIso(b), tok)).then(function(g) { return (M.mon[y + '-' + m] = new hxData([g]).range(a, b)); });
 }
 
-document.getElementById('hist-city-results').addEventListener('click', e => {
-  const item = e.target.closest('[data-hci]');
-  if (!item) return;
-  const r = _histGeoResults[parseInt(item.dataset.hci)];
-  histCity = { name: r.name, admin1: r.admin1||'', latitude: r.latitude, longitude: r.longitude };
-  document.getElementById('hist-city-active').textContent = `📍 ${r.name}${r.admin1 ? ', '+r.admin1 : ''}`;
-  document.getElementById('hist-city-results').innerHTML = '';
-  document.getElementById('hist-city-in').value = '';
-  // Clear any previous results when city changes
-  const hr = document.getElementById('hist-result');
-  if (hr) hr.innerHTML = '';
-});
-
-document.querySelectorAll('.hist-tab').forEach(t => t.addEventListener('click', () => {
-  histMode = t.dataset.ht;
-  document.querySelectorAll('.hist-tab').forEach(x => x.classList.remove('active'));
-  t.classList.add('active');
-  renderHistoryUI();
-}));
-
-async function openHistory() {
-  // Default histCity to the active city each time modal opens
-  if (cities.length) {
-    const c = cities[active];
-    histCity = { name: c.name, admin1: c.admin1||'', latitude: c.latitude, longitude: c.longitude };
-    document.getElementById('hist-city-active').textContent = `📍 ${c.name}${c.admin1 ? ', '+c.admin1 : ''}`;
-  } else {
-    histCity = null;
-    document.getElementById('hist-city-active').textContent = '';
+// Official 1991 to 2020 normals, smoothed over 15 days, plus the record for each date
+function hxNormals(c) {
+  var m = hxMem[hxKey(c)]; if (m.N) return m.N;
+  var D = m.D, S = [], i, y, e, r, endY = new Date().getFullYear() - 1;
+  for (i = 0; i < 366; i++) S.push({ h: 0, l: 0, p: 0, n: 0, rh: -999, rl: 999, rhy: 0, rly: 0 });
+  for (y = 1991; y <= endY; y++) for (e = hxE(y, 0, 1); e <= hxE(y, 11, 31); e++) {
+    r = D.get(e); if (!r) continue;
+    i = hxDoy(e); var s = S[i];
+    if (y <= 2020) { s.h += r.hi; s.l += r.lo; s.p += r.pr; s.n++; }
+    if (r.hi > s.rh) { s.rh = r.hi; s.rhy = y; } if (r.lo < s.rl) { s.rl = r.lo; s.rly = y; }
   }
-  document.getElementById('hist-city-results').innerHTML = '';
-  document.getElementById('hist-city-in').value = '';
-  document.getElementById('history-overlay').classList.add('open');
-  renderHistoryUI();
+  m.N = S.map(function(s, i) {
+    var h = 0, l = 0, p = 0, n = 0;
+    for (var j = -7; j <= 7; j++) { var q = S[(i + j + 366) % 366]; h += q.h; l += q.l; p += q.p; n += q.n; }
+    return { hi: h / n, lo: l / n, pr: p / n, rh: s.rh, rl: s.rl, rhy: s.rhy, rly: s.rly };
+  });
+  return m.N;
+}
+var HX_CUM = [0,31,60,91,121,152,182,213,244,274,305,335];
+function hxDoy(e) { var p = hxP(e); return HX_CUM[p.m] + p.d - 1; }
+// Average difference from normal over a list of days
+function hxDep(days, N) { return hxMean(days.map(function(r) { var n = N[hxDoy(r.e)]; return (r.hi + r.lo) / 2 - (n.hi + n.lo) / 2; })); }
+
+// ── Drawing helpers ──
+function hxTx(x, y, t, o) { o = o || {}; return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="' + (o.s || 14) + '" font-weight="' + (o.w || 600) + '" fill="' + (o.c || '#c4c7d8') + '"' + (o.a ? ' text-anchor="' + o.a + '"' : '') + (o.halo ? ' stroke="var(--bg)" stroke-width="5" stroke-linejoin="round" paint-order="stroke"' : '') + '>' + t + '</text>'; }
+function hxBox(x, y, w, h, c, r, o) { return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + Math.max(0.5, h).toFixed(1) + '" rx="' + (r || 0) + '" fill="' + c + '"' + (o != null ? ' fill-opacity="' + o + '"' : '') + '/>'; }
+function hxLine(x1, y1, x2, y2, c, w, x) { return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + c + '" stroke-width="' + (w || 1) + '"' + (x || '') + '/>'; }
+function hxSvg(id, h, inner, label) { return '<svg class="hx-svg" id="' + id + '" viewBox="0 0 416 ' + h + '" role="img" aria-label="' + b2Esc(label) + '">' + inner + '</svg>'; }
+function hxPath(p) { return 'M' + p.map(function(a) { return a[0].toFixed(1) + ' ' + a[1].toFixed(1); }).join(' L'); }
+// Columns you can slide across. pick(i) runs for the column under the finger; the highlight moves with it.
+function hxCols(id, n, pick, start, off) {
+  off = off || 0;
+  var svg = hxEl(id), w = (416 - off) / n, cur = -1, sel = svg.querySelector('.hx-hl');
+  var go = function(i) { i = Math.max(0, Math.min(n - 1, i)); if (i === cur) return; cur = i; if (sel) sel.setAttribute('x', (off + i * w).toFixed(2)); pick(i); };
+  b2Wire(svg, 416, function(x) { go(Math.floor((x - off) / w)); });
+  go(start);
+  return go;
+}
+function hxHl(w, h) { return '<rect class="hx-hl" x="0" y="0" width="' + w.toFixed(2) + '" height="' + h + '" rx="4" fill="#fff" fill-opacity="0.13"/>'; }
+function hxCell(l, v, s) { return '<div><span>' + l + '</span><b>' + v + '</b>' + (s ? '<span>' + s + '</span>' : '') + '</div>'; }
+function hxYearTicks(rows, w, y, every) { var o = ''; rows.forEach(function(r, i) { if (r.y % every === 0) o += hxTx(Math.max(16, Math.min(400, (i + 0.5) * w)), y, r.y, { a: 'middle', w: 500 }); }); return o; }
+function hxBars(rows, w, y0, h, val, col, bw) { var mx = 0.01, o = ''; rows.forEach(function(r) { mx = Math.max(mx, val(r) || 0); }); rows.forEach(function(r, i) { var v = val(r) || 0; if (v > 0) o += hxBox((i + 0.5) * w - bw / 2, y0 - v / mx * h, bw, v / mx * h, typeof col === 'function' ? col(r) : col, Math.min(2, bw / 3), r.fc ? 0.5 : null); }); return o; }
+function hxWarm(d, span) { var f = Math.max(-1, Math.min(1, d / span)); return f < 0 ? (f > -0.5 ? b2Mix('#dfe7ee', '#6aa6dd', -f * 2) : b2Mix('#6aa6dd', '#15508f', (-f - 0.5) * 2)) : (f < 0.5 ? b2Mix('#dfe7ee', '#f0935c', f * 2) : b2Mix('#f0935c', '#b3261e', (f - 0.5) * 2)); }
+function hxPrecipCol(r) { return r.sn > 0 ? '#c9defc' : '#68a7fa'; }
+
+function hxPick(prev, next, mid) {
+  var b = function(id, off, d, l) { return '<button type="button" id="' + id + '" aria-label="' + l + '"' + (off ? ' disabled' : '') + '><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg></button>'; };
+  return '<div class="hx-pick">' + b('hx-prev', !prev, 'M15 5l-7 7 7 7', 'Previous') + '<div>' + mid + '</div>' + b('hx-next', !next, 'M9 5l7 7-7 7', 'Next') + '</div>';
+}
+function hxSelect(id, opts, val, label) { return '<select class="hx-sel" id="' + id + '" aria-label="' + label + '">' + opts.map(function(o) { return '<option value="' + o[0] + '"' + (String(o[0]) === String(val) ? ' selected' : '') + '>' + b2Esc(o[1]) + '</option>'; }).join('') + '</select>'; }
+function hxMonthOpts() { return HX_MON.map(function(m, i) { return [i, m]; }); }
+function hxYearOpts(a, b) { var o = []; for (var y = b; y >= a; y--) o.push([y, y]); return o; }
+function hxSegs(id, opts, val) { return '<div class="hx-seg" id="' + id + '">' + opts.map(function(o) { return '<button type="button" data-v="' + o[0] + '"' + (String(o[0]) === String(val) ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + o[1] + '</button>'; }).join('') + '</div>'; }
+// Full table, closed until wanted, with a CSV of the same numbers
+function hxTable(title, head, rows, file, days) {
+  hx.csv = { rows: [head].concat(rows), file: file };
+  return '<details><summary>' + title + '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="hx-tw"><table class="b2-hours"><thead><tr>' + head.map(function(h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    rows.map(function(r, i) { return '<tr' + (days ? ' data-day="' + days[i] + '"' : '') + '>' + r.map(function(c, j) { return '<td>' + (j ? c : '<b>' + c + '</b>') + '</td>'; }).join('') + '</tr>'; }).join('') +
+    '</tbody></table></div><button type="button" class="b2-btn" data-hxcsv>Save as CSV</button></details>';
 }
 
-function renderHistoryUI() {
-  const el = document.getElementById('history-content');
-  const now = new Date();
-  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const yr = now.getFullYear();
-  const mm = String(now.getMonth()+1).padStart(2,'0');
-  const dd = String(now.getDate()).padStart(2,'0');
-
-  if (histMode === 'date') {
-    el.innerHTML = `
-      <div class="hist-picker">
-        <select class="hist-sel" id="hist-month">${months.map((m,i)=>`<option value="${i+1}" ${i===now.getMonth()?'selected':''}>${m}</option>`).join('')}</select>
-        <select class="hist-sel" id="hist-day">${Array.from({length:31},(_,i)=>`<option value="${i+1}" ${i+1===now.getDate()?'selected':''}>${i+1}</option>`).join('')}</select>
-        <button class="hist-go" onclick="fetchDateHistory()">Look Up</button>
-      </div>
-      <div id="hist-result"></div>`;
-  } else if (histMode === 'normals') {
-    el.innerHTML = `
-      <div class="hist-picker">
-        <select class="hist-sel" id="hist-year">${Array.from({length:10},(_,i)=>`<option value="${yr-i}">${yr-i}</option>`).join('')}</select>
-        <button class="hist-go" onclick="fetchNormals()">Load Normals</button>
-        <button class="hist-export" onclick="exportNormalsCSV()">⬇ CSV</button>
-      </div>
-      <div id="hist-result"></div>`;
-  } else if (histMode === 'monthly') {
-    el.innerHTML = `
-      <div class="hist-picker">
-        <select class="hist-sel" id="mc-month">${months.map((m,i)=>`<option value="${i+1}" ${i===now.getMonth()?'selected':''}>${m}</option>`).join('')}</select>
-        <select class="hist-sel" id="mc-year"><option value="current">Current MTD</option>${Array.from({length:86},(_,i)=>`<option value="${yr-i}" ${i===0?'selected':''}>${yr-i}</option>`).join('')}</select>
-        <button class="hist-go" onclick="fetchMonthlyChart()">View</button>
-      </div>
-      <div id="hist-result"></div>`;
-  } else if (histMode === 'daily') {
-    el.innerHTML = `
-      <div class="hist-picker">
-        <input type="date" class="hist-sel" id="dc-date" value="${yr}-${mm}-${dd}" max="${yr}-${mm}-${dd}" style="font-size:0.8rem;padding:0.38rem 0.6rem">
-        <button class="hist-go" onclick="fetchDailyChart()">View</button>
-      </div>
-      <div id="hist-result"></div>`;
-  } else if (histMode === 'compare') {
-    el.innerHTML = `
-      <div style="font-size:0.68rem;color:var(--muted);margin-bottom:0.65rem">Compare the same date or month across two cities side by side.</div>
-      ${cities.length ? `<div style="margin-bottom:0.65rem">
-        <div style="font-size:0.58rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);font-weight:700;margin-bottom:0.35rem">Your Cities</div>
-        <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
-          ${cities.map((c,i)=>`
-            <div style="display:flex;gap:0.25rem">
-              <button class="ev-badge fast" style="cursor:pointer;font-size:0.65rem;padding:0.25rem 0.6rem;border-radius:2rem" onclick="setCmpCity('a',${i})">A: ${c.name}</button>
-              <button class="ev-badge ccs" style="cursor:pointer;font-size:0.65rem;padding:0.25rem 0.6rem;border-radius:2rem" onclick="setCmpCity('b',${i})">B: ${c.name}</button>
-            </div>`).join('')}
-        </div>
-      </div>` : ''}
-      <div class="hist-compare-grid">
-        <div class="hist-compare-col">
-          <div class="hist-compare-lbl">City A</div>
-          <div style="display:flex;gap:0.35rem;margin-bottom:0.3rem">
-            <input class="search-in" id="cmp-a-in" placeholder="Search city…" autocomplete="off" style="font-size:0.75rem;padding:0.35rem 0.65rem;flex:1">
-            <button class="search-go" id="cmp-a-go" style="font-size:0.72rem;padding:0.35rem 0.7rem">Go</button>
-          </div>
-          <div id="cmp-a-results"></div>
-          <div id="cmp-a-active" style="font-size:0.68rem;color:var(--accent);min-height:1rem;margin-top:0.2rem"></div>
-        </div>
-        <div class="hist-compare-col">
-          <div class="hist-compare-lbl">City B</div>
-          <div style="display:flex;gap:0.35rem;margin-bottom:0.3rem">
-            <input class="search-in" id="cmp-b-in" placeholder="Search city…" autocomplete="off" style="font-size:0.75rem;padding:0.35rem 0.65rem;flex:1">
-            <button class="search-go" id="cmp-b-go" style="font-size:0.72rem;padding:0.35rem 0.7rem">Go</button>
-          </div>
-          <div id="cmp-b-results"></div>
-          <div id="cmp-b-active" style="font-size:0.68rem;color:var(--accent);min-height:1rem;margin-top:0.2rem"></div>
-        </div>
-      </div>
-      <div class="hist-picker">
-        <select class="hist-sel" id="cmp-month">${months.map((m,i)=>`<option value="${i+1}" ${i===now.getMonth()?'selected':''}>${m}</option>`).join('')}</select>
-        <select class="hist-sel" id="cmp-year">${Array.from({length:30},(_,i)=>`<option value="${yr-i}" ${i===0?'selected':''}>${yr-i}</option>`).join('')}</select>
-        <button class="hist-go" onclick="fetchCompare()">Compare</button>
-      </div>
-      <div id="hist-result"></div>`;
-    initCmpSearch('a'); initCmpSearch('b');
-    // Pre-fill from saved cities
-    if (cities.length >= 1) setCmpCity('a', 0);
-    if (cities.length >= 2) setCmpCity('b', 1);
-    else if (cities.length === 1) setCmpCity('b', 0);
-  } else if (histMode === 'yoy') {
-    el.innerHTML = `
-      <div style="font-size:0.68rem;color:var(--muted);margin-bottom:0.65rem">Plot the same month across multiple years to see long-term trends.</div>
-      <div class="hist-picker">
-        <select class="hist-sel" id="yoy-month">${months.map((m,i)=>`<option value="${i+1}" ${i===now.getMonth()?'selected':''}>${m}</option>`).join('')}</select>
-        <select class="hist-sel" id="yoy-start">${Array.from({length:30},(_,i)=>`<option value="${yr-30+i}">${yr-30+i}</option>`).join('')}</select>
-        <span style="font-size:0.7rem;color:var(--muted)">to</span>
-        <select class="hist-sel" id="yoy-end">${Array.from({length:30},(_,i)=>`<option value="${yr-i}" ${i===0?'selected':''}>${yr-i}</option>`).join('')}</select>
-        <button class="hist-go" onclick="fetchYoY()">View</button>
-      </div>
-      <div id="hist-result"></div>`;
-  } else if (histMode === 'records') {
-    el.innerHTML = `
-      <div style="font-size:0.68rem;color:var(--muted);margin-bottom:0.65rem">All-time records going back to 1940 for the selected city.</div>
-      <div class="hist-picker">
-        <button class="hist-go" onclick="fetchRecords()">Load Records</button>
-        <button class="hist-export" onclick="exportRecordsCSV()">⬇ CSV</button>
-      </div>
-      <div id="hist-result"></div>`;
-  } else if (histMode === 'seasons') {
-    el.innerHTML = `
-      <div style="font-size:0.68rem;color:var(--muted);margin-bottom:0.65rem">Seasonal averages for a chosen year range.</div>
-      <div class="hist-picker">
-        <select class="hist-sel" id="seas-start">${Array.from({length:30},(_,i)=>`<option value="${yr-30+i}">${yr-30+i}</option>`).join('')}</select>
-        <span style="font-size:0.7rem;color:var(--muted)">to</span>
-        <select class="hist-sel" id="seas-end">${Array.from({length:10},(_,i)=>`<option value="${yr-i}" ${i===0?'selected':''}>${yr-i}</option>`).join('')}</select>
-        <button class="hist-go" onclick="fetchSeasons()">Load</button>
-      </div>
-      <div id="hist-result"></div>`;
-  }
+// ── Shell ──
+function openHistory() {
+  var c = cities[active] || null;
+  hx.city = c ? { name: c.name, admin1: c.admin1 || '', latitude: c.latitude, longitude: c.longitude } : null;
+  hx.b = null;
+  var t = hxP(hxToday()), pm = t.d < 8 ? hxP(hxE(t.y, t.m, 1) - 1) : t;   // early in a month, last month has more to show
+  hx.date = { m: t.m, d: t.d }; hx.month = { y: pm.y, m: pm.m }; hx.day = hxToday(); hx.ny = t.m > 0 ? t.y : t.y - 1; hx.ym = t.m;
+  hxEl('hx-search').hidden = !!c;
+  hxEl('history-overlay').classList.add('open');
+  hxEl('history-overlay').scrollTop = 0;
+  hxShell(); hxShow();
 }
-
-let _histRows = [], _histMonth = 1, _histDay = 1;
-
-async function fetchDateHistory() {
-  const city = histCity || (cities.length ? cities[active] : null);
-  if (!city) { document.getElementById('hist-result').innerHTML = '<div class="r-note">Select a city first.</div>'; return; }
-  const month = parseInt(document.getElementById('hist-month').value);
-  const day = parseInt(document.getElementById('hist-day').value);
-  _histMonth = month; _histDay = day;
-  const el = document.getElementById('hist-result');
-  el.innerHTML = '<div class="r-note">Loading historical data…</div>';
-
-  const endYr = new Date().getFullYear() - 1;
-  const startYr = Math.max(1940, endYr - 29);
-  const rows = [];
-
-  const chunks = [];
-  for (let y = endYr; y >= startYr; y -= 10) {
-    chunks.push([Math.max(startYr, y - 9), y]);
-  }
-
-  try {
-    for (const [s, e] of chunks) {
-      const dates = [];
-      for (let yr = s; yr <= e; yr++) {
-        const mm = String(month).padStart(2,'0');
-        const dd = String(day).padStart(2,'0');
-        if (month === 2 && day === 29 && yr % 4 !== 0) continue;
-        dates.push(`${yr}-${mm}-${dd}`);
-      }
-      if (!dates.length) continue;
-      const start_date = dates[0], end_date = dates[dates.length - 1];
-      const url = `https://archive-api.open-meteo.com/v1/archive?latitude=${city.latitude}&longitude=${city.longitude}&start_date=${start_date}&end_date=${end_date}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=auto`;
-      const r = await fetch(url);
-      const d = await r.json();
-      if (d.daily) {
-        d.daily.time.forEach((t, i) => {
-          const td = new Date(t + 'T12:00:00');
-          if (td.getMonth() + 1 === month && td.getDate() === day) {
-            rows.push({ year: td.getFullYear(), hi: d.daily.temperature_2m_max[i], lo: d.daily.temperature_2m_min[i], precip: d.daily.precipitation_sum[i] });
-          }
-        });
-      }
-    }
-
-    rows.sort((a,b) => b.year - a.year);
-    _histRows = rows;
-    if (!rows.length) { el.innerHTML = '<div class="r-note">No data found for that date.</div>'; return; }
-
-    const validHi = rows.filter(r => r.hi != null).map(r => r.hi);
-    const validLo = rows.filter(r => r.lo != null).map(r => r.lo);
-    const avgHi = validHi.length ? (validHi.reduce((a,b)=>a+b,0)/validHi.length).toFixed(1) : '—';
-    const avgLo = validLo.length ? (validLo.reduce((a,b)=>a+b,0)/validLo.length).toFixed(1) : '—';
-    const recHi = validHi.length ? Math.max(...validHi).toFixed(1) : '—';
-    const recLo = validLo.length ? Math.min(...validLo).toFixed(1) : '—';
-    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-
-    el.innerHTML = `
-      <div style="font-family:var(--display);font-size:0.72rem;font-weight:700;margin-bottom:0.55rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em">
-        ${months[month-1]} ${day} · ${rows.length}-Year Record · <span style="color:var(--accent);font-weight:400">click any row to drill down</span>
-      </div>
-      <div class="hist-stat-row">
-        <span>Avg Hi <b class="td-hi">${avgHi}°</b></span>
-        <span>Avg Lo <b class="td-lo">${avgLo}°</b></span>
-        <span>Record Hi <b class="td-hi">${recHi}°</b></span>
-        <span>Record Lo <b class="td-lo">${recLo}°</b></span>
-      </div>
-      <div style="max-height:400px;overflow-y:auto">
-        <table class="hist-table">
-          <thead><tr><th>Year</th><th>Hi °F</th><th>Lo °F</th><th>Precip in</th></tr></thead>
-          <tbody>
-            ${rows.map((r,i)=>`
-              <tr class="clickable" data-yi="${i}">
-                <td class="yr-link">${r.year}</td>
-                <td class="td-hi">${r.hi != null ? r.hi.toFixed(1) : '—'}</td>
-                <td class="td-lo">${r.lo != null ? r.lo.toFixed(1) : '—'}</td>
-                <td>${r.precip != null ? r.precip.toFixed(2) : '—'}</td>
-              </tr>`).join('')}
-          </tbody>
-        </table>
-      </div>`;
-  } catch(e) {
-    el.innerHTML = '<div class="r-note">Failed to load history. Try again.</div>';
-  }
+function closeHistory() { hxEl('history-overlay').classList.remove('open'); hx.tok++; }
+function closeYearDetail() {}   // the old pop-up is gone; the Escape key still calls this
+function hxShell() {
+  var same = function(a, b) { return a && b && hxKey(a) === hxKey(b); }, list = cities.slice();
+  if (hx.city && !list.some(function(c) { return same(c, hx.city); })) list.push(hx.city);
+  hx.list = list;
+  hxEl('hx-cities').style.display = hx.sec === 'compare' ? 'none' : '';
+  hxEl('hx-cities').innerHTML = list.map(function(c, i) { return '<button type="button" data-hc="' + i + '" class="' + (same(c, hx.city) ? 'on' : '') + '" aria-pressed="' + same(c, hx.city) + '">' + b2Esc(c.name) + '</button>'; }).join('') +
+    '<button type="button" class="hx-find" data-hc="find" aria-label="Search any city"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5L20 20"/></svg></button>';
+  hxEl('hx-tabs').innerHTML = HX_TABS.map(function(t) { var on = t[0] === hx.sec; return '<button type="button" role="tab" data-ht="' + t[0] + '" aria-selected="' + on + '" class="' + (on ? 'on' : '') + '">' + t[1] + '</button>'; }).join('');
 }
+var HX_SEC = {};
+// Draws the picker right away, then the body once the data is in
+function hxShow() {
+  var tok = ++hx.tok, S = HX_SEC[hx.sec], el = hxEl('history-content');
+  if (!hx.city && hx.sec !== 'compare') { el.innerHTML = '<div class="hx-wait">Search for a city to see its history.</div>'; return; }
+  el.innerHTML = '<div id="hx-top">' + S.top() + '</div><div id="hx-body"><div class="hx-wait"><div class="spin"></div><div id="hx-say">Loading</div></div></div>';
+  if (S.wire) S.wire();
+  Promise.resolve().then(function() { return S.load ? S.load(tok) : hxLoad(hx.city, tok); }).then(function(d) { if (tok === hx.tok) S.body(d, hxEl('hx-body'), tok); }).catch(function(e) {
+    if (tok !== hx.tok) return;
+    console.warn('history', e);
+    hxEl('hx-body').innerHTML = '<div class="hx-wait">' + (e.plain ? b2Esc(e.message) : 'Could not load this. Check your connection and try again.') + '<button type="button" class="b2-btn" onclick="hxShow()">Try again</button></div>';
+  });
+}
+function hxOnPick(step, change) {
+  hxEl('hx-prev').onclick = function() { step(-1); hxShow(); }; hxEl('hx-next').onclick = function() { step(1); hxShow(); };
+  hxEl('hx-top').querySelectorAll('.hx-pick .hx-sel').forEach(function(s) { s.onchange = function() { change(); hxShow(); }; });
+}
+function hxGoDay(e) { hx.day = e; hx.sec = 'day'; hxShell(); hxShow(); hxEl('history-overlay').scrollTop = 0; }
 
-async function fetchNormals() {
-  const city = histCity || (cities.length ? cities[active] : null);
-  if (!city) { document.getElementById('hist-result').innerHTML = '<div class="r-note">Select a city first.</div>'; return; }
-  const yr = parseInt(document.getElementById('hist-year').value);
-  const el = document.getElementById('hist-result');
-  el.innerHTML = '<div class="r-note">Loading monthly normals…</div>';
+// ── DATE: this date in every year ──
+HX_SEC.date = {
+  top: function() { var n = hxDim(2024, hx.date.m), o = []; for (var i = 1; i <= n; i++) o.push([i, i]); return hxPick(1, 1, hxSelect('hx-dm', hxMonthOpts(), hx.date.m, 'Month') + hxSelect('hx-dd', o, hx.date.d, 'Day')); },
+  wire: function() {
+    hxOnPick(function(s) { var p = hxP(hxE(2024, hx.date.m, hx.date.d) + s); hx.date = { m: p.m, d: p.d }; }, function() { var m = +hxEl('hx-dm').value; hx.date = { m: m, d: Math.min(+hxEl('hx-dd').value, hxDim(2024, m)) }; });
+  },
+  body: function(D, el) {
+    var m = hx.date.m, d = hx.date.d, Y = new Date().getFullYear(), rows = [], y, r, nm = HX_MON[m] + ' ' + d;
+    for (y = Y - 30; y <= Y; y++) { if (d > hxDim(y, m)) continue; r = D.get(hxE(y, m, d)); if (r) { r.y = y; rows.push(r); } }
+    var past = rows.filter(function(r) { return r.y < Y; }), cur = rows.filter(function(r) { return r.y === Y; })[0];
+    if (!past.length) { el.innerHTML = '<div class="hx-wait">No history for this date.</div>'; return; }
+    var ah = hxMean(past.map(function(r) { return r.hi; })), al = hxMean(past.map(function(r) { return r.lo; })), hot = past[0], cold = past[0], wet = past[0], np = 0, ns = 0, i;
+    past.forEach(function(r) { if (r.hi > hot.hi) hot = r; if (r.lo < cold.lo) cold = r; if (r.pr > wet.pr) wet = r; if (r.pr >= 0.01) np++; if (r.sn >= 0.1) ns++; });
+    var big, sub = '';
+    if (cur) {
+      var df = cur.hi - ah, rk = 1, back = df < 0; past.forEach(function(r) { if (back ? r.hi < cur.hi : r.hi > cur.hi) rk++; });
+      big = Math.abs(df) < 1 ? hxT(cur.hi) + ' is right on average for ' + nm : hxT(cur.hi) + ' is ' + hxDiff(Math.round(df)) + ' than average for ' + nm;
+      sub = (cur.fc ? 'That forecast would be' : 'That was') + ' the ' + (rk === 1 ? '' : hxOrd(rk) + ' ') + (back ? 'coldest' : 'warmest') + ' high in ' + rows.length + ' years.';
+    } else { big = nm + ' averages a high of ' + hxT(ah) + ' and a low of ' + hxT(al); sub = 'From the last ' + past.length + ' years.'; }
+    // Warming around this date: 15 days either side of it, so one odd day can't decide it
+    var w = function(a, b) { var v = []; for (var y = a; y <= b; y++) D.range(hxE(y, m, Math.min(d, hxDim(y, m))) - 7, hxE(y, m, Math.min(d, hxDim(y, m))) + 7).forEach(function(r) { v.push(r.hi); }); return hxMean(v); };
+    var sh = w(Y - 15, Y - 1) - w(Y - 30, Y - 16);
+    var n = rows.length, W = 416 / n, lo = cold.lo, hi = hot.hi; if (cur) { lo = Math.min(lo, cur.lo); hi = Math.max(hi, cur.hi); }
+    var T = function(t) { return 150 - (t - lo) / Math.max(1, hi - lo) * 128; }, bw = Math.min(10, W * 0.66), s = hxHl(W, 246);
+    rows.forEach(function(r, i) { s += hxBox((i + 0.5) * W - bw / 2, T(r.hi), bw, Math.max(4, T(r.lo) - T(r.hi)), b2T(r.hi), bw / 2) + (r.y === Y ? '<rect x="' + ((i + 0.5) * W - bw / 2 - 2.5).toFixed(1) + '" y="' + (T(r.hi) - 2.5).toFixed(1) + '" width="' + (bw + 5).toFixed(1) + '" height="' + (Math.max(4, T(r.lo) - T(r.hi)) + 5).toFixed(1) + '" rx="' + ((bw + 5) / 2).toFixed(1) + '" fill="none" stroke="#fff" stroke-width="1.5"/>' : ''); });
+    s += hxLine(0, T(ah), 416, T(ah), '#fff', 1.5, ' stroke-dasharray="4 4" stroke-opacity="0.75"') + hxTx(2, T(ah) - 6, 'Average high ' + hxT(ah), { c: '#fff', halo: 1 }) + hxYearTicks(rows, W, 172, 5) + hxTx(0, 196, 'Rain and snow') + hxBars(rows, W, 244, 36, function(r) { return r.pr; }, hxPrecipCol, bw);
+    if (!np && !(cur && cur.pr > 0)) s += hxTx(0, 226, 'None on this date', { w: 500 });
+    el.innerHTML = '<h3 class="hx-big">' + big + '</h3><p class="hx-sub">' + sub + '</p><div class="hx-read" id="hx-read"></div>' + hxSvg('hx-c1', 246, s, nm + ' high and low temperature for ' + n + ' years') +
+      '<div class="b2-grid">' + hxCell('Warmest', '<span style="display:inline;font-size:inherit;color:' + b2T(hot.hi) + '">' + hxT(hot.hi) + '</span>', hot.y) + hxCell('Coldest', '<span style="display:inline;font-size:inherit;color:' + b2T(cold.lo) + '">' + hxT(cold.lo) + '</span>', cold.y) + hxCell('Average low', hxT(al)) +
+      hxCell('Rain or snow', np + ' of ' + past.length, 'years') + hxCell('Snow fell', ns + ' of ' + past.length, 'years') + hxCell('Wettest', wet.pr ? hxIn(wet.pr) : 'Dry', wet.pr ? wet.y : '') + '</div>' +
+      (isNaN(sh) ? '' : '<p class="hx-note">' + (Math.abs(sh) < 0.3 ? 'Highs around this date have barely changed between the last 15 years and the 15 before.' : 'Highs around this date have run ' + hxDiff(sh) + ' in the last 15 years than in the 15 before.') + '</p>') +
+      '<button type="button" class="b2-btn" id="hx-go"></button>' +
+      hxTable('Every year', ['Year','High','Low','Rain and snow'], rows.slice().reverse().map(function(r) { return [r.y, hxT(r.hi), hxT(r.lo), r.pr ? hxIn(r.pr) : 'Dry']; }), 'date_' + hx.city.name + '_' + HX_M3[m] + d, rows.slice().reverse().map(function(r) { return r.e; }));
+    hxCols('hx-c1', n, function(i) { var r = rows[i]; hxEl('hx-read').innerHTML = '<strong>' + r.y + '</strong><span>High ' + hxT(r.hi) + '</span><span>Low ' + hxT(r.lo) + '</span><span>' + (r.sn >= 0.1 ? r.sn.toFixed(1) + ' in of snow' : r.pr >= 0.01 ? hxIn(r.pr) + ' of rain' : 'Dry') + '</span>' + (r.fc ? '<span class="hx-more">Forecast</span>' : ''); var b = hxEl('hx-go'); b.textContent = 'See ' + HX_M3[m] + ' ' + d + ', ' + r.y + ' hour by hour'; b.onclick = function() { hxGoDay(r.e); }; }, n - 1);
+  }
+};
 
-  try {
-    const url = `https://archive-api.open-meteo.com/v1/archive?latitude=${city.latitude}&longitude=${city.longitude}&start_date=${yr}-01-01&end_date=${yr}-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=auto`;
-    const r = await fetch(url);
-    const d = await r.json();
-    if (!d.daily) { el.innerHTML='<div class="r-note">No data for that year.</div>'; return; }
+// ── NORMALS: a whole year against the 1991 to 2020 normal ──
+HX_SEC.normals = {
+  top: function() { var Y = new Date().getFullYear(); return hxPick(hx.ny > 1991, hx.ny < Y, hxSelect('hx-ny', hxYearOpts(1991, Y), hx.ny, 'Year')); },
+  wire: function() { hxOnPick(function(s) { hx.ny += s; }, function() { hx.ny = +hxEl('hx-ny').value; }); },
+  body: function(D, el) {
+    var N = hxNormals(hx.city), y = hx.ny, days = D.range(hxE(y, 0, 1), Math.min(hxE(y, 11, 31), D.today - 1)), i, s = '', lo = 999, hi = -999;
+    if (!days.length) { el.innerHTML = '<div class="hx-wait">' + y + ' has just started. Step back a year to see a full one.</div>'; return; }
+    N.forEach(function(n) { lo = Math.min(lo, n.rl); hi = Math.max(hi, n.rh); }); days.forEach(function(r) { lo = Math.min(lo, r.lo); hi = Math.max(hi, r.hi); });
+    var X = function(i) { return i / 366 * 416; }, T = function(t) { return 206 - (t - lo) / (hi - lo) * 196; };
+    var band = function(a, b) { return hxPath(N.map(function(n, i) { return [X(i), T(n[a])]; }).concat(N.map(function(n, i) { return [X(i), T(n[b])]; }).reverse())) + 'Z'; };
+    s += '<path d="' + band('rh', 'rl') + '" fill="#fff" fill-opacity="0.08"/><path d="' + band('hi', 'lo') + '" fill="#8d94c4" fill-opacity="0.42"/>';
+    var rH = 0, rL = 0, dots = '';
+    days.forEach(function(r) { var k = hxDoy(r.e), n = N[k], x = X(k + 0.5); s += hxLine(x, T(r.hi), x, T(r.lo), b2T(r.hi), 1.25); if (n.rhy === y && r.hi === n.rh) { rH++; dots += '<circle cx="' + x.toFixed(1) + '" cy="' + T(r.hi).toFixed(1) + '" r="2.2" fill="#fff"/>'; } if (n.rly === y && r.lo === n.rl) { rL++; dots += '<circle cx="' + x.toFixed(1) + '" cy="' + T(r.lo).toFixed(1) + '" r="2.2" fill="#fff"/>'; } });
+    [0, 32, 90].forEach(function(t) { if (t > lo && t < hi) s += hxLine(0, T(t), 416, T(t), '#fff', 1, ' stroke-opacity="0.22"') + hxTx(0, T(t) - 4, t + '°', { w: 500, halo: 1 }); });
+    for (i = 0; i < 12; i++) s += hxTx(X(HX_CUM[i] + 15), 226, HX_M3[i].charAt(0), { a: 'middle' });
+    s += dots + '<line id="hx-nl" x1="0" x2="0" y1="6" y2="208" stroke="#fff" stroke-width="1.5" opacity="0"/>';
+    var dep = hxDep(days, N), pr = 0, np = 0, full = days.length > 360; days.forEach(function(r) { pr += r.pr; np += N[hxDoy(r.e)].pr; });
+    // Month by month
+    var M = [], mx = 2, mp = 0.5; for (i = 0; i < 12; i++) { var md = days.filter(function(r) { return hxP(r.e).m === i; }); if (!md.length) { M.push(null); continue; } var q = { d: hxDep(md, N), pr: 0, np: 0, hi: hxMean(md.map(function(r) { return r.hi; })), lo: hxMean(md.map(function(r) { return r.lo; })), nh: hxMean(md.map(function(r) { return N[hxDoy(r.e)].hi; })), nl: hxMean(md.map(function(r) { return N[hxDoy(r.e)].lo; })), mx: -999, mn: 999 }; md.forEach(function(r) { q.pr += r.pr; q.np += N[hxDoy(r.e)].pr; q.mx = Math.max(q.mx, r.hi); q.mn = Math.min(q.mn, r.lo); }); mx = Math.max(mx, Math.abs(q.d)); mp = Math.max(mp, q.pr, q.np); M.push(q); }
+    var w = 416 / 12, t2 = hxHl(w, 232); M.forEach(function(q, i) { var x = (i + 0.5) * w; t2 += hxTx(x, 224, HX_M3[i], { a: 'middle' }); if (!q) return; var h = Math.abs(q.d) / mx * 38; t2 += hxBox(x - 10, q.d > 0 ? 66 - h : 66, 20, h, q.d > 0 ? '#fb923c' : '#68a7fa', 3) + hxTx(x, q.d > 0 ? 66 - h - 5 : 66 + h + 15, (q.d > 0 ? '+' : '−') + Math.abs(q.d).toFixed(Math.abs(q.d) < 9.95 ? 1 : 0), { a: 'middle', c: '#fff' });
+      t2 += hxBox(x - 10, 204 - q.pr / mp * 58, 20, q.pr / mp * 58, '#68a7fa', 3) + hxLine(x - 14, 204 - q.np / mp * 58, x + 14, 204 - q.np / mp * 58, '#fff', 2.5); });
+    t2 += hxLine(0, 66, 416, 66, '#fff', 1, ' stroke-opacity="0.4"') + hxTx(0, 138, 'Rain and melted snow. The white line is normal.');
+    el.innerHTML = '<h3 class="hx-big">' + y + (full ? ' was ' : ' is running ') + (Math.abs(dep) < 0.15 ? 'right at normal' : hxDiff(dep) + ' than normal') + (full ? '' : ' so far') + '</h3><p class="hx-sub">' + hxIn(pr) + ' of rain and melted snow, ' + Math.round(pr / np * 100) + '% of normal. ' + (rH + rL ? 'It holds ' + rH + ' record high' + (rH === 1 ? '' : 's') + ' and ' + rL + ' record low' + (rL === 1 ? '' : 's') + ' since 1991 (white dots).' : 'It holds no daily records since 1991.') + '</p><div class="hx-read" id="hx-read"></div>' + hxSvg('hx-c1', 230, s, 'Daily high and low in ' + y + ' against normal') +
+      '<div class="hx-key"><span><i style="background:#8d94c4;opacity:.6"></i>Normal range</span><span><i style="background:rgba(255,255,255,0.16)"></i>Record range since 1991</span><span><i style="background:linear-gradient(90deg,#98c3fb,#4ade80,#fb923c)"></i>' + y + '</span></div>' +
+      '<h4 class="hx-h">Month by month</h4><div class="hx-read" id="hx-read2"></div>' + hxSvg('hx-c2', 232, t2, 'Each month of ' + y + ' compared with normal') +
+      hxTable('All 12 months', ['Month','High','Normal','Low','Normal','Hottest','Coldest','Rain and snow','Normal'], M.map(function(q, i) { return q ? [HX_M3[i], hxT(q.hi), hxT(q.nh), hxT(q.lo), hxT(q.nl), hxT(q.mx), hxT(q.mn), hxIn(q.pr), hxIn(q.np)] : null; }).filter(Boolean), 'normals_' + hx.city.name + '_' + y);
+    var by = {}; days.forEach(function(r) { by[hxDoy(r.e)] = r; });
+    var show = function(k) { var n = N[k], r = by[k], e = hxE(2024, 0, 1) + k, l = hxEl('hx-nl'); l.setAttribute('x1', X(k + 0.5)); l.setAttribute('x2', X(k + 0.5)); l.setAttribute('opacity', 0.9); hxEl('hx-read').innerHTML = '<strong>' + hxDate(e, 1) + '</strong>' + (r ? '<span style="color:#fff">' + hxT(r.hi) + ' / ' + hxT(r.lo) + '</span>' : '') + '<span>Normal ' + hxT(n.hi) + ' / ' + hxT(n.lo) + '</span><span>Records ' + hxT(n.rh) + ' (' + n.rhy + '), ' + hxT(n.rl) + ' (' + n.rly + ')</span>'; };
+    b2Wire(hxEl('hx-c1'), 416, function(x) { show(Math.max(0, Math.min(365, Math.floor(x / 416 * 366)))); }); show(hxDoy(Math.min(D.today, 1e9))); 
+    var li = 0; M.forEach(function(q, i) { if (q) li = i; });
+    hxCols('hx-c2', 12, function(i) { var q = M[i]; hxEl('hx-read2').innerHTML = '<strong>' + HX_MON[i] + '</strong>' + (q ? '<span>' + (Math.abs(q.d) < 0.1 ? 'Right at normal' : hxDiff(q.d) + ' than normal') + '</span><span>High ' + hxT(q.hi) + ', low ' + hxT(q.lo) + '</span><span>' + hxIn(q.pr) + ', normal ' + hxIn(q.np) + '</span>' : '<span>Not here yet</span>'); }, li);
+  }
+};
 
-    // Aggregate by month
-    const monthly = Array.from({length:12}, () => ({hi:[],lo:[],precip:[]}));
-    d.daily.time.forEach((t,i) => {
-      const mo = new Date(t+'T12:00:00').getMonth();
-      if (d.daily.temperature_2m_max[i] != null) monthly[mo].hi.push(d.daily.temperature_2m_max[i]);
-      if (d.daily.temperature_2m_min[i] != null) monthly[mo].lo.push(d.daily.temperature_2m_min[i]);
-      if (d.daily.precipitation_sum[i] != null) monthly[mo].precip.push(d.daily.precipitation_sum[i]);
+// ── MONTH: every day of one month ──
+function hxMonthPick(o) { var t = hxP(hxToday()), nx = o.y < t.y || (o.y === t.y && o.m < t.m); return hxPick(o.y > 1940 || o.m > 0, nx, hxSelect('hx-mm', hxMonthOpts(), o.m, 'Month') + hxSelect('hx-my', hxYearOpts(1940, t.y), o.y, 'Year')); }
+function hxMonthWire(o) { hxOnPick(function(s) { var k = o.y * 12 + o.m + s; o.y = Math.floor(k / 12); o.m = k % 12; }, function() { var t = hxP(hxToday()); o.m = +hxEl('hx-mm').value; o.y = +hxEl('hx-my').value; if (o.y === t.y && o.m > t.m) o.y--; }); }
+HX_SEC.month = {
+  top: function() { return hxMonthPick(hx.month); }, wire: function() { hxMonthWire(hx.month); },
+  load: function(tok) { var c = hx.city, o = hx.month; return hxLoad(c, tok).then(function() { return hxMonthDays(c, o.y, o.m, tok); }); },
+  body: function(days, el) {
+    var N = hxNormals(hx.city), o = hx.month, name = HX_MON[o.m] + ' ' + o.y, n = hxDim(o.y, o.m), a = hxE(o.y, o.m, 1), by = {}, i, t = hxToday();
+    if (!days.length) { el.innerHTML = '<div class="hx-wait">No data for ' + name + '.</div>'; return; }
+    days.forEach(function(r) { by[r.e - a] = r; });
+    var past = days.filter(function(r) { return r.e < t; }), use = past.length ? past : days, part = use.length < n, lo = 999, hi = -999, W = 416 / n, bw = W * 0.64;
+    for (i = 0; i < n; i++) { var q = N[hxDoy(a + i)]; lo = Math.min(lo, q.lo); hi = Math.max(hi, q.hi); } days.forEach(function(r) { lo = Math.min(lo, r.lo); hi = Math.max(hi, r.hi); });
+    var T = function(v) { return 158 - (v - lo) / (hi - lo) * 138; }, s = hxHl(W, 318), up = [], dn = [];
+    for (i = 0; i <= n; i++) { var z = N[hxDoy(a + Math.min(i, n - 1))]; up.push([i * W, T(z.hi)]); dn.push([i * W, T(z.lo)]); }
+    s += '<path d="' + hxPath(up.concat(dn.reverse())) + 'Z" fill="#8d94c4" fill-opacity="0.3"/>';
+    if (lo < 32 && hi > 32) s += hxLine(0, T(32), 416, T(32), '#8d94c4', 1, ' stroke-dasharray="3 5"');
+    var cells = []; for (i = 0; i < n; i++) cells.push(by[i] || { e: a + i, pr: 0, sn: 0, wd: 0, none: 1 });
+    cells.forEach(function(r, i) { if (!r.none) s += hxBox((i + 0.5) * W - bw / 2, T(r.hi), bw, Math.max(4, T(r.lo) - T(r.hi)), b2T(r.hi), bw / 2, r.fc ? 0.45 : null); var dd = i + 1; if (dd === 1 || dd % 5 === 0 && dd < 31) s += hxTx((i + 0.5) * W, 182, dd, { a: 'middle' }); });
+    s += hxTx(0, 206, 'Rain and snow') + hxBars(cells, W, 252, 36, function(r) { return r.pr; }, hxPrecipCol, bw) + hxTx(0, 274, 'Wind') + hxBars(cells, W, 316, 34, function(r) { return r.wd; }, function(r) { return b2WindCol(r.wd); }, bw);
+    var dep = hxDep(use, N), pr = 0, sn = 0, np = 0, hot = use[0], cold = use[0], win = use[0]; use.forEach(function(r) { pr += r.pr; sn += r.sn; np += N[hxDoy(r.e)].pr; if (r.hi > hot.hi) hot = r; if (r.lo < cold.lo) cold = r; if (r.wd > win.wd) win = r; });
+    var nh = hxMean(use.map(function(r) { return N[hxDoy(r.e)].hi; })), nl = hxMean(use.map(function(r) { return N[hxDoy(r.e)].lo; }));
+    el.innerHTML = '<h3 class="hx-big">' + name + (!past.length ? ' is forecast to start ' : part ? ' is running ' : ' was ') + (Math.abs(dep) < 0.15 ? 'right at normal' : hxDiff(dep) + ' than normal') + '</h3><p class="hx-sub">' + (!past.length ? 'From the next ' + use.length + ' days of forecast. ' : part ? 'From ' + use.length + ' day' + (use.length === 1 ? '' : 's') + ' so far. ' : '') + hxIn(pr) + ' of rain and melted snow. Normal is ' + hxIn(np) + '.</p><div class="hx-read" id="hx-read"></div>' + hxSvg('hx-c1', 318, s, name + ' daily temperature, rain and snow, and wind') +
+      '<div class="hx-key"><span><i style="background:#8d94c4;opacity:.5"></i>Normal range</span>' + (days.some(function(r) { return r.fc; }) ? '<span><i style="background:#4ade80;opacity:.45"></i>Forecast</span>' : '') + '</div><button type="button" class="b2-btn" id="hx-go"></button>' +
+      '<div class="b2-grid">' + hxCell('Average high', hxT(hxMean(use.map(function(r) { return r.hi; }))), 'Normal ' + hxT(nh)) + hxCell('Average low', hxT(hxMean(use.map(function(r) { return r.lo; }))), 'Normal ' + hxT(nl)) + hxCell('Snow', sn >= 0.1 ? sn.toFixed(1) + ' in' : 'None') +
+      hxCell('Warmest day', hxT(hot.hi), hxDate(hot.e, 1)) + hxCell('Coldest night', hxT(cold.lo), hxDate(cold.e, 1)) + hxCell('Windiest day', win.wd == null ? '–' : Math.round(win.wd) + ' mph', hxDate(win.e, 1)) + '</div>' +
+      hxTable('Every day', ['Day','High','Low','Rain and snow','Wind'], days.map(function(r) { return [hxDate(r.e, 1), hxT(r.hi), hxT(r.lo), r.pr ? hxIn(r.pr) : 'Dry', r.wd == null ? '–' : Math.round(r.wd) + ' mph']; }), 'month_' + hx.city.name + '_' + HX_M3[o.m] + o.y, days.map(function(r) { return r.e; }));
+    hxCols('hx-c1', n, function(i) { var r = cells[i], z = N[hxDoy(a + i)], b = hxEl('hx-go'); hxEl('hx-read').innerHTML = '<strong>' + B2_DAYS[hxP(a + i).w].slice(0, 3) + ', ' + hxDate(a + i, 1) + '</strong>' + (r.none ? '<span>No data yet</span>' : '<span style="color:#fff">' + hxT(r.hi) + ' / ' + hxT(r.lo) + '</span><span>' + (r.sn >= 0.1 ? r.sn.toFixed(1) + ' in of snow' : r.pr >= 0.01 ? hxIn(r.pr) + ' of rain' : 'Dry') + '</span><span>Wind ' + Math.round(r.wd) + '</span>') + '<span>Normal ' + hxT(z.hi) + ' / ' + hxT(z.lo) + '</span>'; b.textContent = 'See ' + hxDate(a + i, 1) + ' hour by hour'; b.disabled = !!r.none; b.onclick = function() { hxGoDay(a + i); }; }, use[use.length - 1].e - a);
+  }
+};
+
+// ── DAY: one day, hour by hour, under that day's sky ──
+HX_SEC.day = {
+  top: function() { var t = hxToday(); return hxPick(hx.day > hxE(1940, 0, 1), hx.day < t + 14, '<input type="date" class="hx-sel" id="hx-di" aria-label="Date" value="' + hxIso(hx.day) + '" min="1940-01-01" max="' + hxIso(t + 14) + '">'); },
+  wire: function() { hxOnPick(function(s) { hx.day += s; }, function() { var v = hxEl('hx-di').value; if (v) hx.day = Math.max(hxE(1940, 0, 1), Math.min(hxToday() + 14, Math.round(b2Ms(v) / 86400000))); }); },
+  load: function(tok) {
+    var c = hx.city, iso = hxIso(hx.day), k = hxKey(c) + iso, rec = hx.day > hxToday() - 88;
+    if (hxHourMem[k]) return hxHourMem[k];
+    return hxJson((rec ? 'https://api.open-meteo.com/v1/forecast' : 'https://archive-api.open-meteo.com/v1/archive') + '?latitude=' + c.latitude + '&longitude=' + c.longitude + '&start_date=' + iso + '&end_date=' + iso + '&hourly=temperature_2m,apparent_temperature,precipitation,snowfall,wind_speed_10m,wind_gusts_10m,relative_humidity_2m,weather_code&daily=sunrise,sunset' + HX_UNITS, tok).then(function(d) { if (hx.day < hxToday()) hxHourMem[k] = d; return d; });
+  },
+  body: function(d, el) {
+    var h = d.hourly, H = [], i, c = hx.city, M = hxMem[hxKey(c)], name = B2_DAYS[hxP(hx.day).w] + ', ' + HX_MON[hxP(hx.day).m] + ' ' + hxP(hx.day).d;
+    for (i = 0; i < h.time.length; i++) if (h.temperature_2m[i] != null) H.push({ ms: b2Ms(h.time[i]), t: h.temperature_2m[i], f: h.apparent_temperature[i], pr: h.precipitation[i] || 0, sn: (h.snowfall || [])[i] || 0, w: h.wind_speed_10m[i] || 0, g: (h.wind_gusts_10m || [])[i], hu: h.relative_humidity_2m[i], code: h.weather_code[i] || 0 });
+    if (!H.length) { el.innerHTML = '<div class="hx-wait">No hourly data for this date yet. Archives run a few days behind.</div>'; return; }
+    var sun = d.daily && d.daily.sunrise && d.daily.sunrise[0] ? [b2Ms(d.daily.sunrise[0]), b2Ms(d.daily.sunset[0])] : null, n = H.length, W = 416 / n, lo = 999, hi = -999, hot = H[0], cold = H[0], pr = 0, sn = 0, mg = 0, mp = 0.05, cnt = {};
+    H.forEach(function(r) { lo = Math.min(lo, r.t); hi = Math.max(hi, r.t); if (r.t > hot.t) hot = r; if (r.t < cold.t) cold = r; pr += r.pr; sn += r.sn; mg = Math.max(mg, r.g || r.w); mp = Math.max(mp, r.pr); var x = new Date(r.ms).getUTCHours(); if (x >= 7 && x <= 19) { var k = b2Kind(r.code); cnt[k] = (cnt[k] || 0) + 1; } });
+    var X = function(i) { return (i + 0.5) * W; }, T = function(t) { return 176 - (t - lo) / Math.max(hi - lo, 8) * 104; }, st = '', sb = '', stars = '';
+    _b2Sun = sun ? [[sun[0] - 86400000, sun[1] - 86400000], sun, [sun[0] + 86400000, sun[1] + 86400000]] : null;
+    H.forEach(function(r, i) { var q = b2SkyColors(r.ms, r.code), o = (X(i) / 416).toFixed(3); st += '<stop offset="' + o + '" stop-color="' + q.top + '"/>'; sb += '<stop offset="' + o + '" stop-color="' + q.low + '"/>'; if (q.d < 0.15 && (q.kind === 'sun' || q.kind === 'part')) for (var j = 0; j < 4; j++) stars += '<circle cx="' + (X(i) + (b2Rnd(i * 9 + j) - 0.5) * W).toFixed(1) + '" cy="' + (8 + b2Rnd(i * 7 + j + 50) * 120).toFixed(1) + '" r="' + (0.6 + b2Rnd(i + j * 31) * 0.8).toFixed(1) + '" fill="#fff" opacity="0.7"/>'; });
+    _b2Sun = null;
+    var pts = H.map(function(r, i) { return { x: X(i), y: T(r.t) }; }), ln = b2Smooth(pts), gr = H.map(function(r, i) { return '<stop offset="' + (i / Math.max(1, n - 1)).toFixed(3) + '" stop-color="' + b2T(r.t) + '"/>'; }).join('');
+    var s = '<defs><linearGradient id="hxst" x1="0" x2="416" y1="0" y2="0" gradientUnits="userSpaceOnUse">' + st + '</linearGradient><linearGradient id="hxsb" x1="0" x2="416" y1="0" y2="0" gradientUnits="userSpaceOnUse">' + sb + '</linearGradient><linearGradient id="hxvf" x1="0" x2="0" y1="0" y2="1"><stop offset="0.1" stop-color="#000"/><stop offset="0.9" stop-color="#fff"/></linearGradient><mask id="hxvm"><rect width="416" height="200" fill="url(#hxvf)"/></mask><linearGradient id="hxtl" x1="' + X(0) + '" x2="' + X(n - 1) + '" y1="0" y2="0" gradientUnits="userSpaceOnUse">' + gr + '</linearGradient><clipPath id="hxcp"><rect width="416" height="200" rx="10"/></clipPath></defs>';
+    s += '<g clip-path="url(#hxcp)"><rect width="416" height="200" fill="url(#hxst)"/><rect width="416" height="200" fill="url(#hxsb)" mask="url(#hxvm)"/>' + stars + '<path d="M0 200 L0 ' + pts[0].y.toFixed(1) + ' L' + ln.slice(1) + ' L416 ' + pts[n - 1].y.toFixed(1) + ' L416 200Z" fill="#05070f"/></g><path d="' + ln + '" fill="none" stroke="url(#hxtl)" stroke-width="3.5" stroke-linecap="round"/>';
+    var lab = function(r, dy) { var i = H.indexOf(r); return hxTx(Math.max(20, Math.min(396, X(i))), T(r.t) + dy, hxT(r.t), { a: 'middle', s: 20, w: 700, c: '#fff' }); };
+    s += lab(hot, -11) + lab(cold, 22);
+    if (sun) [['Sunrise ', sun[0]], ['Sunset ', sun[1]]].forEach(function(q, j) { var x = (q[1] - H[0].ms) / 3600000 * W + W / 2; s += hxLine(x, 0, x, 8, '#fff', 1.5) + hxTx(x + (j ? 6 : -6), 18, q[0] + b2Clock(q[1]), { c: '#fff', a: j ? (x > 320 ? 'end' : 'start') : (x < 90 ? 'start' : 'end') }); });
+    H.forEach(function(r) { r.fc = false; });
+    s += hxTx(0, 224, 'Rain and snow') + (pr >= 0.01 ? hxBars(H, W, 268, 34, function(r) { return r.pr; }, hxPrecipCol, W * 0.66) : hxTx(0, 250, 'None', { w: 500 })) + hxTx(0, 292, 'Wind') + hxBars(H, W, 336, 34, function(r) { return r.w; }, function(r) { return b2WindCol(r.w); }, W * 0.66) + hxLine(0, 336.5, 416, 336.5, '#fff', 1, ' stroke-opacity="0.2"');
+    for (i = 0; i < n; i += 4) s += hxTx(Math.max(14, X(i)), 355, b2Hr(H[i].ms), { a: 'middle' });
+    s += '<line id="hx-dl" y1="0" y2="336" stroke="#fff" stroke-width="1.5"/><circle id="hx-dd" r="6.5" fill="#fff" stroke="#000" stroke-width="2.5"/>';
+    var kinds = Object.keys(cnt).sort(function(a, b) { return cnt[b] - cnt[a]; }), word = { sun: 'Clear', part: 'Partly cloudy', cloud: 'Overcast', fog: 'Foggy', rain: 'Rainy', snow: 'Snowy', storm: 'Stormy' }[['storm', 'snow', 'rain'].filter(function(k) { return cnt[k] >= 3; })[0] || kinds[0]] || 'A day';
+    var N = M && M.D ? hxNormals(c)[hxDoy(hx.day)] : null, df = N ? hi - N.hi : null, Y = hxP(hx.day).y;
+    el.innerHTML = '<h3 class="hx-big">' + word + ', with a high of ' + hxT(hi) + '</h3><p class="hx-sub">' + name + ', ' + Y + '.' + (N ? ' ' + (Math.abs(df) < 1 ? 'The high was right at normal.' : hxDiff(Math.round(df)) + ' than normal for the date.') : '') + '</p><div class="hx-read" id="hx-read"></div>' + hxSvg('hx-c1', 360, s, name + ' ' + Y + ', temperature, rain and wind by hour') +
+      '<div class="b2-grid">' + hxCell('Warmest', hxT(hot.t), b2Hr(hot.ms)) + hxCell('Coldest', hxT(cold.t), b2Hr(cold.ms)) + hxCell('Strongest gust', Math.round(mg) + ' mph') + hxCell('Rain and melted snow', pr >= 0.01 ? hxIn(pr) : 'Dry') + hxCell('Snow', sn >= 0.1 ? sn.toFixed(1) + ' in' : 'None') + hxCell('Daylight', sun ? Math.floor((sun[1] - sun[0]) / 3600000) + 'h ' + Math.round((sun[1] - sun[0]) % 3600000 / 60000) + 'm' : '–') + '</div>' +
+      '<button type="button" class="b2-btn" id="hx-go">See ' + hxDate(hx.day, 1) + ' in every year</button>' +
+      hxTable('Every hour', ['Time','Temp','Feels','Rain and snow','Wind','Humidity'], H.map(function(r) { return [b2Hr(r.ms), hxT(r.t), hxT(r.f), r.pr >= 0.01 ? hxIn(r.pr) : 'Dry', Math.round(r.w) + ' mph', Math.round(r.hu) + '%']; }), 'day_' + c.name + '_' + hxIso(hx.day));
+    hxEl('hx-go').onclick = function() { var p = hxP(hx.day); hx.date = { m: p.m, d: p.d }; hx.sec = 'date'; hxShell(); hxShow(); hxEl('history-overlay').scrollTop = 0; };
+    hxCols('hx-c1', n, function(i) { var r = H[i], l = hxEl('hx-dl'), q = hxEl('hx-dd'); l.setAttribute('x1', X(i)); l.setAttribute('x2', X(i)); q.setAttribute('cx', X(i)); q.setAttribute('cy', T(r.t)); hxEl('hx-read').innerHTML = '<strong>' + b2Hr(r.ms) + '</strong><span style="color:#fff">' + hxT(r.t) + ', feels ' + hxT(r.f) + '</span><span>' + WMO_DESC(r.code) + '</span><span>Wind ' + Math.round(r.w) + ' mph</span><span>Humidity ' + Math.round(r.hu) + '%</span>'; }, H.indexOf(hot));
+  }
+};
+
+// ── COMPARE: two cities, one month ──
+HX_SEC.compare = {
+  top: function() {
+    var L = hx.list, opt = L.map(function(c, i) { return [i, c.name]; }).concat([['find', 'Another city…']]);
+    if (hx.ai == null || !L[hx.ai]) hx.ai = Math.max(0, L.findIndex(function(c) { return hx.city && hxKey(c) === hxKey(hx.city); }));
+    if (hx.bi == null || !L[hx.bi] || hx.bi === hx.ai) hx.bi = L.findIndex(function(c, i) { return i !== hx.ai; });
+    if (!L.length) return '';
+    return '<div class="hx-ab"><label>' + hxSelect('hx-ca', opt, hx.ai, 'First city') + '</label><button type="button" class="b2-ib" id="hx-swap" aria-label="Swap cities"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></button><label>' + hxSelect('hx-cb', hx.bi < 0 ? [['', 'Pick a city']].concat(opt) : opt, hx.bi < 0 ? '' : hx.bi, 'Second city') + '</label></div>' + hxMonthPick(hx.month);
+  },
+  wire: function() {
+    if (!hx.list.length) return;
+    hxMonthWire(hx.month);
+    var ch = function(id, key) { hxEl(id).onchange = function() { var v = this.value; if (v === 'find') { hx.find = key; hxFind(); return; } if (v === '') return; var old = hx[key], ot = key === 'ai' ? 'bi' : 'ai'; hx[key] = +v; if (hx[ot] === hx[key]) hx[ot] = old; hxShow(); }; };
+    ch('hx-ca', 'ai'); ch('hx-cb', 'bi');
+    hxEl('hx-swap').onclick = function() { if (hx.bi < 0) return; var t = hx.ai; hx.ai = hx.bi; hx.bi = t; hxShow(); };
+  },
+  load: function(tok) { var L = hx.list, o = hx.month; if (hx.bi < 0 || !L[hx.bi]) return null; return Promise.all([hxMonthDays(L[hx.ai], o.y, o.m, tok), hxMonthDays(L[hx.bi], o.y, o.m, tok)]); },
+  body: function(R, el) {
+    if (!R) { el.innerHTML = '<div class="hx-wait">Pick a second city to compare.</div>'; return; }
+    var L = hx.list, o = hx.month, name = HX_MON[o.m] + ' ' + o.y, A = L[hx.ai], B = L[hx.bi], t = hxToday(), n = hxDim(o.y, o.m), a = hxE(o.y, o.m, 1), CA = '#68a7fa', CB = '#fbbf24';
+    var st = function(d) { var p = d.filter(function(r) { return r.e < t; }); if (!p.length) p = d; var s = { d: d, n: p.length, hi: hxMean(p.map(function(r) { return r.hi; })), lo: hxMean(p.map(function(r) { return r.lo; })), pr: 0, sn: 0, wd: 0, mx: -999, mn: 999, wet: 0 }; p.forEach(function(r) { s.pr += r.pr; s.sn += r.sn; s.wd = Math.max(s.wd, r.wd || 0); s.mx = Math.max(s.mx, r.hi); s.mn = Math.min(s.mn, r.lo); if (r.pr >= 0.01) s.wet++; }); return s; };
+    if (!R[0].length || !R[1].length) { el.innerHTML = '<div class="hx-wait">No data for ' + name + '.</div>'; return; }
+    var p = st(R[0]), q = st(R[1]), df = p.hi - q.hi, W = 416 / n, lo = Math.min(p.mn, q.mn), hi = Math.max(p.mx, q.mx); R.forEach(function(d) { d.forEach(function(r) { lo = Math.min(lo, r.lo); hi = Math.max(hi, r.hi); }); });
+    var T = function(v) { return 180 - (v - lo) / (hi - lo) * 164; }, s = hxHl(W, 212);
+    [[R[0], CA], [R[1], CB]].forEach(function(z) { var x = function(r) { return (r.e - a + 0.5) * W; }, u = z[0].map(function(r) { return [x(r), T(r.hi)]; }), v = z[0].map(function(r) { return [x(r), T(r.lo)]; }); s += '<path d="' + hxPath(u.concat(v.slice().reverse())) + 'Z" fill="' + z[1] + '" fill-opacity="0.16"/><path d="' + hxPath(u) + '" fill="none" stroke="' + z[1] + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="' + hxPath(v) + '" fill="none" stroke="' + z[1] + '" stroke-width="1.5" stroke-linejoin="round" stroke-opacity="0.75"/>'; if (u.length === 1) s += '<circle cx="' + u[0][0] + '" cy="' + u[0][1] + '" r="4" fill="' + z[1] + '"/>'; });
+    if (lo < 32 && hi > 32) s += hxLine(0, T(32), 416, T(32), '#8d94c4', 1, ' stroke-dasharray="3 5"') + hxTx(416, T(32) - 5, 'Freezing', { a: 'end', w: 500, halo: 1 });
+    for (var i = 1; i <= n; i++) if (i === 1 || i % 5 === 0 && i < 31) s += hxTx((i - 0.5) * W, 204, i, { a: 'middle' });
+    // Dumbbells on one temperature scale
+    var D = [['Warmest day', p.mx, q.mx], ['Average high', p.hi, q.hi], ['Average low', p.lo, q.lo], ['Coldest night', p.mn, q.mn]], Z = function(v) { return 128 + (v - lo) / (hi - lo) * 262; }, g = '';
+    D.forEach(function(r, i) { var y = 24 + i * 42, x1 = Z(r[1]), x2 = Z(r[2]), l = x1 <= x2; g += hxTx(0, y + 5, r[0]) + hxLine(120, y, 416, y, '#fff', 1, ' stroke-opacity="0.12"') + hxLine(x1, y, x2, y, '#fff', 4, ' stroke-opacity="0.35"') + '<circle cx="' + x1.toFixed(1) + '" cy="' + y + '" r="7" fill="' + CA + '"/><circle cx="' + x2.toFixed(1) + '" cy="' + y + '" r="7" fill="' + CB + '"/>' + hxTx(x1 + (l ? -11 : 11), y + 5, hxT(r[1]), { a: l ? 'end' : 'start', c: CA, w: 700, halo: 1 }) + hxTx(x2 + (l ? 11 : -11), y + 5, hxT(r[2]), { a: l ? 'start' : 'end', c: CB, w: 700, halo: 1 }); });
+    var P = [['Rain and snow', p.pr, q.pr, function(v) { return v.toFixed(2) + ' in'; }], ['Snow', p.sn, q.sn, function(v) { return v.toFixed(1) + ' in'; }], ['Wet days', p.wet, q.wet, String], ['Top wind', p.wd, q.wd, function(v) { return Math.round(v) + ' mph'; }]], g2 = '';
+    P.forEach(function(r, i) { var y = 14 + i * 52, m = Math.max(r[1], r[2], 0.01); g2 += hxTx(0, y + 14, r[0]); [[r[1], CA], [r[2], CB]].forEach(function(z, j) { var w = z[0] / m * 205; g2 += hxBox(128, y - 6 + j * 19, Math.max(2, w), 14, z[1], 3) + hxTx(128 + Math.max(2, w) + 8, y + 6 + j * 19, r[3](z[0]), { c: '#fff' }); }); });
+    el.innerHTML = '<h3 class="hx-big">' + (Math.abs(df) < 1 ? b2Esc(A.name) + ' and ' + b2Esc(B.name) + (R[0][0].e >= t ? ' have about the same highs coming' : ' had about the same highs') : b2Esc(df > 0 ? A.name : B.name) + (R[0][0].e >= t ? ' is forecast to be ' : ' was ') + hxDiff(Math.round(Math.abs(df))) + ' than ' + b2Esc(df > 0 ? B.name : A.name)) + '</h3><p class="hx-sub">Average high in ' + name + (R[0][0].e >= t ? ', from the next ' + p.n + ' days of forecast' : p.n < n ? ', ' + p.n + ' day' + (p.n === 1 ? '' : 's') + ' so far' : '') + '.</p><div class="hx-read" id="hx-read"></div>' + hxSvg('hx-c1', 212, s, 'Daily high and low in both cities') +
+      '<div class="hx-key"><span><i style="background:' + CA + '"></i>' + b2Esc(A.name) + '</span><span><i style="background:' + CB + '"></i>' + b2Esc(B.name) + '</span><span>Thick line is the high, thin is the low</span></div>' +
+      '<h4 class="hx-h">Temperature</h4>' + hxSvg('hx-c2', 170, g, 'Temperatures side by side') + '<h4 class="hx-h">Rain, snow and wind</h4>' + hxSvg('hx-c3', 212, g2, 'Rain, snow and wind side by side') +
+      hxTable('All the numbers', ['', b2Esc(A.name), b2Esc(B.name)], D.map(function(r) { return [r[0], hxT(r[1]), hxT(r[2])]; }).concat(P.map(function(r) { return [r[0], r[3](r[1]), r[3](r[2])]; })), 'compare_' + A.name + '_' + B.name + '_' + HX_M3[o.m] + o.y);
+    ['hx-c2', 'hx-c3'].forEach(function(id) { hxEl(id).style.cursor = 'default'; });
+    var ga = {}, gb = {}; R[0].forEach(function(r) { ga[r.e - a] = r; }); R[1].forEach(function(r) { gb[r.e - a] = r; });
+    hxCols('hx-c1', n, function(i) { var f = function(r, c, nm) { return '<span style="color:' + c + '">' + b2Esc(nm) + ' ' + (r ? hxT(r.hi) + ' / ' + hxT(r.lo) : '–') + '</span>'; }; hxEl('hx-read').innerHTML = '<strong>' + hxDate(a + i, 1) + '</strong>' + f(ga[i], CA, A.name) + f(gb[i], CB, B.name); }, Math.min(n, p.n) - 1);
+  }
+};
+
+// ── YEARS: one month across many years ──
+HX_SEC.years = {
+  top: function() { return hxPick(1, 1, hxSelect('hx-ym', hxMonthOpts().concat([[12, 'Whole year']]), hx.ym, 'Month')) + hxSegs('hx-rg', [[10, '10 years'], [30, '30 years'], [0, 'Since 1940']], hx.yrs); },
+  wire: function() { hxOnPick(function(s) { hx.ym = (hx.ym + s + 13) % 13; }, function() { hx.ym = +hxEl('hx-ym').value; }); hxEl('hx-rg').onclick = function(e) { var b = e.target.closest('button'); if (b) { hx.yrs = +b.getAttribute('data-v'); hxShow(); } }; },
+  load: function(tok) { var c = hx.city; return hxLoad(c, tok).then(function(D) { if (hx.yrs) return D; if (!hxMem[hxKey(c)].old) hxSay('Adding 1940 to 1990 for ' + c.name + '. This also happens once.'); return hxLoadOld(c, tok); }); },
+  body: function(D, el) {
+    var m = hx.ym, yr = m === 12, Y = new Date().getFullYear(), rows = [], y, mn = yr ? 'the year' : HX_MON[m], a0 = hx.yrs ? Y - hx.yrs : 1940;
+    for (y = a0; y <= Y; y++) { var a = yr ? hxE(y, 0, 1) : hxE(y, m, 1), b = yr ? hxE(y, 11, 31) : a + hxDim(y, m) - 1, d = D.range(a, Math.min(b, D.today - 1)); if (d.length < (b - a + 1) * 0.9) continue; var r = { y: y, pr: 0, sn: 0, hi: hxMean(d.map(function(q) { return q.hi; })), lo: hxMean(d.map(function(q) { return q.lo; })) }; d.forEach(function(q) { r.pr += q.pr; r.sn += q.sn; }); r.t = (r.hi + r.lo) / 2; rows.push(r); }
+    if (rows.length < 3) { el.innerHTML = '<div class="hx-wait">Not enough years to compare.</div>'; return; }
+    var n = rows.length, W = 416 / n, av = hxMean(rows.map(function(r) { return r.t; })), sp = 0, hot = rows[0], cold = rows[0], wet = rows[0], dry = rows[0], i;
+    rows.forEach(function(r) { r.d = r.t - av; sp = Math.max(sp, Math.abs(r.d)); if (r.t > hot.t) hot = r; if (r.t < cold.t) cold = r; if (r.pr > wet.pr) wet = r; if (r.pr < dry.pr) dry = r; });
+    // Straight-line trend, and whether it stands out from the year to year noise
+    var mx = (n - 1) / 2, sxx = 0, sxy = 0, sse = 0; rows.forEach(function(r, i) { sxx += (i - mx) * (i - mx); sxy += (i - mx) * r.d; }); var k = sxy / sxx; rows.forEach(function(r, i) { var q = r.d - k * (i - mx); sse += q * q; }); var tt = Math.abs(k) / Math.sqrt(sse / (n - 2) / sxx), dec = k * 10, clear = n >= 15 && tt > 2.05;
+    var lo = Infinity, hi = -Infinity; rows.forEach(function(r) { lo = Math.min(lo, r.lo); hi = Math.max(hi, r.hi); });
+    var s = '<defs><clipPath id="hxsc"><rect width="416" height="112" rx="10"/></clipPath></defs><g clip-path="url(#hxsc)">'; rows.forEach(function(r, i) { s += hxBox(i * W - 0.3, 0, W + 0.6, 112, hxWarm(r.d, Math.max(3, sp * 0.9))); }); s += '</g><rect class="hx-hl" x="0" y="-3" width="' + W.toFixed(2) + '" height="118" rx="3" fill="none" stroke="#fff" stroke-width="3"/>';
+    s += hxYearTicks(rows, W, 134, n > 40 ? 20 : n > 15 ? 5 : 2);
+    var T = function(v) { return 252 - (v - lo) / (hi - lo) * 96; }, X = function(i) { return (i + 0.5) * W; }, g = '', dotr = n > 40 ? 0 : 3.2;
+    [['hi', '#fb923c'], ['lo', '#68a7fa']].forEach(function(q) { var mid = hxMean(rows.map(function(r) { return r[q[0]]; })), c = 0; rows.forEach(function(r, i) { c += (i - mx) * (r[q[0]] - mid); }); c /= sxx; g += '<path d="' + hxPath(rows.map(function(r, i) { return [X(i), T(r[q[0]])]; })) + '" fill="none" stroke="' + q[1] + '" stroke-width="2.2" stroke-linejoin="round"/>' + hxLine(X(0), T(mid - c * mx), X(n - 1), T(mid + c * mx), '#fff', 1.5, ' stroke-dasharray="5 5" stroke-opacity="0.7"'); if (dotr) rows.forEach(function(r, i) { g += '<circle cx="' + X(i).toFixed(1) + '" cy="' + T(r[q[0]]).toFixed(1) + '" r="' + dotr + '" fill="' + q[1] + '"/>'; }); });
+    s += g + '<line id="hx-yl" y1="148" y2="336" stroke="#fff" stroke-opacity="0.5"/>' + hxTx(0, 282, 'Rain and melted snow') + hxBars(rows, W, 336, 44, function(r) { return r.pr; }, '#68a7fa', Math.max(2, W * 0.66));
+    var many = yr ? 'The whole year' : mn;
+    el.innerHTML = '<h3 class="hx-big">' + (clear ? many + ' has ' + (k > 0 ? 'warmed' : 'cooled') + ' about ' + Math.abs(dec).toFixed(1) + '° per decade' : n < 15 ? (yr ? 'The last ' + n + ' years' : many + ' over the last ' + n + ' years') : 'No clear temperature trend for ' + (yr ? 'the year' : mn)) + '</h3><p class="hx-sub">' + (clear ? 'That adds up to ' + Math.abs(k * (n - 1)).toFixed(1) + '° since ' + rows[0].y + '.' : n < 15 ? 'Too few years to call a trend, but good for seeing the swings.' : 'The swings from year to year are bigger than any change over time.') + '</p><div class="hx-read" id="hx-read"></div>' + hxSvg('hx-c1', 338, s, many + ' by year: temperature stripes, average high and low, and rain') +
+      '<div class="hx-key"><span><i style="background:linear-gradient(90deg,#15508f,#dfe7ee,#b3261e)"></i>Colder to warmer than average</span><span><i style="background:#fb923c"></i>Average high</span><span><i style="background:#68a7fa"></i>Average low</span></div>' +
+      '<div class="b2-grid">' + hxCell('Warmest', hot.y, hxT(hot.hi) + ' average high') + hxCell('Coldest', cold.y, hxT(cold.hi) + ' average high') + hxCell('Usual rain and snow', hxIn(hxMean(rows.map(function(r) { return r.pr; })))) + hxCell('Wettest', wet.y, hxIn(wet.pr)) + hxCell('Driest', dry.y, hxIn(dry.pr)) + hxCell('Usual snowfall', hxMean(rows.map(function(r) { return r.sn; })).toFixed(1) + ' in') + '</div>' + (yr ? '' : '<button type="button" class="b2-btn" id="hx-go"></button>') +
+      hxTable('Every year', ['Year','High','Low','Rain and snow','Snow'], rows.slice().reverse().map(function(r) { return [r.y, r.hi.toFixed(1) + '°', r.lo.toFixed(1) + '°', hxIn(r.pr), r.sn.toFixed(1) + ' in']; }), 'years_' + hx.city.name + '_' + (yr ? 'year' : HX_M3[m]));
+    hxCols('hx-c1', n, function(i) { var r = rows[i], l = hxEl('hx-yl'), b = hxEl('hx-go'); l.setAttribute('x1', X(i)); l.setAttribute('x2', X(i)); hxEl('hx-read').innerHTML = '<strong>' + r.y + '</strong><span style="color:#fff">' + (Math.abs(r.d) < 0.1 ? 'Right at average' : hxDiff(r.d) + ' than average') + '</span><span>High ' + hxT(r.hi) + ', low ' + hxT(r.lo) + '</span><span>' + hxIn(r.pr) + '</span>'; if (b) { b.textContent = 'See ' + mn + ' ' + r.y; b.onclick = function() { hx.month = { y: r.y, m: m }; hx.sec = 'month'; hxShell(); hxShow(); hxEl('history-overlay').scrollTop = 0; }; } }, n - 1);
+  }
+};
+
+// ── RECORDS ──
+HX_SEC.records = {
+  top: function() { return ''; },
+  body: function(D, el, tok) {
+    var c = hx.city, M = hxMem[hxKey(c)], from = M.old ? 1940 : 1991, Y = new Date().getFullYear();
+    var all = D.range(hxE(from, 0, 1), D.today - 1), by = {}, mo = {}, run90 = 0, b90 = { n: 0 }, dry = 0, bd = { n: 0 }, jump = null;
+    all.forEach(function(r, i) {
+      var p = hxP(r.e), q = by[p.y] || (by[p.y] = { y: p.y, hot: r, cold: r, n: 0 }), k = p.y * 12 + p.m; q.n++; if (r.hi > q.hot.hi) q.hot = r; if (r.lo < q.cold.lo) q.cold = r;
+      var z = mo[k] || (mo[k] = { k: k, pr: 0, sn: 0 }); z.pr += r.pr; z.sn += r.sn;
+      run90 = r.hi >= 90 ? run90 + 1 : 0; if (run90 > b90.n) b90 = { n: run90, e: r.e }; dry = r.pr < 0.01 ? dry + 1 : 0; if (dry > bd.n) bd = { n: dry, e: r.e };
+      var pv = all[i - 1]; if (pv && pv.e === r.e - 1 && (!jump || Math.abs(r.hi - pv.hi) > Math.abs(jump.v))) jump = { v: r.hi - pv.hi, e: r.e };
     });
-
-    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    const avg = arr => arr.length ? (arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(1) : '—';
-    const sum = arr => arr.length ? arr.reduce((a,b)=>a+b,0).toFixed(2) : '—';
-    const mx  = arr => arr.length ? Math.max(...arr).toFixed(1) : '—';
-    const mn  = arr => arr.length ? Math.min(...arr).toFixed(1) : '—';
-
-    el.innerHTML = `
-      <div style="font-family:var(--display);font-size:0.72rem;font-weight:700;margin-bottom:0.55rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em">
-        ${city.name} — ${yr} Monthly Summary
-      </div>
-      <div style="overflow-x:auto">
-        <table class="hist-table">
-          <thead><tr><th>Month</th><th>Avg Hi</th><th>Avg Lo</th><th>Rec Hi</th><th>Rec Lo</th><th>Total Precip</th></tr></thead>
-          <tbody>
-            ${monthly.map((m,i)=>`
-              <tr>
-                <td><b>${months[i]}</b></td>
-                <td class="td-hi">${avg(m.hi)}°</td>
-                <td class="td-lo">${avg(m.lo)}°</td>
-                <td class="td-hi">${mx(m.hi)}°</td>
-                <td class="td-lo">${mn(m.lo)}°</td>
-                <td>${sum(m.precip)}"</td>
-              </tr>`).join('')}
-          </tbody>
-        </table>
-      </div>`;
-  } catch(e) {
-    el.innerHTML = '<div class="r-note">Failed to load normals. Try again.</div>';
+    var rows = Object.keys(by).map(function(k) { return by[k]; }).filter(function(q) { return q.n > 300; }), ms = Object.keys(mo).map(function(k) { return mo[k]; }), wm = ms.slice().sort(function(a, b) { return b.pr - a.pr; })[0], sm = ms.slice().sort(function(a, b) { return b.sn - a.sn; })[0];
+    var top = function(f) { return all.filter(function(r) { return f(r) != null; }).sort(function(a, b) { return f(b) - f(a); }).slice(0, 5); };
+    var K = { hot: ['Hottest', top(function(r) { return r.hi; }), function(r) { return hxT(r.hi); }, function(r) { return r.hi; }, '#f87171'], cold: ['Coldest', top(function(r) { return -r.lo; }), function(r) { return hxT(r.lo); }, function(r) { return -r.lo; }, '#98c3fb'], wet: ['Wettest', top(function(r) { return r.pr; }), function(r) { return hxIn(r.pr); }, function(r) { return r.pr; }, '#68a7fa'], snow: ['Snowiest', top(function(r) { return r.sn; }), function(r) { return r.sn.toFixed(1) + ' in'; }, function(r) { return r.sn; }, '#dbe9ff'], wind: ['Windiest', top(function(r) { return r.wd; }), function(r) { return Math.round(r.wd) + ' mph'; }, function(r) { return r.wd; }, '#4ade80'] };
+    var hot = K.hot[1][0], cold = K.cold[1][0], n = rows.length, W = 416 / n, T = function(v) { return 196 - (v - cold.lo) / (hot.hi - cold.lo) * 166; }, s = hxHl(W, 224), X = function(i) { return (i + 0.5) * W; };
+    if (n <= 40) rows.forEach(function(q, i) { s += hxLine(X(i), T(q.hot.hi), X(i), T(q.cold.lo), '#fff', 1, ' stroke-opacity="0.16"'); });
+    if (cold.lo < 32) s += hxLine(0, T(32), 416, T(32), '#8d94c4', 1, ' stroke-dasharray="3 5"') + hxTx(0, T(32) - 5, 'Freezing', { w: 500, halo: 1 });
+    rows.forEach(function(q, i) { var R = Math.max(2.2, Math.min(4, W * 0.36)); s += '<circle cx="' + X(i).toFixed(1) + '" cy="' + T(q.hot.hi).toFixed(1) + '" r="' + R + '" fill="#fb7a5c"/><circle cx="' + X(i).toFixed(1) + '" cy="' + T(q.cold.lo).toFixed(1) + '" r="' + R + '" fill="#98c3fb"/>'; });
+    rows.forEach(function(q, i) { [[q.hot, hot, 'hi', -12], [q.cold, cold, 'lo', 21]].forEach(function(z) { if (z[0].e === z[1].e) s += '<circle cx="' + X(i).toFixed(1) + '" cy="' + T(z[0][z[2]]).toFixed(1) + '" r="7" fill="none" stroke="#fff" stroke-width="2"/>' + hxTx(Math.max(24, Math.min(392, X(i))), T(z[0][z[2]]) + z[3], hxT(z[0][z[2]]), { a: 'middle', c: '#fff', s: 18, w: 700, halo: 1 }); }); });
+    s += hxYearTicks(rows, W, 238, n > 40 ? 20 : 5);
+    var list = function() { var q = K[hx.rec], v = q[1].map(q[3]), mxv = v[0], mnv = Math.min(0, v[v.length - 1]); return q[1].map(function(r, i) { var f = q[0] === 'Hottest' || q[0] === 'Coldest' ? 100 - (v[0] - v[i]) * 9 : (v[i] - mnv) / (mxv - mnv || 1) * 100; return '<button type="button" class="hx-top" data-day="' + r.e + '"><em>' + (i + 1) + '</em><span>' + hxDate(r.e) + '</span><u style="width:' + Math.max(8, f).toFixed(0) + '%;background:' + q[4] + '"></u><b>' + q[2](r) + '</b></button>'; }).join(''); };
+    var mk = function(k) { return HX_MON[k % 12].slice(0, 3) + ' ' + Math.floor(k / 12); };
+    el.innerHTML = '<h3 class="hx-big">From ' + hxT(cold.lo) + ' to ' + hxT(hot.hi) + '</h3><p class="hx-sub">The coldest and hottest it has been in ' + b2Esc(c.name) + ' since ' + from + '.' + (from > 1940 ? ' <span class="hx-more" id="hx-say">Adding 1940 to 1990.</span>' : '') + '</p><div class="hx-read" id="hx-read"></div>' + hxSvg('hx-c1', 244, s, 'Hottest and coldest day of every year') + '<div class="hx-key"><span><i style="background:#fb7a5c;border-radius:50%"></i>Hottest day of the year</span><span><i style="background:#98c3fb;border-radius:50%"></i>Coldest</span></div>' +
+      '<h4 class="hx-h">Top five</h4>' + hxSegs('hx-rk', Object.keys(K).map(function(k) { return [k, K[k][0]]; }), hx.rec) + '<div id="hx-list">' + list() + '</div>' +
+      '<h4 class="hx-h">More extremes</h4><div class="b2-grid" style="margin-top:12px">' + hxCell('Wettest month', hxIn(wm.pr), mk(wm.k)) + hxCell('Snowiest month', sm.sn >= 0.1 ? sm.sn.toFixed(0) + ' in' : 'None', sm.sn >= 0.1 ? mk(sm.k) : '') + hxCell('Longest dry spell', bd.n + ' days', 'to ' + hxDate(bd.e)) + hxCell('Most 90° days in a row', b90.n || 'None', b90.n ? 'to ' + hxDate(b90.e) : '') + (jump ? hxCell('Biggest swing', hxT(Math.abs(jump.v)) + (jump.v > 0 ? ' up' : ' down'), 'in a day, ' + hxDate(jump.e)) : '') + '</div>' +
+      '<p class="hx-note">These come from a weather model of the past, not a single weather station, so official records can differ by a few degrees.</p>' +
+      hxTable('Every year', ['Year','Hottest','On','Coldest','On'], rows.slice().reverse().map(function(q) { return [q.y, hxT(q.hot.hi), hxDate(q.hot.e, 1), hxT(q.cold.lo), hxDate(q.cold.e, 1)]; }), 'records_' + c.name);
+    hxEl('hx-rk').onclick = function(e) { var b = e.target.closest('button'); if (!b) return; hx.rec = b.getAttribute('data-v'); this.querySelectorAll('button').forEach(function(x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); hxEl('hx-list').innerHTML = list(); };
+    hxCols('hx-c1', n, function(i) { var q = rows[i]; hxEl('hx-read').innerHTML = '<strong>' + q.y + '</strong><span style="color:#fb9a82">' + hxT(q.hot.hi) + ' on ' + hxDate(q.hot.e, 1) + '</span><span style="color:#98c3fb">' + hxT(q.cold.lo) + ' on ' + hxDate(q.cold.e, 1) + '</span>'; }, n - 1);
+    if (!M.old) hxLoadOld(c, tok).then(function(D2) { if (tok === hx.tok) HX_SEC.records.body(D2, el, tok); }).catch(function(e) { if (tok === hx.tok) hxSay('Could not add 1940 to 1990. ' + (e.plain ? e.message : 'Check your connection.')); });
   }
-}
+};
 
-// ─────────────────── YEAR DETAIL ───────────────────
-document.getElementById('yd-close').onclick = closeYearDetail;
-document.getElementById('yd-overlay').addEventListener('click', e => { if (e.target === document.getElementById('yd-overlay')) closeYearDetail(); });
-function closeYearDetail() { document.getElementById('yd-overlay').classList.remove('open'); }
-
-// Delegated click handler for year rows — works on dynamically generated content
-document.getElementById('history-content').addEventListener('click', e => {
-  const row = e.target.closest('tr[data-yi]');
-  if (row) openYearDetail(parseInt(row.dataset.yi));
-});
-
-function openYearDetail(idx) {
-  try {
-  const rows = _histRows;
-  const row = rows[idx];
-  const month = _histMonth, day = _histDay;
-  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-
-  // Sort rows by year ascending for charts
-  const sorted = [...rows].sort((a,b) => a.year - b.year);
-  const validHi = sorted.filter(r => r.hi != null);
-  const validLo = sorted.filter(r => r.lo != null);
-  const validPr = sorted.filter(r => r.precip != null);
-
-  const avg = arr => arr.reduce((a,b)=>a+b,0)/arr.length;
-  const allHiVals = validHi.map(r=>r.hi);
-  const allLoVals = validLo.map(r=>r.lo);
-  const avgHi = avg(allHiVals);
-  const avgLo = avg(allLoVals);
-  const recHiRow = validHi.reduce((a,b)=>b.hi>a.hi?b:a, validHi[0]);
-  const recLoRow = validLo.reduce((a,b)=>b.lo<a.lo?b:a, validLo[0]);
-  const rainCount = validPr.filter(r=>r.precip>=0.01).length;
-  const snowCount = sorted.filter(r=>r.lo!=null&&r.lo<=33&&r.precip!=null&&r.precip>=0.01).length;
-  const rainPct = validPr.length ? Math.round(rainCount/validPr.length*100) : 0;
-  const snowPct = sorted.length ? Math.round(snowCount/sorted.length*100) : 0;
-
-  // vs avg badges for selected year
-  const hiDelta = row.hi != null ? (row.hi - avgHi) : null;
-  const loDelta = row.lo != null ? (row.lo - avgLo) : null;
-  const vsBadge = (val, avg) => {
-    if (val == null) return '';
-    const d = val - avg;
-    const cls = Math.abs(d) < 1 ? 'avg' : d > 0 ? 'above' : 'below';
-    const sign = d > 0 ? '+' : '';
-    return `<span class="yd-vs ${cls}">${sign}${d.toFixed(1)}°</span>`;
-  };
-
-  // ── Climate shift: split sorted rows into first/second half ──
-  const half = Math.floor(sorted.length / 2);
-  const early = sorted.slice(0, half);
-  const late  = sorted.slice(sorted.length - half);
-  const earlyHi = early.filter(r=>r.hi!=null).map(r=>r.hi);
-  const earlyLo = early.filter(r=>r.lo!=null).map(r=>r.lo);
-  const lateHi  = late.filter(r=>r.hi!=null).map(r=>r.hi);
-  const lateLo  = late.filter(r=>r.lo!=null).map(r=>r.lo);
-  const eAvgHi = earlyHi.length ? avg(earlyHi) : null;
-  const eAvgLo = earlyLo.length ? avg(earlyLo) : null;
-  const lAvgHi = lateHi.length  ? avg(lateHi)  : null;
-  const lAvgLo = lateLo.length  ? avg(lateLo)  : null;
-  const shiftHi = (lAvgHi != null && eAvgHi != null) ? lAvgHi - eAvgHi : null;
-  const shiftLo = (lAvgLo != null && eAvgLo != null) ? lAvgLo - eAvgLo : null;
-  const earlyYrs = early.length ? `${early[0].year}–${early[early.length-1].year}` : '—';
-  const lateYrs  = late.length  ? `${late[0].year}–${late[late.length-1].year}`   : '—';
-
-  // ── 30-yr Hi/Lo trend SVG ──
-  const CW = 600, CH = 110, CP = 24;
-  const allYears = sorted.map(r=>r.year);
-  const minYr = allYears[0], maxYr = allYears[allYears.length-1], yrSpan = maxYr - minYr || 1;
-  const allTemps = [...allHiVals, ...allLoVals];
-  const tMin = Math.min(...allTemps), tMax = Math.max(...allTemps), tSpan = tMax - tMin || 1;
-  const tx = yr => CP + (yr - minYr) / yrSpan * (CW - CP*2);
-  const ty = t  => CH - CP - (t - tMin) / tSpan * (CH - CP*2);
-
-  const hiPts = validHi.map(r=>`${tx(r.year).toFixed(1)},${ty(r.hi).toFixed(1)}`).join(' ');
-  const loPts = validLo.map(r=>`${tx(r.year).toFixed(1)},${ty(r.lo).toFixed(1)}`).join(' ');
-
-  // Year axis ticks every 5 years
-  const tickYears = allYears.filter(y=> y % 5 === 0);
-  const axisTicks = tickYears.map(y=>`
-    <line x1="${tx(y).toFixed(1)}" y1="${CH-CP}" x2="${tx(y).toFixed(1)}" y2="${CH-CP+3}" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
-    <text x="${tx(y).toFixed(1)}" y="${CH-4}" text-anchor="middle" font-size="7" fill="rgba(238,242,255,0.3)" font-family="monospace">${y}</text>
-  `).join('');
-
-  // Selected year highlight
-  const selX = tx(row.year).toFixed(1);
-  const selHiY = row.hi != null ? ty(row.hi).toFixed(1) : null;
-  const selLoY = row.lo != null ? ty(row.lo).toFixed(1) : null;
-  const selLine = `<line x1="${selX}" y1="${CP}" x2="${selX}" y2="${CH-CP}" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="3,3"/>`;
-  const selDots = [
-    selHiY ? `<circle cx="${selX}" cy="${selHiY}" r="4" fill="#f87171" stroke="#0e1117" stroke-width="1.5"/>` : '',
-    selLoY ? `<circle cx="${selX}" cy="${selLoY}" r="4" fill="#93c5fd" stroke="#0e1117" stroke-width="1.5"/>` : ''
-  ].join('');
-
-  // Invisible hit targets for trend chart tooltips
-  const trendHits = sorted.map(r => {
-    if (r.hi == null) return '';
-    const x = tx(r.year).toFixed(1);
-    const loStr = r.lo != null ? r.lo.toFixed(1) : '';
-    const prStr = r.precip != null ? r.precip.toFixed(2) : '';
-    return `<circle class="yd-tip-pt" cx="${x}" cy="${ty(r.hi).toFixed(1)}" r="9" fill="transparent" style="cursor:crosshair" data-year="${r.year}" data-hi="${r.hi.toFixed(1)}" data-lo="${loStr}" data-pr="${prStr}"/>`;
-  }).join('');
-
-  const trendSvg = `
-    <svg id="yd-trend-svg" style="width:100%;height:auto;display:block" viewBox="0 0 ${CW} ${CH}" preserveAspectRatio="xMidYMid meet">
-      <line x1="${CP}" y1="${CH-CP}" x2="${CW-CP}" y2="${CH-CP}" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
-      ${axisTicks}
-      ${selLine}
-      <polyline points="${loPts}" fill="none" stroke="rgba(147,197,253,0.6)" stroke-width="1.8" stroke-linejoin="round"/>
-      <polyline points="${hiPts}" fill="none" stroke="rgba(248,113,113,0.6)" stroke-width="1.8" stroke-linejoin="round"/>
-      ${selDots}
-      ${trendHits}
-      <text x="${CP}" y="10" font-size="7" fill="rgba(248,113,113,0.7)" font-family="monospace">HI</text>
-      <text x="${CP+20}" y="10" font-size="7" fill="rgba(147,197,253,0.7)" font-family="monospace">LO</text>
-    </svg>`;
-
-  // ── Precip bar chart SVG ──
-  const PW = 600, PH = 60, PP = 20;
-  const precipMax = Math.max(...validPr.map(r=>r.precip), 0.01);
-  const bw = Math.max(2, (PW - PP*2) / sorted.length - 1.5);
-  const precipBars = sorted.map(r => {
-    if (r.precip == null) return '';
-    const bx = tx(r.year) - bw/2;
-    const bh = (r.precip / precipMax) * (PH - PP);
-    const by = PH - PP - bh;
-    const isSelected = r.year === row.year;
-    const fill = isSelected ? '#f97316' : r.precip >= 0.01 ? 'rgba(var(--accent-rgb),0.55)' : 'rgba(255,255,255,0.06)';
-    return `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(bh,1).toFixed(1)}" rx="1" fill="${fill}"/>`;
-  }).join('');
-
-  // Invisible full-height hit rects for precip tooltips
-  const precipHits = sorted.map(r => {
-    if (r.precip == null) return '';
-    const bx = tx(r.year) - bw/2;
-    return `<rect class="yd-tip-bar" x="${bx.toFixed(1)}" y="0" width="${Math.max(bw,8).toFixed(1)}" height="${PH}" fill="transparent" style="cursor:crosshair" data-year="${r.year}" data-pr="${r.precip.toFixed(2)}"/>`;
-  }).join('');
-
-  const precipSvg = `
-    <svg id="yd-precip-svg" style="width:100%;height:auto;display:block" viewBox="0 0 ${PW} ${PH}" preserveAspectRatio="xMidYMid meet">
-      <line x1="${PP}" y1="${PH-PP}" x2="${PW-PP}" y2="${PH-PP}" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
-      ${precipBars}
-      ${precipHits}
-      <text x="${PP}" y="${PH-6}" font-size="7" fill="rgba(255,255,255,0.2)" font-family="monospace">0"</text>
-      <text x="${PP}" y="10" font-size="7" fill="rgba(255,255,255,0.2)" font-family="monospace">${precipMax.toFixed(2)}"</text>
-    </svg>`;
-
-  // Today's forecast hi/lo from cached weather (active city)
-  const todayHi = _lastWx?.daily?.temperature_2m_max?.[0];
-  const todayLo = _lastWx?.daily?.temperature_2m_min?.[0];
-  const todayCityName = cities[active]?.name || '';
-
-  // ── Render ──
-  document.getElementById('yd-title').textContent = `${months[month-1]} ${day}, ${row.year}`;
-  document.getElementById('yd-sub').textContent = `${histCity?.name || todayCityName} · Click a row in the table to jump to another year`;
-
-  document.getElementById('yd-content').innerHTML = `
-    <div class="yd-hero">
-      <div class="yd-hero-card">
-        <div class="yd-hero-lbl">This Day's Hi</div>
-        <div class="yd-hero-val" style="color:#f87171">${row.hi != null ? row.hi.toFixed(1)+'°' : '—'}</div>
-        <div class="yd-hero-yr">${vsBadge(row.hi, avgHi)} vs ${avgHi.toFixed(1)}° avg</div>
-      </div>
-      <div class="yd-hero-card">
-        <div class="yd-hero-lbl">This Day's Lo</div>
-        <div class="yd-hero-val" style="color:#93c5fd">${row.lo != null ? row.lo.toFixed(1)+'°' : '—'}</div>
-        <div class="yd-hero-yr">${vsBadge(row.lo, avgLo)} vs ${avgLo.toFixed(1)}° avg</div>
-      </div>
-      <div class="yd-hero-card">
-        <div class="yd-hero-lbl">All-Time Record Hi</div>
-        <div class="yd-hero-val" style="color:#f87171;font-size:1.3rem">${recHiRow ? recHiRow.hi.toFixed(1)+'°' : '—'}</div>
-        <div class="yd-hero-yr">${recHiRow ? recHiRow.year : ''}</div>
-      </div>
-      <div class="yd-hero-card">
-        <div class="yd-hero-lbl">All-Time Record Lo</div>
-        <div class="yd-hero-val" style="color:#93c5fd;font-size:1.3rem">${recLoRow ? recLoRow.lo.toFixed(1)+'°' : '—'}</div>
-        <div class="yd-hero-yr">${recLoRow ? recLoRow.year : ''}</div>
-      </div>
-      <div class="yd-hero-card" style="border-color:rgba(249,115,22,0.35)">
-        <div class="yd-hero-lbl">Today's Forecast Hi <span style="color:rgba(249,115,22,0.7);font-weight:400">${todayCityName}</span></div>
-        <div class="yd-hero-val" style="color:#fb923c;font-size:1.3rem">${todayHi != null ? Math.round(todayHi)+'°' : '—'}</div>
-        <div class="yd-hero-yr">${todayHi != null ? vsBadge(todayHi, avgHi)+' vs hist avg' : 'No forecast loaded'}</div>
-      </div>
-      <div class="yd-hero-card" style="border-color:rgba(249,115,22,0.35)">
-        <div class="yd-hero-lbl">Today's Forecast Lo <span style="color:rgba(249,115,22,0.7);font-weight:400">${todayCityName}</span></div>
-        <div class="yd-hero-val" style="color:#fb923c;font-size:1.3rem">${todayLo != null ? Math.round(todayLo)+'°' : '—'}</div>
-        <div class="yd-hero-yr">${todayLo != null ? vsBadge(todayLo, avgLo)+' vs hist avg' : 'No forecast loaded'}</div>
-      </div>
-    </div>
-
-    <div class="yd-pills">
-      <div class="yd-pill">💧 Rained <b>${rainPct}%</b> of years</div>
-      <div class="yd-pill">❄️ Snow likely <b>${snowPct}%</b> of years</div>
-      <div class="yd-pill">📅 <b>${rows.length}</b>-year dataset</div>
-      ${row.precip != null ? `<div class="yd-pill">Precip this day <b>${row.precip.toFixed(2)}"</b></div>` : ''}
-    </div>
-
-    <div class="yd-sec">30-Year Hi / Lo Trend — hover for details · selected year highlighted</div>
-    <div style="background:rgba(255,255,255,0.02);border:1px solid var(--card-border);border-radius:0.75rem;padding:0.6rem 0.4rem 0.2rem;margin-bottom:0.5rem">
-      ${trendSvg}
-    </div>
-
-    <div class="yd-sec">Climate Shift — first half vs recent half</div>
-    <div class="yd-shift">
-      <div>
-        <div class="yd-shift-period">${earlyYrs}</div>
-        <div class="yd-shift-val td-hi">${eAvgHi!=null?eAvgHi.toFixed(1)+'°':'—'} <span style="font-size:0.6rem;color:var(--muted)">avg hi</span></div>
-        <div class="yd-shift-val td-lo" style="font-size:0.78rem;margin-top:0.15rem">${eAvgLo!=null?eAvgLo.toFixed(1)+'°':'—'} <span style="font-size:0.6rem;color:var(--muted)">avg lo</span></div>
-      </div>
-      <div class="yd-shift-arrow">
-        →
-        <div class="yd-shift-delta ${shiftHi>0?'delta-warm':'delta-cool'}">${shiftHi!=null?(shiftHi>0?'+':'')+shiftHi.toFixed(1)+'°':'—'}</div>
-      </div>
-      <div style="text-align:right">
-        <div class="yd-shift-period">${lateYrs}</div>
-        <div class="yd-shift-val td-hi">${lAvgHi!=null?lAvgHi.toFixed(1)+'°':'—'} <span style="font-size:0.6rem;color:var(--muted)">avg hi</span></div>
-        <div class="yd-shift-val td-lo" style="font-size:0.78rem;margin-top:0.15rem">${lAvgLo!=null?lAvgLo.toFixed(1)+'°':'—'} <span style="font-size:0.6rem;color:var(--muted)">avg lo</span></div>
-      </div>
-    </div>
-
-    <div class="yd-sec">Precipitation by Year — hover for details · orange = selected, blue = rain, dim = trace/dry</div>
-    <div style="background:rgba(255,255,255,0.02);border:1px solid var(--card-border);border-radius:0.75rem;padding:0.6rem 0.4rem 0.2rem;margin-bottom:0.5rem">
-      ${precipSvg}
-    </div>
-  `;
-
-  // ── Wire tooltips after render ──
-  const tooltip = document.getElementById('yd-tooltip');
-  const ydContent = document.getElementById('yd-content');
-  function ydShowTip(clientX, clientY, target) {
-    const pt  = target.closest('.yd-tip-pt');
-    const bar = target.closest('.yd-tip-bar');
-    if (pt) {
-      const {year, hi, lo, pr} = pt.dataset;
-      tooltip.innerHTML = `<div class="yd-tt-year">${year}</div>${hi?`<div class="yd-tt-hi">Hi: ${hi}°F</div>`:''}${lo?`<div class="yd-tt-lo">Lo: ${lo}°F</div>`:''}${pr&&pr!=='0.00'?`<div class="yd-tt-pr">Precip: ${pr}"</div>`:''}`;
-      positionTooltip(tooltip, clientX, clientY);
-      tooltip.classList.add('show');
-    } else if (bar) {
-      const {year, pr} = bar.dataset;
-      const precip = parseFloat(pr);
-      tooltip.innerHTML = `<div class="yd-tt-year">${year}</div><div class="yd-tt-pr">${precip >= 0.01 ? `Precip: ${pr}"` : 'Trace / dry'}</div>`;
-      positionTooltip(tooltip, clientX, clientY);
-      tooltip.classList.add('show');
-    } else {
-      tooltip.classList.remove('show');
+// ── SEASONS ──
+HX_SEC.seasons = {
+  top: function() { return hxSegs('hx-rg', [[10, 'Last 10 years'], [30, 'Last 30 years']], hx.yrs === 10 ? 10 : 30); },
+  wire: function() { hxEl('hx-rg').onclick = function(e) { var b = e.target.closest('button'); if (b) { hx.yrs = +b.getAttribute('data-v'); hxShow(); } }; },
+  body: function(D, el) {
+    var Y = new Date().getFullYear(), ny = hx.yrs === 10 ? 10 : 30, south = hx.city.latitude < 0, S = [['Winter', 11, '#98c3fb'], ['Spring', 2, '#4ade80'], ['Summer', 5, '#fb923c'], ['Fall', 8, '#fbbf24']], y;
+    if (south) { S[0][0] = 'Summer'; S[1][0] = 'Fall'; S[2][0] = 'Winter'; S[3][0] = 'Spring'; }
+    var Q = S.map(function(s) {
+      var rows = [];
+      for (var y = Y - ny; y <= Y - 1; y++) { var a = s[1] === 11 ? hxE(y - 1, 11, 1) : hxE(y, s[1], 1), b = s[1] === 11 ? hxE(y, 2, 1) - 1 : hxE(y, s[1] + 3, 1) - 1, d = D.range(a, b); if (d.length < 80) continue; var r = { y: y, pr: 0, sn: 0, hi: hxMean(d.map(function(q) { return q.hi; })), lo: hxMean(d.map(function(q) { return q.lo; })) }; d.forEach(function(q) { r.pr += q.pr; r.sn += q.sn; }); r.t = (r.hi + r.lo) / 2; rows.push(r); }
+      var m = function(k) { return hxMean(rows.map(function(r) { return r[k]; })); };
+      return { n: s[0], c: s[2], rows: rows, hi: m('hi'), lo: m('lo'), pr: m('pr'), sn: m('sn'), t: m('t') };
+    });
+    if (!Q[0].rows.length) { el.innerHTML = '<div class="hx-wait">Not enough data for seasons here.</div>'; return; }
+    var lo = Math.min.apply(null, Q.map(function(q) { return q.lo; })), hi = Math.max.apply(null, Q.map(function(q) { return q.hi; })), wet = Q.slice().sort(function(a, b) { return b.pr - a.pr; })[0], tot = Q.reduce(function(a, q) { return a + q.pr; }, 0);
+    // Freezes and hot days, year by year
+    var F = [], n90 = 0, n32 = 0, cy = 0;
+    for (y = Y - ny; y <= Y - 1; y++) { var f = { y: y, a: null, b: null }; var j1 = hxE(y, 0, 1), mid = hxE(y, 6, 15), any = 0; D.range(j1, hxE(y, 11, 31)).forEach(function(r) { any++; if (r.hi >= 90) n90++; if (r.hi <= 32) n32++; if (r.lo <= 32) { if (r.e < mid) f.a = r.e - j1; else if (f.b == null) f.b = r.e - j1; } }); if (any > 300) { cy++; F.push(f); } }
+    var G = south ? [] : F.filter(function(f) { return f.a != null && f.b != null; }), ga = hxMean(G.map(function(f) { return f.a; })), gb = hxMean(G.map(function(f) { return f.b; })), fd = function(v) { return hxDate(hxE(2023, 0, 1) + Math.round(v), 1); };
+    var sea = function() { return Q.map(function(q, i) { var l = (q.lo - lo) / (hi - lo) * 100, w = (q.hi - q.lo) / (hi - lo) * 100; return '<button type="button" class="hx-sea' + (i === hx.sea ? ' on' : '') + '" data-v="' + i + '" aria-pressed="' + (i === hx.sea) + '"><b>' + q.n + '</b><span class="r"><i style="left:' + l.toFixed(1) + '%;width:' + w.toFixed(1) + '%;background:linear-gradient(90deg,' + b2T(q.lo) + ',' + b2T(q.hi) + ')"><span>' + hxT(q.lo) + '</span><span>' + hxT(q.hi) + '</span></i></span><span class="s">' + hxIn(q.pr) + ' of rain and melted snow' + (q.sn >= 0.5 ? ', ' + q.sn.toFixed(0) + ' in of snow' : '') + '</span></button>'; }).join(''); };
+    var g = '';
+    if (G.length > 2) {
+      var W = 368 / G.length, a0 = Math.min.apply(null, G.map(function(f) { return f.a; })) - 8, b0 = Math.max.apply(null, G.map(function(f) { return f.b; })) + 8, V = function(d) { return 20 + (d - a0) / (b0 - a0) * 176; };
+      var s = hxHl(W, 200); [3, 4, 5, 6, 7, 8, 9, 10].forEach(function(m) { var d = HX_CUM[m] - 1; if (d > a0 && d < b0) s += hxLine(0, V(d), 416, V(d), '#fff', 1, ' stroke-opacity="0.15"') + hxTx(0, V(d) + 15, HX_M3[m] + ' 1', { w: 500 }); });
+      G.forEach(function(f, i) { var bw = Math.min(16, W * 0.6); s += hxBox(48 + (i + 0.5) * W - bw / 2, V(f.a), bw, V(f.b) - V(f.a), '#4ade80', Math.min(5, bw / 2), 0.85); });
+      s += '<g transform="translate(48 0)">' + hxYearTicks(G, W, 218, ny > 15 ? 5 : 2) + '</g>';
+      g = '<h4 class="hx-h">Growing season</h4><p class="hx-sub">On average, the last spring freeze is ' + fd(ga) + ' and the first fall freeze is ' + fd(gb) + '. That leaves ' + Math.round(gb - ga) + ' days between them.</p><div class="hx-read" id="hx-read2"></div>' + hxSvg('hx-c2', 224, s, 'Freeze-free days each year');
     }
+    el.innerHTML = '<h3 class="hx-big">' + (wet.pr / tot > 0.3 ? wet.n + ' brings ' + Math.round(wet.pr / tot * 100) + '% of the year’s rain and snow' : 'Rain and snow are spread across the year') + '</h3><p class="hx-sub">Averages from ' + Q[1].rows[0].y + ' to ' + Q[1].rows[Q[1].rows.length - 1].y + '. Tap a season to see every year.</p><div id="hx-seas" style="margin-top:14px">' + sea() + '</div><div id="hx-one"></div>' + g +
+      '<h4 class="hx-h">In a typical year</h4><div class="b2-grid" style="margin-top:12px">' + hxCell('Days at 90° or more', Math.round(n90 / cy)) + hxCell('Days stuck below freezing', Math.round(n32 / cy)) + hxCell('Snow', Q.reduce(function(a, q) { return a + q.sn; }, 0).toFixed(0) + ' in') + '</div>' +
+      hxTable('Every season', ['Year'].concat(Q.map(function(q) { return q.n + ' high'; })).concat(Q.map(function(q) { return q.n + ' low'; })), Q[1].rows.map(function(r) { var at = function(q, k) { var z = q.rows.filter(function(x) { return x.y === r.y; })[0]; return z ? hxT(z[k]) : '–'; }; return [r.y].concat(Q.map(function(q) { return at(q, 'hi'); })).concat(Q.map(function(q) { return at(q, 'lo'); })); }).reverse(), 'seasons_' + hx.city.name);
+    var one = function() {
+      var q = Q[hx.sea], R = q.rows, W = 416 / R.length, mx = 1, bw = Math.min(18, W * 0.68), s = hxHl(W, 186); R.forEach(function(r) { r.d = r.t - q.t; mx = Math.max(mx, Math.abs(r.d)); });
+      R.forEach(function(r, i) { var h = Math.abs(r.d) / mx * 46; s += hxBox((i + 0.5) * W - bw / 2, r.d > 0 ? 54 - h : 54, bw, h, r.d > 0 ? '#fb923c' : '#68a7fa', 2); });
+      s += hxLine(0, 54, 416, 54, '#fff', 1, ' stroke-opacity="0.4"') + hxTx(0, 126, 'Rain and melted snow') + hxBars(R, W, 184, 46, function(r) { return r.pr; }, '#68a7fa', bw) + hxYearTicks(R, W, 204, ny > 15 ? 5 : 2);
+      hxEl('hx-one').innerHTML = '<h4 class="hx-h">Every ' + q.n.toLowerCase() + '</h4><p class="hx-sub">Orange was warmer than average, blue was colder.</p><div class="hx-read" id="hx-read"></div>' + hxSvg('hx-c1', 208, s, 'Every ' + q.n + ' compared with average');
+      hxCols('hx-c1', R.length, function(i) { var r = R[i]; hxEl('hx-read').innerHTML = '<strong>' + (q.n === 'Winter' && !south ? (r.y - 1) + ' to ' + r.y : r.y) + '</strong><span style="color:#fff">' + (Math.abs(r.d) < 0.1 ? 'Right at average' : hxDiff(r.d) + ' than average') + '</span><span>High ' + hxT(r.hi) + ', low ' + hxT(r.lo) + '</span><span>' + hxIn(r.pr) + (r.sn >= 0.5 ? ', ' + r.sn.toFixed(0) + ' in snow' : '') + '</span>'; }, R.length - 1);
+    };
+    one();
+    hxEl('hx-seas').onclick = function(e) { var b = e.target.closest('button'); if (!b) return; hx.sea = +b.getAttribute('data-v'); this.innerHTML = sea(); one(); };
+    if (g) hxCols('hx-c2', G.length, function(i) { var f = G[i]; hxEl('hx-read2').innerHTML = '<strong>' + f.y + '</strong><span>Last freeze ' + fd(f.a) + '</span><span>First freeze ' + fd(f.b) + '</span><span style="color:#4ade80">' + (f.b - f.a) + ' days</span>'; }, G.length - 1, 48);
   }
-  ydContent.addEventListener('mousemove', e => ydShowTip(e.clientX, e.clientY, e.target));
-  ydContent.addEventListener('mouseleave', () => tooltip.classList.remove('show'));
-  function ydTouch(e) {
-    e.preventDefault();
-    const t = e.touches[0] || e.changedTouches[0];
-    ydShowTip(t.clientX, t.clientY, document.elementFromPoint(t.clientX, t.clientY) || e.target);
-  }
-  ydContent.addEventListener('touchstart',  ydTouch, {passive: false});
-  ydContent.addEventListener('touchmove',   ydTouch, {passive: false});
-  ydContent.addEventListener('touchend',    () => tooltip.classList.remove('show'));
-  ydContent.addEventListener('touchcancel', () => tooltip.classList.remove('show'));
+};
 
-  document.getElementById('yd-overlay').classList.add('open');
-  } catch(err) {
-    document.getElementById('yd-content').innerHTML = `<div class="r-note">Error loading detail: ${err.message}</div>`;
-    document.getElementById('yd-overlay').classList.add('open');
-  }
+// ── Wiring ──
+function hxFind() { var s = hxEl('hx-search'); s.hidden = false; hxEl('history-overlay').scrollTop = 0; hxEl('hist-city-in').value = ''; hxEl('hist-city-results').innerHTML = ''; hxEl('hist-city-in').focus(); }
+function hxSearch() {
+  var q = hxEl('hist-city-in').value.trim(), r = hxEl('hist-city-results'); if (!q) return;
+  r.innerHTML = '<div class="hcr-item">Searching</div>';
+  geocode(q).then(function(g) { hx.geo = g; r.innerHTML = g.length ? g.map(function(c, i) { return '<div class="hcr-item" role="button" tabindex="0" data-hg="' + i + '"><div class="hcr-name">' + b2Esc(c.name) + '</div><div class="hcr-sub">' + b2Esc([c.admin1, c.country].filter(Boolean).join(', ')) + '</div></div>'; }).join('') : '<div class="hcr-item">No city found. Check the spelling.</div>'; }).catch(function() { r.innerHTML = '<div class="hcr-item">Search failed. Check your connection.</div>'; });
 }
+hxEl('history-close').onclick = closeHistory;
+hxEl('hist-city-go').onclick = hxSearch;
+hxEl('hist-city-in').addEventListener('keydown', function(e) { if (e.key === 'Enter') hxSearch(); });
+hxEl('hist-city-results').addEventListener('click', function(e) {
+  var t = e.target.closest('[data-hg]'); if (!t) return;
+  var r = hx.geo[+t.getAttribute('data-hg')], c = { name: r.name, admin1: r.admin1 || '', latitude: r.latitude, longitude: r.longitude };
+  hxEl('hx-search').hidden = true;
+  if (hx.sec === 'compare' && hx.list.length) { var i = hx.list.findIndex(function(x) { return hxKey(x) === hxKey(c); }); if (i < 0) { hx.list.push(c); i = hx.list.length - 1; } var k = hx.find || 'bi', o = k === 'ai' ? 'bi' : 'ai'; if (hx[o] === i) hx[o] = hx[k]; hx[k] = i; }
+  else { hx.city = c; hxShell(); }
+  hxShow();
+});
+hxEl('hx-cities').addEventListener('click', function(e) {
+  var t = e.target.closest('[data-hc]'); if (!t) return; var v = t.getAttribute('data-hc');
+  if (v === 'find') { if (hxEl('hx-search').hidden) hxFind(); else hxEl('hx-search').hidden = true; return; }
+  var c = hx.list[+v]; hx.city = { name: c.name, admin1: c.admin1 || '', latitude: c.latitude, longitude: c.longitude }; hxEl('hx-search').hidden = true; hxShell(); hxShow();
+});
+hxEl('hx-tabs').addEventListener('click', function(e) { var t = e.target.closest('[data-ht]'); if (!t) return; hx.sec = t.getAttribute('data-ht'); hx.ai = hx.bi = null; hxShell(); hxShow(); });
+hxEl('history-content').addEventListener('click', function(e) {
+  var t = e.target.closest('[data-day]'); if (t) { hxGoDay(+t.getAttribute('data-day')); return; }
+  if (e.target.closest('[data-hxcsv]') && hx.csv) downloadCSV(hx.csv.rows.map(function(r) { return r.map(function(c) { return String(c).replace(/−/g, '-').replace('–', ''); }); }), hx.csv.file.replace(/[^\w.-]+/g, '_') + '.csv');
+});
 
 // ─────────────────── SEVERE LOOKUP ───────────────────
 let _slCity = null, _slGeoResults = [];
@@ -7796,933 +7774,6 @@ function locateUser() {
     }).addTo(chaseMap).bindTooltip('You are here', { permanent: false });
     chaseMap.setView([chaseUserLat, chaseUserLon], 6);
   }, () => {});
-}
-
-// ─────────────────── MONTHLY CHART ───────────────────
-async function fetchMonthlyChart() {
-  const city = histCity || (cities.length ? cities[active] : null);
-  if (!city) { document.getElementById('hist-result').innerHTML = '<div class="r-note">Select a city first.</div>'; return; }
-  const month = parseInt(document.getElementById('mc-month').value);
-  const yearVal = document.getElementById('mc-year').value;
-  const now = new Date();
-  const isMTD = yearVal === 'current';
-  const year = isMTD ? now.getFullYear() : parseInt(yearVal);
-  const el = document.getElementById('hist-result');
-  el.innerHTML = '<div class="r-note">Loading monthly data…</div>';
-
-  const mm = String(month).padStart(2,'0');
-  const startDate = `${year}-${mm}-01`;
-  // For MTD, end at today; otherwise full month
-  const lastDay = isMTD && month === now.getMonth()+1
-    ? now.getDate()
-    : new Date(year, month, 0).getDate();
-  const endDate = `${year}-${mm}-${String(lastDay).padStart(2,'0')}`;
-
-  try {
-    // Use archive for past months, forecast API for current month
-    const isCurrentMonth = year === now.getFullYear() && month === now.getMonth()+1;
-    const baseUrl = isCurrentMonth
-      ? `https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&start_date=${startDate}&end_date=${endDate}&daily=temperature_2m_max,temperature_2m_min,temperature_2m_mean,precipitation_sum,wind_speed_10m_max&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto`
-      : `https://archive-api.open-meteo.com/v1/archive?latitude=${city.latitude}&longitude=${city.longitude}&start_date=${startDate}&end_date=${endDate}&daily=temperature_2m_max,temperature_2m_min,temperature_2m_mean,precipitation_sum,wind_speed_10m_max&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto`;
-    const r = await fetch(baseUrl);
-    const d = await r.json();
-    if (!d.daily || !d.daily.time.length) { el.innerHTML = '<div class="r-note">No data available for this month.</div>'; return; }
-    renderMonthlyChart(d.daily, month, year, city, isMTD);
-  } catch(e) {
-    el.innerHTML = `<div class="r-note">Failed to load data: ${e.message}</div>`;
-  }
-}
-
-function renderMonthlyChart(daily, month, year, city, isMTD=false) {
-  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const el = document.getElementById('hist-result');
-
-  const days    = daily.time.map(t => new Date(t+'T12:00:00').getDate());
-  const hiArr   = daily.temperature_2m_max;
-  const loArr   = daily.temperature_2m_min;
-  const avgArr  = daily.temperature_2m_mean;
-  const prArr   = daily.precipitation_sum;
-  const wdArr   = daily.wind_speed_10m_max;
-
-  const validHi  = hiArr.filter(v=>v!=null);
-  const validLo  = loArr.filter(v=>v!=null);
-  const validAvg = avgArr.filter(v=>v!=null);
-  const validPr  = prArr.filter(v=>v!=null);
-  const validWd  = wdArr.filter(v=>v!=null);
-
-  const mean = arr => arr.reduce((a,b)=>a+b,0)/arr.length;
-  const fmt  = v => v!=null ? v.toFixed(1) : '—';
-
-  const avgOf = arr => arr.length ? mean(arr) : null;
-  const maxOf = arr => arr.length ? Math.max(...arr) : null;
-  const minOf = arr => arr.length ? Math.min(...arr) : null;
-  const sumOf = arr => arr.length ? arr.reduce((a,b)=>a+b,0) : null;
-
-  // Find day-of-occurrence for max/min
-  const maxHiVal = maxOf(validHi);
-  const minLoVal = minOf(validLo);
-  const maxHiDay = maxHiVal != null ? days[hiArr.indexOf(maxHiVal)] : null;
-  const minLoDay = minLoVal != null ? days[loArr.indexOf(minLoVal)] : null;
-  const maxWdVal = maxOf(validWd);
-  const maxWdDay = maxWdVal != null ? days[wdArr.indexOf(maxWdVal)] : null;
-  const maxPrVal = maxOf(validPr);
-  const maxPrDay = maxPrVal != null ? days[prArr.indexOf(maxPrVal)] : null;
-  const MSHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const dateNote = (d) => d != null ? `${MSHORT[month-1]} ${d}` : '';
-
-  // ── SVG builder helpers ──
-  const W = 580, PAD_L = 32, PAD_R = 16, PAD_T = 12, PAD_B = 22;
-  const n = days.length;
-  const xOf = i => PAD_L + (i / (n - 1 || 1)) * (W - PAD_L - PAD_R);
-
-  function makeAxis(vals, h, min, max) {
-    const rng = max - min || 1;
-    const yOf = v => h - PAD_B - ((v - min) / rng) * (h - PAD_T - PAD_B);
-    return { yOf };
-  }
-
-  function linePath(vals, xOf, yOf) {
-    return vals.map((v,i) => v==null ? null : `${i===0||vals[i-1]==null?'M':'L'}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).filter(Boolean).join(' ');
-  }
-
-  function dayTicks(days, h) {
-    return days.map((d,i) => {
-      if (d !== 1 && d % 6 !== 0 && d !== days[days.length-1]) return '';
-      const x = xOf(i).toFixed(1);
-      return `<line x1="${x}" y1="${PAD_T}" x2="${x}" y2="${h-PAD_B}" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-              <text x="${x}" y="${h-5}" text-anchor="middle" font-size="7" fill="rgba(238,242,255,0.3)" font-family="monospace">${MONTHS[month-1].slice(0,3)} ${d}</text>`;
-    }).join('');
-  }
-
-  function yGridLines(min, max, h, count=4) {
-    const step = (max-min) / count;
-    return Array.from({length:count+1},(_,i)=>{
-      const v = min + i*step;
-      const y = (h-PAD_B) - (i/count)*(h-PAD_T-PAD_B);
-      return `<line x1="${PAD_L}" y1="${y.toFixed(1)}" x2="${W-PAD_R}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
-              <text x="${PAD_L-3}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="7" fill="rgba(238,242,255,0.25)" font-family="monospace">${Math.round(v)}</text>`;
-    }).join('');
-  }
-
-  function hitRects(days, vals1, vals2, vals3, xOf, h, type) {
-    return days.map((d,i)=>{
-      const x = xOf(i);
-      const bx = Math.max(PAD_L, x - 6);
-      const attrs = `data-day="${d}" data-v1="${vals1[i]!=null?vals1[i].toFixed(1):''}" data-v2="${vals2?vals2[i]!=null?vals2[i].toFixed(1):'':''}" data-v3="${vals3?vals3[i]!=null?vals3[i].toFixed(1):'':''}" data-type="${type}"`;
-      return `<rect class="mc-hit" x="${bx.toFixed(1)}" y="${PAD_T}" width="12" height="${h-PAD_T-PAD_B}" fill="transparent" style="cursor:crosshair" ${attrs}/>`;
-    }).join('');
-  }
-
-  // ── TEMP CHART ──
-  const TH = 130;
-  const tAllVals = [...validHi,...validLo];
-  const tMin = Math.floor(Math.min(...tAllVals) / 5)*5 - 5;
-  const tMax = Math.ceil(Math.max(...tAllVals) / 5)*5 + 5;
-  const { yOf: tyOf } = makeAxis(null, TH, tMin, tMax);
-
-  const tempSvg = `<svg style="width:100%;height:auto;display:block" viewBox="0 0 ${W} ${TH}" preserveAspectRatio="xMidYMid meet">
-    ${yGridLines(tMin, tMax, TH)}
-    ${dayTicks(days, TH)}
-    <path d="${linePath(loArr, xOf, v=>tyOf(v))}" fill="none" stroke="rgba(147,197,253,0.7)" stroke-width="1.8" stroke-linejoin="round"/>
-    ${avgArr.some(v=>v!=null)?`<path d="${linePath(avgArr, xOf, v=>tyOf(v))}" fill="none" stroke="rgba(248,113,113,0.55)" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4,2"/>`:'' }
-    <path d="${linePath(hiArr, xOf, v=>tyOf(v))}" fill="none" stroke="#f87171" stroke-width="2" stroke-linejoin="round"/>
-    ${hitRects(days, hiArr, avgArr, loArr, xOf, TH, 'temp')}
-  </svg>`;
-
-  // ── PRECIP CHART ──
-  const PH = 80;
-  const pMax = Math.max(...(validPr.length?validPr:[0.1]), 0.1);
-  const bw = Math.max(3, (W - PAD_L - PAD_R) / n - 2);
-  const precipBars = days.map((d,i)=>{
-    const v = prArr[i];
-    if (v==null) return '';
-    const bh = (v/pMax)*(PH-PAD_T-PAD_B);
-    const by = PH-PAD_B-bh;
-    return `<rect x="${(xOf(i)-bw/2).toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(bh,1).toFixed(1)}" rx="1" fill="rgba(var(--accent-rgb),0.7)"/>`;
-  }).join('');
-
-  const precipSvg = `<svg style="width:100%;height:auto;display:block" viewBox="0 0 ${W} ${PH}" preserveAspectRatio="xMidYMid meet">
-    <line x1="${PAD_L}" y1="${PH-PAD_B}" x2="${W-PAD_R}" y2="${PH-PAD_B}" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
-    <text x="${PAD_L-3}" y="${PAD_T+5}" text-anchor="end" font-size="7" fill="rgba(238,242,255,0.25)" font-family="monospace">${pMax.toFixed(2)}</text>
-    <text x="${PAD_L-3}" y="${PH-PAD_B+3}" text-anchor="end" font-size="7" fill="rgba(238,242,255,0.25)" font-family="monospace">0</text>
-    ${precipBars}
-    ${hitRects(days, prArr, null, null, xOf, PH, 'precip')}
-  </svg>`;
-
-  // ── WIND CHART ──
-  const WH = 90;
-  const wMax = Math.max(...(validWd.length?validWd:[10]), 10);
-  const wMin = 0;
-  const { yOf: wyOf } = makeAxis(null, WH, wMin, wMax+2);
-
-  const windSvg = `<svg style="width:100%;height:auto;display:block" viewBox="0 0 ${W} ${WH}" preserveAspectRatio="xMidYMid meet">
-    ${yGridLines(wMin, Math.ceil(wMax/10)*10, WH, 3)}
-    ${dayTicks(days, WH)}
-    <path d="${linePath(wdArr, xOf, v=>wyOf(v))}" fill="none" stroke="rgba(var(--accent-rgb),0.8)" stroke-width="2" stroke-linejoin="round"/>
-    ${hitRects(days, wdArr, null, null, xOf, WH, 'wind')}
-  </svg>`;
-
-  // ── Summary stats ──
-  const summaryHtml = `
-    <div class="mc-summary">
-      <div class="mc-stat">
-        <div class="mc-stat-lbl">Avg Hi</div>
-        <div class="mc-stat-val" style="color:#f87171">${avgOf(validHi)!=null?avgOf(validHi).toFixed(1)+'°':'—'}</div>
-      </div>
-      <div class="mc-stat">
-        <div class="mc-stat-lbl">Avg Lo</div>
-        <div class="mc-stat-val" style="color:#93c5fd">${avgOf(validLo)!=null?avgOf(validLo).toFixed(1)+'°':'—'}</div>
-      </div>
-      <div class="mc-stat">
-        <div class="mc-stat-lbl">Max Temp</div>
-        <div class="mc-stat-val" style="color:#f87171">${maxHiVal!=null?maxHiVal.toFixed(1)+'°':'—'}</div>
-        ${maxHiDay?`<div style="font-size:0.6rem;color:var(--muted);margin-top:0.15rem">${dateNote(maxHiDay)}</div>`:''}
-      </div>
-      <div class="mc-stat">
-        <div class="mc-stat-lbl">Min Temp</div>
-        <div class="mc-stat-val" style="color:#93c5fd">${minLoVal!=null?minLoVal.toFixed(1)+'°':'—'}</div>
-        ${minLoDay?`<div style="font-size:0.6rem;color:var(--muted);margin-top:0.15rem">${dateNote(minLoDay)}</div>`:''}
-      </div>
-      <div class="mc-stat">
-        <div class="mc-stat-lbl">Total Precip</div>
-        <div class="mc-stat-val" style="color:#60a5fa">${sumOf(validPr)!=null?sumOf(validPr).toFixed(2)+'"':'—'}</div>
-        ${maxPrVal>=0.01?`<div style="font-size:0.6rem;color:var(--muted);margin-top:0.15rem">Peak ${maxPrVal.toFixed(2)}" on ${dateNote(maxPrDay)}</div>`:''}
-      </div>
-      <div class="mc-stat">
-        <div class="mc-stat-lbl">Max Wind</div>
-        <div class="mc-stat-val" style="color:#60a5fa">${maxWdVal!=null?maxWdVal.toFixed(0)+' mph':'—'}</div>
-        ${maxWdDay?`<div style="font-size:0.6rem;color:var(--muted);margin-top:0.15rem">${dateNote(maxWdDay)}</div>`:''}
-      </div>
-    </div>`;
-
-  el.innerHTML = `
-    <div style="font-family:var(--display);font-size:0.72rem;font-weight:700;margin-bottom:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em">
-      ${MONTHS[month-1]} ${year}${isMTD?' (MTD)':''} · ${city.name}${city.admin1?', '+city.admin1:''}
-    </div>
-    ${summaryHtml}
-    <div class="mc-wrap">
-      <div class="mc-chart-box">
-        <div class="mc-chart-title">Temperature °F</div>
-        ${tempSvg}
-        <div class="mc-legend">
-          <div class="mc-legend-item"><div class="mc-legend-dot" style="background:#f87171"></div>Max</div>
-          <div class="mc-legend-item"><div class="mc-legend-dot" style="background:rgba(248,113,113,0.55);border-top:1px dashed rgba(248,113,113,0.55)"></div>Avg</div>
-          <div class="mc-legend-item"><div class="mc-legend-dot" style="background:rgba(147,197,253,0.7)"></div>Min</div>
-        </div>
-      </div>
-      <div class="mc-chart-box">
-        <div class="mc-chart-title">Precipitation (in)</div>
-        ${precipSvg}
-        <div class="mc-legend">
-          <div class="mc-legend-item"><div class="mc-legend-dot" style="background:rgba(var(--accent-rgb),0.7)"></div>Daily Precip</div>
-        </div>
-      </div>
-      <div class="mc-chart-box">
-        <div class="mc-chart-title">Wind Max (mph)</div>
-        ${windSvg}
-        <div class="mc-legend">
-          <div class="mc-legend-item"><div class="mc-legend-dot" style="background:rgba(var(--accent-rgb),0.8)"></div>Max Wind</div>
-        </div>
-      </div>
-    </div>`;
-
-  // ── Daily data table ──
-  const MO = MONTHS[month-1].slice(0,3);
-  const tableRows = daily.time.map((t,i) => {
-    const d = days[i];
-    const hi  = hiArr[i]  != null ? hiArr[i].toFixed(1)  : '—';
-    const lo  = loArr[i]  != null ? loArr[i].toFixed(1)  : '—';
-    const avg = avgArr[i] != null ? avgArr[i].toFixed(1) : '—';
-    const pr  = prArr[i]  != null ? prArr[i].toFixed(2)  : '—';
-    const wd  = wdArr[i]  != null ? wdArr[i].toFixed(0)  : '—';
-    return `<tr>
-      <td style="color:var(--muted)">${MO} ${d}</td>
-      <td class="td-hi">${hi}°</td>
-      <td class="td-lo">${lo}°</td>
-      <td>${avg}°</td>
-      <td style="color:#60a5fa">${pr}"</td>
-      <td style="color:#4ade80">${wd}</td>
-    </tr>`;
-  }).join('');
-
-  const tableHtml = `
-    <div style="margin-top:0.85rem;font-size:0.58rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);font-weight:700;margin-bottom:0.4rem">Daily Data</div>
-    <div style="max-height:280px;overflow-y:auto;border:1px solid var(--card-border);border-radius:0.65rem">
-      <table class="hist-table" style="font-size:0.67rem">
-        <thead><tr>
-          <th>Date</th>
-          <th style="color:#f87171">Hi °F</th>
-          <th style="color:#93c5fd">Lo °F</th>
-          <th>Avg °F</th>
-          <th style="color:#60a5fa">Precip"</th>
-          <th style="color:#4ade80">Wind mph</th>
-        </tr></thead>
-        <tbody>${tableRows}</tbody>
-      </table>
-    </div>`;
-
-  el.innerHTML += tableHtml;
-  const tt = document.getElementById('mc-tooltip');
-  function mcShowTip(clientX, clientY, target) {
-    const hit = target.closest('.mc-hit');
-    if (!hit) { tt.classList.remove('show'); return; }
-    const {day, v1, v2, v3, type} = hit.dataset;
-    const dateLabel = `${MONTHS[month-1].slice(0,3)} ${day}, ${year}`;
-    let html = `<div style="font-weight:700;margin-bottom:0.2rem;color:var(--text)">${dateLabel}</div>`;
-    if (type === 'temp') {
-      if (v1) html += `<div style="color:#f87171">Hi: ${v1}°F</div>`;
-      if (v2) html += `<div style="color:rgba(248,113,113,0.7)">Avg: ${v2}°F</div>`;
-      if (v3) html += `<div style="color:#93c5fd">Lo: ${v3}°F</div>`;
-    } else if (type === 'precip') {
-      html += `<div style="color:#60a5fa">Precip: ${v1 ? v1+'"' : '0"'}</div>`;
-    } else if (type === 'wind') {
-      html += `<div style="color:#60a5fa">Max Wind: ${v1 ? v1+' mph' : '—'}</div>`;
-    }
-    tt.innerHTML = html;
-    positionTooltip(tt, clientX, clientY);
-    tt.classList.add('show');
-  }
-  el.addEventListener('mousemove', e => mcShowTip(e.clientX, e.clientY, e.target));
-  el.addEventListener('mouseleave', () => tt.classList.remove('show'));
-  function mcTouch(e) {
-    e.preventDefault();
-    const t = e.touches[0] || e.changedTouches[0];
-    mcShowTip(t.clientX, t.clientY, document.elementFromPoint(t.clientX, t.clientY) || e.target);
-  }
-  el.addEventListener('touchstart',  mcTouch, {passive: false});
-  el.addEventListener('touchmove',   mcTouch, {passive: false});
-  el.addEventListener('touchend',    () => tt.classList.remove('show'));
-  el.addEventListener('touchcancel', () => tt.classList.remove('show'));
-}
-
-// ─────────────────── DAILY CHART ───────────────────
-async function fetchDailyChart() {
-  const city = histCity || (cities.length ? cities[active] : null);
-  if (!city) { document.getElementById('hist-result').innerHTML = '<div class="r-note">Select a city first.</div>'; return; }
-  const dateVal = document.getElementById('dc-date').value;
-  if (!dateVal) return;
-  const el = document.getElementById('hist-result');
-  el.innerHTML = '<div class="r-note">Loading hourly data…</div>';
-
-  const now = new Date();
-  const today = now.toISOString().slice(0,10);
-  const isToday = dateVal === today;
-
-  try {
-    let hours, temps, feelsLike, precip, windSpeeds, humidity, dewpoints, codes;
-
-    if (isToday && _lastWx?.hourly) {
-      // Use cached forecast data for today
-      const h = _lastWx.hourly;
-      const dayHours = h.time.map((t,i) => ({
-        t, temp: h.temperature_2m[i], feels: h.apparent_temperature?.[i],
-        pop: h.precipitation_probability?.[i], wind: h.wind_speed_10m[i],
-        dp: h.dewpoint_2m?.[i], code: h.weather_code[i]
-      })).filter(h => h.t.startsWith(dateVal));
-      renderDailyChart(dayHours, dateVal, city, true);
-      return;
-    }
-
-    // Archive fetch for past dates
-    const params = [
-      `hourly=temperature_2m,apparent_temperature,precipitation,wind_speed_10m,relative_humidity_2m,dewpoint_2m,weather_code`,
-      `temperature_unit=fahrenheit`,`wind_speed_unit=mph`,`precipitation_unit=inch`,`timezone=auto`
-    ].join('&');
-    const url = `https://archive-api.open-meteo.com/v1/archive?latitude=${city.latitude}&longitude=${city.longitude}&start_date=${dateVal}&end_date=${dateVal}&${params}`;
-    const r = await fetch(url);
-    const d = await r.json();
-    if (!d.hourly?.time?.length) { el.innerHTML = '<div class="r-note">No hourly data for this date.</div>'; return; }
-
-    const dayHours = d.hourly.time.map((t,i) => ({
-      t, temp: d.hourly.temperature_2m[i], feels: d.hourly.apparent_temperature[i],
-      pop: null, wind: d.hourly.wind_speed_10m[i],
-      dp: d.hourly.dewpoint_2m[i], code: d.hourly.weather_code[i],
-      precip: d.hourly.precipitation[i], humidity: d.hourly.relative_humidity_2m[i]
-    }));
-    renderDailyChart(dayHours, dateVal, city, false);
-  } catch(e) {
-    el.innerHTML = `<div class="r-note">Failed to load data: ${e.message}</div>`;
-  }
-}
-
-function renderDailyChart(hours, dateStr, city, isToday) {
-  const el = document.getElementById('hist-result');
-  const d = new Date(dateStr + 'T12:00:00');
-  const dateLabel = d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric',year:'numeric'});
-  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-
-  const hrLabels = hours.map(h => {
-    const hr = new Date(h.t).getHours();
-    return hr===0?'12a':hr<12?`${hr}a`:hr===12?'12p':`${hr-12}p`;
-  });
-  const temps   = hours.map(h => h.temp);
-  const feels   = hours.map(h => h.feels);
-  const winds   = hours.map(h => h.wind);
-  const precips = hours.map(h => h.precip ?? 0);
-  const humids  = hours.map(h => h.humidity);
-  const dps     = hours.map(h => h.dp);
-
-  const validT = temps.filter(v=>v!=null);
-  const validW = winds.filter(v=>v!=null);
-  const validH = humids.filter(v=>v!=null);
-
-  const maxOf = arr => arr.filter(v=>v!=null).length ? Math.max(...arr.filter(v=>v!=null)) : null;
-  const minOf = arr => arr.filter(v=>v!=null).length ? Math.min(...arr.filter(v=>v!=null)) : null;
-  const sumOf = arr => arr.filter(v=>v!=null).reduce((a,b)=>a+(b||0),0);
-  const mean  = arr => { const v=arr.filter(x=>x!=null); return v.length?v.reduce((a,b)=>a+b,0)/v.length:null; };
-
-  const maxT = maxOf(temps), minT = minOf(temps), maxW = maxOf(winds);
-  const maxTHr = maxT != null ? hrLabels[temps.indexOf(maxT)] : null;
-  const minTHr = minT != null ? hrLabels[temps.indexOf(minT)] : null;
-  const maxWHr = maxW != null ? hrLabels[winds.indexOf(maxW)] : null;
-  const totalPr = sumOf(precips);
-
-  // SVG helpers
-  const W = 580, PAD_L = 32, PAD_R = 16, PAD_T = 10, PAD_B = 20;
-  const n = hours.length;
-  const xOf = i => PAD_L + (i / (n-1||1)) * (W - PAD_L - PAD_R);
-
-  function yScale(h, min, max) {
-    const rng = max - min || 1;
-    return v => h - PAD_B - ((v - min) / rng) * (h - PAD_T - PAD_B);
-  }
-  function linePath(vals, yOf) {
-    return vals.map((v,i) => v==null?null:`${i===0||vals[i-1]==null?'M':'L'}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).filter(Boolean).join(' ');
-  }
-  function hrTicks(h) {
-    return hrLabels.map((lbl,i) => {
-      if (i%3 !== 0 && i !== n-1) return '';
-      return `<line x1="${xOf(i).toFixed(1)}" y1="${PAD_T}" x2="${xOf(i).toFixed(1)}" y2="${h-PAD_B}" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-              <text x="${xOf(i).toFixed(1)}" y="${h-4}" text-anchor="middle" font-size="7" fill="rgba(238,242,255,0.3)" font-family="monospace">${lbl}</text>`;
-    }).join('');
-  }
-  function yGrid(min, max, h, count=4) {
-    return Array.from({length:count+1},(_,i)=>{
-      const v = min + (max-min)*i/count;
-      const y = h-PAD_B - (i/count)*(h-PAD_T-PAD_B);
-      return `<line x1="${PAD_L}" y1="${y.toFixed(1)}" x2="${W-PAD_R}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
-              <text x="${PAD_L-3}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="7" fill="rgba(238,242,255,0.25)" font-family="monospace">${Math.round(v)}</text>`;
-    }).join('');
-  }
-  function hitR(type) {
-    return hours.map((h,i) => {
-      const bx = Math.max(PAD_L, xOf(i)-6);
-      const extra = type==='temp'?`data-feels="${h.feels!=null?h.feels.toFixed(1):''}" data-dp="${h.dp!=null?h.dp.toFixed(1):''}"`
-                  : type==='wind'?`data-wind="${h.wind!=null?h.wind.toFixed(0):''}"`
-                  : `data-precip="${h.precip!=null?h.precip.toFixed(2):''}" data-hum="${h.humidity!=null?h.humidity.toFixed(0):''}"`; 
-      return `<rect class="dc-hit" x="${bx.toFixed(1)}" y="${PAD_T}" width="12" height="999" fill="transparent" style="cursor:crosshair" data-lbl="${hrLabels[i]}" data-temp="${h.temp!=null?h.temp.toFixed(1):''}" data-type="${type}" ${extra}/>`;
-    }).join('');
-  }
-
-  // ── Temp chart ──
-  const TH = 120;
-  const tMin = Math.floor((minOf(validT)||0)/5)*5 - 5;
-  const tMax = Math.ceil((maxOf(validT)||80)/5)*5 + 5;
-  const tyOf = yScale(TH, tMin, tMax);
-  const tempSvg = `<svg style="width:100%;height:auto;display:block" viewBox="0 0 ${W} ${TH}" preserveAspectRatio="xMidYMid meet">
-    ${yGrid(tMin, tMax, TH)}${hrTicks(TH)}
-    ${feels.some(v=>v!=null)?`<path d="${linePath(feels, tyOf)}" fill="none" stroke="rgba(248,113,113,0.4)" stroke-width="1.5" stroke-dasharray="4,2" stroke-linejoin="round"/>`:'' }
-    <path d="${linePath(temps, tyOf)}" fill="none" stroke="#f87171" stroke-width="2" stroke-linejoin="round"/>
-    ${dps.some(v=>v!=null)?`<path d="${linePath(dps, tyOf)}" fill="none" stroke="rgba(var(--accent-rgb),0.5)" stroke-width="1.5" stroke-linejoin="round"/>`:'' }
-    ${hitR('temp')}
-  </svg>`;
-
-  // ── Precip chart ──
-  const PH = 70;
-  const pMax = Math.max(...precips.filter(v=>v!=null), 0.05);
-  const bw = Math.max(3, (W-PAD_L-PAD_R)/n - 1.5);
-  const precBars = hours.map((h,i) => {
-    const v = h.precip??0; if (v<=0) return '';
-    const bh = (v/pMax)*(PH-PAD_T-PAD_B);
-    return `<rect x="${(xOf(i)-bw/2).toFixed(1)}" y="${(PH-PAD_B-bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(bh,1).toFixed(1)}" rx="1" fill="rgba(var(--accent-rgb),0.7)"/>`;
-  }).join('');
-  const precipSvg = `<svg style="width:100%;height:auto;display:block" viewBox="0 0 ${W} ${PH}" preserveAspectRatio="xMidYMid meet">
-    <line x1="${PAD_L}" y1="${PH-PAD_B}" x2="${W-PAD_R}" y2="${PH-PAD_B}" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
-    <text x="${PAD_L-3}" y="${PAD_T+5}" text-anchor="end" font-size="7" fill="rgba(238,242,255,0.25)" font-family="monospace">${pMax.toFixed(2)}</text>
-    <text x="${PAD_L-3}" y="${PH-PAD_B+3}" text-anchor="end" font-size="7" fill="rgba(238,242,255,0.25)" font-family="monospace">0</text>
-    ${precBars}${hitR('precip')}
-  </svg>`;
-
-  // ── Wind chart ──
-  const WCH = 80;
-  const wMin2 = 0, wMax2 = Math.max(maxOf(validW)||10, 10);
-  const wyOf = yScale(WCH, wMin2, Math.ceil(wMax2/5)*5+2);
-  const windSvg = `<svg style="width:100%;height:auto;display:block" viewBox="0 0 ${W} ${WCH}" preserveAspectRatio="xMidYMid meet">
-    ${yGrid(0, Math.ceil(wMax2/5)*5, WCH, 3)}${hrTicks(WCH)}
-    <path d="${linePath(winds, wyOf)}" fill="none" stroke="rgba(var(--accent-rgb),0.8)" stroke-width="2" stroke-linejoin="round"/>
-    ${hitR('wind')}
-  </svg>`;
-
-  // ── Humidity chart ──
-  const HH = 70;
-  const hyOf = yScale(HH, 0, 100);
-  const humSvg = `<svg style="width:100%;height:auto;display:block" viewBox="0 0 ${W} ${HH}" preserveAspectRatio="xMidYMid meet">
-    ${yGrid(0, 100, HH, 2)}${hrTicks(HH)}
-    <path d="${linePath(humids, hyOf)}" fill="none" stroke="rgba(52,211,153,0.8)" stroke-width="2" stroke-linejoin="round"/>
-    ${hitR('hum')}
-  </svg>`;
-
-  // Summary
-  const summaryHtml = `<div class="mc-summary">
-    <div class="mc-stat"><div class="mc-stat-lbl">High Temp</div><div class="mc-stat-val" style="color:#f87171">${maxT!=null?maxT.toFixed(1)+'°':'—'}</div>${maxTHr?`<div style="font-size:0.6rem;color:var(--muted);margin-top:0.15rem">${maxTHr}</div>`:''}</div>
-    <div class="mc-stat"><div class="mc-stat-lbl">Low Temp</div><div class="mc-stat-val" style="color:#93c5fd">${minT!=null?minT.toFixed(1)+'°':'—'}</div>${minTHr?`<div style="font-size:0.6rem;color:var(--muted);margin-top:0.15rem">${minTHr}</div>`:''}</div>
-    <div class="mc-stat"><div class="mc-stat-lbl">Total Precip</div><div class="mc-stat-val" style="color:#60a5fa">${totalPr>0?totalPr.toFixed(2)+'"':'0.00"'}</div></div>
-    <div class="mc-stat"><div class="mc-stat-lbl">Max Wind</div><div class="mc-stat-val" style="color:#60a5fa">${maxW!=null?maxW.toFixed(0)+' mph':'—'}</div>${maxWHr?`<div style="font-size:0.6rem;color:var(--muted);margin-top:0.15rem">${maxWHr}</div>`:''}</div>
-    <div class="mc-stat"><div class="mc-stat-lbl">Avg Humidity</div><div class="mc-stat-val" style="color:#34d399">${mean(humids)!=null?Math.round(mean(humids))+'%':'—'}</div></div>
-  </div>`;
-
-  el.innerHTML = `
-    <div style="font-family:var(--display);font-size:0.72rem;font-weight:700;margin-bottom:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em">
-      ${dateLabel} · ${city.name}${city.admin1?', '+city.admin1:''}
-    </div>
-    ${summaryHtml}
-    <div class="mc-wrap">
-      <div class="mc-chart-box">
-        <div class="mc-chart-title">Temperature °F</div>
-        ${tempSvg}
-        <div class="mc-legend">
-          <div class="mc-legend-item"><div class="mc-legend-dot" style="background:#f87171"></div>Temp</div>
-          <div class="mc-legend-item"><div class="mc-legend-dot" style="background:rgba(248,113,113,0.4)"></div>Feels Like</div>
-          ${dps.some(v=>v!=null)?`<div class="mc-legend-item"><div class="mc-legend-dot" style="background:rgba(var(--accent-rgb),0.5)"></div>Dewpoint</div>`:''}
-        </div>
-      </div>
-      <div class="mc-chart-box">
-        <div class="mc-chart-title">Precipitation (in)</div>
-        ${precipSvg}
-        <div class="mc-legend"><div class="mc-legend-item"><div class="mc-legend-dot" style="background:rgba(var(--accent-rgb),0.7)"></div>Hourly Precip</div></div>
-      </div>
-      <div class="mc-chart-box">
-        <div class="mc-chart-title">Wind Speed (mph)</div>
-        ${windSvg}
-        <div class="mc-legend"><div class="mc-legend-item"><div class="mc-legend-dot" style="background:rgba(var(--accent-rgb),0.8)"></div>Wind</div></div>
-      </div>
-      ${humids.some(v=>v!=null)?`<div class="mc-chart-box">
-        <div class="mc-chart-title">Relative Humidity (%)</div>
-        ${humSvg}
-        <div class="mc-legend"><div class="mc-legend-item"><div class="mc-legend-dot" style="background:rgba(52,211,153,0.8)"></div>Humidity</div></div>
-      </div>`:''}
-    </div>`;
-
-  // Tooltip
-  const tt = document.getElementById('mc-tooltip');
-  function dcShowTip(clientX, clientY, target) {
-    const hit = target.closest('.dc-hit');
-    if (!hit) { tt.classList.remove('show'); return; }
-    const {lbl, temp, type, feels, dp, wind, precip, hum} = hit.dataset;
-    let html = `<div style="font-weight:700;color:var(--text);margin-bottom:0.2rem">${lbl}</div>`;
-    if (type==='temp') {
-      if (temp) html += `<div style="color:#f87171">Temp: ${temp}°F</div>`;
-      if (feels) html += `<div style="color:rgba(248,113,113,0.7)">Feels: ${feels}°F</div>`;
-      if (dp) html += `<div style="color:#93c5fd">Dewpoint: ${dp}°F</div>`;
-    } else if (type==='precip') {
-      html += `<div style="color:#60a5fa">Precip: ${precip&&parseFloat(precip)>0?precip+'"':'trace'}</div>`;
-      if (hum) html += `<div style="color:#34d399">Humidity: ${hum}%</div>`;
-    } else if (type==='wind') {
-      if (wind) html += `<div style="color:#60a5fa">Wind: ${wind} mph</div>`;
-    } else {
-      if (hum) html += `<div style="color:#34d399">Humidity: ${hum}%</div>`;
-    }
-    tt.innerHTML = html;
-    positionTooltip(tt, clientX, clientY);
-    tt.classList.add('show');
-  }
-  el.addEventListener('mousemove', e => dcShowTip(e.clientX, e.clientY, e.target));
-  el.addEventListener('mouseleave', () => tt.classList.remove('show'));
-  function dcTouch(e) {
-    e.preventDefault();
-    const t = e.touches[0] || e.changedTouches[0];
-    dcShowTip(t.clientX, t.clientY, document.elementFromPoint(t.clientX, t.clientY) || e.target);
-  }
-  el.addEventListener('touchstart',  dcTouch, {passive: false});
-  el.addEventListener('touchmove',   dcTouch, {passive: false});
-  el.addEventListener('touchend',    () => tt.classList.remove('show'));
-  el.addEventListener('touchcancel', () => tt.classList.remove('show'));
-}
-
-// ─────────────────── HISTORY: COMPARE ───────────────────
-let _cmpCityA = null, _cmpCityB = null;
-let _cmpGeoA = [], _cmpGeoB = [];
-
-function setCmpCity(side, cityIndex) {
-  const c = cities[cityIndex];
-  if (!c) return;
-  const city = {name:c.name, admin1:c.admin1||'', latitude:c.latitude, longitude:c.longitude};
-  if (side==='a') _cmpCityA=city; else _cmpCityB=city;
-  const actEl = document.getElementById(`cmp-${side}-active`);
-  if (actEl) actEl.textContent = `📍 ${c.name}${c.admin1?', '+c.admin1:''}`;
-}
-
-function initCmpSearch(side) {
-  const inId = `cmp-${side}-in`, goId = `cmp-${side}-go`, resId = `cmp-${side}-results`, actId = `cmp-${side}-active`;
-  const inp = document.getElementById(inId);
-  if (!inp) return;
-
-  async function doSearch() {
-    const q = inp.value.trim(); if (!q) return;
-    const res = document.getElementById(resId);
-    res.innerHTML = '<div class="hcr-item" style="color:var(--muted)">Searching…</div>';
-    try {
-      const results = await geocode(q);
-      if (side === 'a') _cmpGeoA = results; else _cmpGeoB = results;
-      if (!results.length) { res.innerHTML = '<div class="hcr-item" style="color:var(--muted)">No results.</div>'; return; }
-      res.innerHTML = `<div style="background:var(--modal-bg);border:1px solid var(--card-border);border-radius:0.6rem;padding:0.3rem;margin-top:0.25rem">
-        ${results.slice(0,4).map((r,i)=>`<div class="hcr-item" data-cmp-side="${side}" data-cmp-i="${i}">
-          <div class="hcr-name">${r.name}</div>
-          <div class="hcr-sub">${[r.admin1,r.country].filter(Boolean).join(', ')}</div>
-        </div>`).join('')}</div>`;
-    } catch { res.innerHTML = '<div class="hcr-item" style="color:var(--muted)">Search failed.</div>'; }
-  }
-
-  inp.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
-  const goBtn = document.getElementById(goId);
-  if (goBtn) goBtn.addEventListener('click', doSearch);
-
-  document.getElementById(resId).addEventListener('click', e => {
-    const item = e.target.closest('[data-cmp-side]');
-    if (!item) return;
-    const i = parseInt(item.dataset.cmpI);
-    const r = side==='a' ? _cmpGeoA[i] : _cmpGeoB[i];
-    if (!r) return;
-    const city = {name:r.name, admin1:r.admin1||'', latitude:r.latitude, longitude:r.longitude};
-    if (side==='a') _cmpCityA = city; else _cmpCityB = city;
-    document.getElementById(actId).textContent = `📍 ${r.name}${r.admin1?', '+r.admin1:''}`;
-    document.getElementById(resId).innerHTML = '';
-    inp.value = '';
-  });
-}
-
-async function fetchCompare() {
-  const el = document.getElementById('hist-result');
-  const ca = _cmpCityA, cb = _cmpCityB;
-  if (!ca || !cb) { el.innerHTML = '<div class="r-note">Select both cities first.</div>'; return; }
-  const month = parseInt(document.getElementById('cmp-month').value);
-  const year  = parseInt(document.getElementById('cmp-year').value);
-  el.innerHTML = '<div class="r-note">Loading comparison…</div>';
-  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const mm = String(month).padStart(2,'0');
-  const now = new Date();
-  const isCurrentMonth = year === now.getFullYear() && month === now.getMonth() + 1;
-  const isFuture = year > now.getFullYear() || (year === now.getFullYear() && month > now.getMonth() + 1);
-
-  const fetchCity = async city => {
-    const daysInMonth = new Date(year, month, 0).getDate();
-    const s = `${year}-${mm}-01`;
-    // For current month MTD: end at yesterday (archive has up to ~2 days ago)
-    // For future months: end at last day of month (forecast)
-    let e2;
-    if (isCurrentMonth) {
-      // Use archive for days already passed — end at yesterday
-      const yesterday = new Date(now); yesterday.setDate(now.getDate() - 1);
-      e2 = yesterday.toISOString().slice(0,10);
-      // If it's the 1st of the month, fall back to today
-      if (e2 < s) e2 = s;
-      const r = await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${city.latitude}&longitude=${city.longitude}&start_date=${s}&end_date=${e2}&daily=temperature_2m_max,temperature_2m_min,temperature_2m_mean,precipitation_sum,wind_speed_10m_max&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto`);
-      return r.json();
-    } else if (isFuture) {
-      e2 = `${year}-${mm}-${String(daysInMonth).padStart(2,'0')}`;
-      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&start_date=${s}&end_date=${e2}&daily=temperature_2m_max,temperature_2m_min,temperature_2m_mean,precipitation_sum,wind_speed_10m_max&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto&forecast_days=16`);
-      return r.json();
-    } else {
-      e2 = `${year}-${mm}-${String(daysInMonth).padStart(2,'0')}`;
-      const r = await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${city.latitude}&longitude=${city.longitude}&start_date=${s}&end_date=${e2}&daily=temperature_2m_max,temperature_2m_min,temperature_2m_mean,precipitation_sum,wind_speed_10m_max&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto`);
-      return r.json();
-    }
-  };
-
-  try {
-    const [da, db] = await Promise.all([fetchCity(ca), fetchCity(cb)]);
-    const stat = d => {
-      const hi = (d.daily?.temperature_2m_max||[]).filter(v=>v!=null);
-      const lo = (d.daily?.temperature_2m_min||[]).filter(v=>v!=null);
-      const pr = (d.daily?.precipitation_sum||[]).filter(v=>v!=null);
-      const mn = arr => arr.length?(arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(1):'—';
-      const mx = arr => arr.length?Math.max(...arr).toFixed(1):'—';
-      const mi = arr => arr.length?Math.min(...arr).toFixed(1):'—';
-      const sm = arr => arr.length?arr.reduce((a,b)=>a+b,0).toFixed(2):'—';
-      return {avgHi:mn(hi),avgLo:mn(lo),maxHi:mx(hi),minLo:mi(lo),totPr:sm(pr)};
-    };
-    const sa = stat(da), sb = stat(db);
-    const note = isCurrentMonth ? ' <span style="font-size:0.6rem;color:var(--accent)">(MTD)</span>' : '';
-    const row = (lbl,va,vb) => `<tr><td style="color:var(--muted);font-size:0.65rem">${lbl}</td><td class="td-hi" style="text-align:right;font-weight:700">${va}</td><td class="td-lo" style="text-align:right;font-weight:700">${vb}</td></tr>`;
-    el.innerHTML = `<div style="font-family:var(--display);font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.6rem">${MONTHS[month-1]} ${year}${note}</div>
-      <table class="hist-table">
-        <thead><tr><th></th><th style="text-align:right;color:#60a5fa">${ca.name}</th><th style="text-align:right;color:#f87171">${cb.name}</th></tr></thead>
-        <tbody>
-          ${row('Avg Hi °F',sa.avgHi+'°',sb.avgHi+'°')}
-          ${row('Avg Lo °F',sa.avgLo+'°',sb.avgLo+'°')}
-          ${row('Max Hi °F',sa.maxHi+'°',sb.maxHi+'°')}
-          ${row('Min Lo °F',sa.minLo+'°',sb.minLo+'°')}
-          ${row('Total Precip',sa.totPr+'"',sb.totPr+'"')}
-        </tbody>
-      </table>
-      <button class="hist-export" onclick="exportCompareCSV()" style="margin-top:0.65rem">⬇ Export CSV</button>`;
-    window._lastCompare = {ca,cb,sa,sb,month,year,MONTHS};
-  } catch(e) { el.innerHTML = `<div class="r-note">Failed: ${e.message}</div>`; }
-}
-
-function exportCompareCSV() {
-  if (!window._lastCompare) return;
-  const {ca,cb,sa,sb,month,year,MONTHS} = window._lastCompare;
-  const rows = [['Metric',ca.name,cb.name],['Avg Hi',sa.avgHi,sb.avgHi],['Avg Lo',sa.avgLo,sb.avgLo],['Max Hi',sa.maxHi,sb.maxHi],['Min Lo',sa.minLo,sb.minLo],['Total Precip',sa.totPr,sb.totPr]];
-  downloadCSV(rows, `compare_${ca.name}_${cb.name}_${MONTHS[month-1]}_${year}.csv`);
-}
-
-// ─────────────────── HISTORY: YEAR-OVER-YEAR ───────────────────
-async function fetchYoY() {
-  const city = histCity || (cities.length ? cities[active] : null);
-  if (!city) { document.getElementById('hist-result').innerHTML = '<div class="r-note">Select a city first.</div>'; return; }
-  const month = parseInt(document.getElementById('yoy-month').value);
-  const startYr = parseInt(document.getElementById('yoy-start').value);
-  const endYr   = parseInt(document.getElementById('yoy-end').value);
-  const el = document.getElementById('hist-result');
-  el.innerHTML = '<div class="r-note">Loading year-over-year data…</div>';
-  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const mm = String(month).padStart(2,'0');
-  const rows = [];
-  try {
-    // Fetch in chunks of 5 years
-    for (let y = startYr; y <= endYr; y += 5) {
-      const s = `${y}-${mm}-01`;
-      const eY = Math.min(y+4, endYr);
-      const eDays = new Date(eY, month, 0).getDate();
-      const e2 = `${eY}-${mm}-${String(eDays).padStart(2,'0')}`;
-      const r = await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${city.latitude}&longitude=${city.longitude}&start_date=${s}&end_date=${e2}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=auto`);
-      const d = await r.json();
-      if (d.daily) {
-        const monthly = {};
-        d.daily.time.forEach((t,i) => {
-          const yr = new Date(t+'T12:00:00').getFullYear();
-          if (!monthly[yr]) monthly[yr] = {hi:[],lo:[],pr:[]};
-          if (d.daily.temperature_2m_max[i]!=null) monthly[yr].hi.push(d.daily.temperature_2m_max[i]);
-          if (d.daily.temperature_2m_min[i]!=null) monthly[yr].lo.push(d.daily.temperature_2m_min[i]);
-          if (d.daily.precipitation_sum[i]!=null) monthly[yr].pr.push(d.daily.precipitation_sum[i]);
-        });
-        Object.keys(monthly).forEach(yr => {
-          const m2 = monthly[yr];
-          const avg = arr => arr.length?(arr.reduce((a,b)=>a+b,0)/arr.length):null;
-          const sum = arr => arr.length?arr.reduce((a,b)=>a+b,0):null;
-          rows.push({year:parseInt(yr), avgHi:avg(m2.hi), avgLo:avg(m2.lo), totPr:sum(m2.pr)});
-        });
-      }
-    }
-    rows.sort((a,b)=>a.year-b.year);
-    if (!rows.length) { el.innerHTML='<div class="r-note">No data found.</div>'; return; }
-
-    // Build SVG trend chart
-    const W=500,H=120,PL=36,PR=12,PT=10,PB=18;
-    const years = rows.map(r=>r.year);
-    const xOf = i => PL+(i/(rows.length-1||1))*(W-PL-PR);
-    const hiVals = rows.map(r=>r.avgHi).filter(v=>v!=null);
-    const loVals = rows.map(r=>r.avgLo).filter(v=>v!=null);
-    const allT = [...hiVals,...loVals];
-    const tMin=Math.floor(Math.min(...allT)/5)*5-3, tMax=Math.ceil(Math.max(...allT)/5)*5+3;
-    const tyOf = t => PT+(1-(t-tMin)/(tMax-tMin))*(H-PT-PB);
-    const hiPath = rows.map((r,i)=>r.avgHi!=null?`${i===0?'M':'L'}${xOf(i).toFixed(1)},${tyOf(r.avgHi).toFixed(1)}`:null).filter(Boolean).join(' ');
-    const loPath = rows.map((r,i)=>r.avgLo!=null?`${i===0?'M':'L'}${xOf(i).toFixed(1)},${tyOf(r.avgLo).toFixed(1)}`:null).filter(Boolean).join(' ');
-    const ticks = years.filter(y=>y%5===0).map(y=>{const i=years.indexOf(y);const x=xOf(i);return `<text x="${x.toFixed(1)}" y="${H-2}" text-anchor="middle" font-size="7" fill="rgba(238,242,255,0.3)" font-family="monospace">${y}</text>`;}).join('');
-
-    // Hit areas for YoY tooltip
-    const yoyHits = rows.map((r,i) => {
-      const x = xOf(i);
-      return `<rect class="yoy-hit" x="${(x-8).toFixed(1)}" y="${PT}" width="16" height="${H-PT-PB}"
-        fill="transparent" style="cursor:crosshair"
-        data-year="${r.year}" data-hi="${r.avgHi!=null?r.avgHi.toFixed(1):''}"
-        data-lo="${r.avgLo!=null?r.avgLo.toFixed(1):''}" data-pr="${r.totPr!=null?r.totPr.toFixed(2):''}"/>`;
-    }).join('');
-
-    // Dot markers on the lines
-    const hiDots = rows.map((r,i) => r.avgHi!=null ? `<circle cx="${xOf(i).toFixed(1)}" cy="${tyOf(r.avgHi).toFixed(1)}" r="2.5" fill="#f87171" stroke="#0d1018" stroke-width="1"/>` : '').join('');
-    const loDots = rows.map((r,i) => r.avgLo!=null ? `<circle cx="${xOf(i).toFixed(1)}" cy="${tyOf(r.avgLo).toFixed(1)}" r="2.5" fill="#93c5fd" stroke="#0d1018" stroke-width="1"/>` : '').join('');
-    const hoverLine = `<line id="yoy-hline" x1="0" y1="${PT}" x2="0" y2="${H-PB}" stroke="rgba(255,255,255,0.18)" stroke-width="1" opacity="0"/>`;
-
-    el.innerHTML = `
-      <div style="font-family:var(--display);font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.5rem">${MONTHS[month-1]} ${startYr}–${endYr} · ${city.name}</div>
-      <div style="background:rgba(255,255,255,0.02);border:1px solid var(--card-border);border-radius:0.75rem;padding:0.6rem 0.4rem 0.2rem;margin-bottom:0.75rem;position:relative">
-        <svg id="yoy-svg" style="width:100%;height:auto;display:block" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
-          ${[0,1,2,3].map(i=>{const v=tMin+(tMax-tMin)*i/3;const y=tyOf(v);return `<line x1="${PL}" y1="${y.toFixed(1)}" x2="${W-PR}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,0.04)" stroke-width="1"/><text x="${PL-3}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="7" fill="rgba(238,242,255,0.25)" font-family="monospace">${Math.round(v)}</text>`;}).join('')}
-          ${ticks}
-          <path d="${loPath}" fill="none" stroke="rgba(147,197,253,0.7)" stroke-width="2" stroke-linejoin="round"/>
-          <path d="${hiPath}" fill="none" stroke="rgba(248,113,113,0.7)" stroke-width="2" stroke-linejoin="round"/>
-          ${hiDots}${loDots}
-          ${hoverLine}
-          ${yoyHits}
-          <text x="${PL}" y="10" font-size="7" fill="rgba(248,113,113,0.7)" font-family="monospace">HI</text>
-          <text x="${PL+22}" y="10" font-size="7" fill="rgba(147,197,253,0.7)" font-family="monospace">LO</text>
-        </svg>
-      </div>
-      <div style="max-height:240px;overflow-y:auto">
-        <table class="hist-table">
-          <thead><tr><th>Year</th><th>Avg Hi</th><th>Avg Lo</th><th>Total Precip</th></tr></thead>
-          <tbody>${rows.map(r=>`<tr><td>${r.year}</td><td class="td-hi">${r.avgHi!=null?r.avgHi.toFixed(1)+'°':'—'}</td><td class="td-lo">${r.avgLo!=null?r.avgLo.toFixed(1)+'°':'—'}</td><td>${r.totPr!=null?r.totPr.toFixed(2)+'"':'—'}</td></tr>`).join('')}</tbody>
-        </table>
-      </div>
-      <button class="hist-export" onclick="exportYoYCSV()" style="margin-top:0.65rem">⬇ Export CSV</button>`;
-
-    // Wire YoY tooltip
-    const tt = document.getElementById('mc-tooltip');
-    const svg = document.getElementById('yoy-svg');
-    const hline = document.getElementById('yoy-hline');
-    function yoyShowTip(clientX, clientY, target) {
-      const hit = target.closest('.yoy-hit');
-      if (!hit) { tt.classList.remove('show'); hline.setAttribute('opacity','0'); return; }
-      const {year: yr, hi, lo, pr} = hit.dataset;
-      tt.innerHTML = `<div style="font-weight:700;margin-bottom:0.2rem">${MONTHS[month-1]} ${yr}</div>
-        ${hi?`<div style="color:#f87171">Avg Hi: ${hi}°F</div>`:''}
-        ${lo?`<div style="color:#93c5fd">Avg Lo: ${lo}°F</div>`:''}
-        ${pr?`<div style="color:#60a5fa">Precip: ${pr}"</div>`:''}`;
-      positionTooltip(tt, clientX, clientY);
-      tt.classList.add('show');
-      const hitX = parseFloat(hit.getAttribute('x')) + 8;
-      hline.setAttribute('x1', hitX.toFixed(1)); hline.setAttribute('x2', hitX.toFixed(1)); hline.setAttribute('opacity','1');
-    }
-    svg.addEventListener('mousemove', e => yoyShowTip(e.clientX, e.clientY, e.target));
-    svg.addEventListener('mouseleave', () => { tt.classList.remove('show'); hline.setAttribute('opacity','0'); });
-    function yoyTouch(e) {
-      e.preventDefault();
-      const t = e.touches[0] || e.changedTouches[0];
-      yoyShowTip(t.clientX, t.clientY, document.elementFromPoint(t.clientX, t.clientY) || e.target);
-    }
-    svg.addEventListener('touchstart',  yoyTouch, {passive: false});
-    svg.addEventListener('touchmove',   yoyTouch, {passive: false});
-    svg.addEventListener('touchend',    () => { tt.classList.remove('show'); hline.setAttribute('opacity','0'); });
-    svg.addEventListener('touchcancel', () => { tt.classList.remove('show'); hline.setAttribute('opacity','0'); });
-
-    window._lastYoY = {city, month, rows, MONTHS};
-  } catch(e) { el.innerHTML=`<div class="r-note">Failed: ${e.message}</div>`; }
-}
-
-function exportYoYCSV() {
-  if (!window._lastYoY) return;
-  const {city,month,rows,MONTHS} = window._lastYoY;
-  const data = [['Year','Avg Hi °F','Avg Lo °F','Total Precip in'],...rows.map(r=>[r.year,r.avgHi?.toFixed(1)||'',r.avgLo?.toFixed(1)||'',r.totPr?.toFixed(2)||''])];
-  downloadCSV(data, `yoy_${city.name}_${MONTHS[month-1]}.csv`);
-}
-
-// ─────────────────── HISTORY: ALL-TIME RECORDS ───────────────────
-async function fetchRecords() {
-  const city = histCity || (cities.length ? cities[active] : null);
-  if (!city) { document.getElementById('hist-result').innerHTML = '<div class="r-note">Select a city first.</div>'; return; }
-  const el = document.getElementById('hist-result');
-  el.innerHTML = '<div class="r-note">Scanning records back to 1940… this may take a moment.</div>';
-  const now = new Date();
-  const endYr = now.getFullYear()-1;
-  let allHi=[], allLo=[], allPr=[], allWd=[];
-  try {
-    for (let y=1940; y<=endYr; y+=10) {
-      const s=`${y}-01-01`, e2=`${Math.min(y+9,endYr)}-12-31`;
-      const r = await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${city.latitude}&longitude=${city.longitude}&start_date=${s}&end_date=${e2}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto`);
-      const d = await r.json();
-      if (d.daily) {
-        d.daily.time.forEach((t,i) => {
-          if (d.daily.temperature_2m_max[i]!=null) allHi.push({v:d.daily.temperature_2m_max[i],date:t});
-          if (d.daily.temperature_2m_min[i]!=null) allLo.push({v:d.daily.temperature_2m_min[i],date:t});
-          if (d.daily.precipitation_sum[i]!=null)  allPr.push({v:d.daily.precipitation_sum[i],date:t});
-          if (d.daily.wind_speed_10m_max[i]!=null)  allWd.push({v:d.daily.wind_speed_10m_max[i],date:t});
-        });
-      }
-    }
-    const fmtD = d => new Date(d+'T12:00:00').toLocaleDateString([],{year:'numeric',month:'short',day:'numeric'});
-    const hottest = allHi.reduce((a,b)=>b.v>a.v?b:a);
-    const coldest = allLo.reduce((a,b)=>b.v<a.v?b:a);
-    const wettest = allPr.reduce((a,b)=>b.v>a.v?b:a);
-    const windiest= allWd.reduce((a,b)=>b.v>a.v?b:a);
-    // Wettest month
-    const monthly = {};
-    allPr.forEach(({v,date})=>{const k=date.slice(0,7);monthly[k]=(monthly[k]||0)+v;});
-    const wettestMo = Object.entries(monthly).reduce((a,b)=>b[1]>a[1]?b:a);
-    const record = (lbl,val,date,color) => `<div class="record-card"><div><div class="record-lbl">${lbl}</div><div class="record-date">${date}</div></div><div class="record-val" style="color:${color}">${val}</div></div>`;
-    el.innerHTML = `
-      <div style="font-family:var(--display);font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.65rem">${city.name} · All-Time Records (1940–${endYr})</div>
-      ${record('Hottest Day',hottest.v.toFixed(1)+'°F',fmtD(hottest.date),'#f87171')}
-      ${record('Coldest Day',coldest.v.toFixed(1)+'°F',fmtD(coldest.date),'#93c5fd')}
-      ${record('Wettest Day',wettest.v.toFixed(2)+'"',fmtD(wettest.date),'#60a5fa')}
-      ${record('Windiest Day',windiest.v.toFixed(0)+' mph',fmtD(windiest.date),'#4ade80')}
-      ${record('Wettest Month',wettestMo[1].toFixed(2)+'"',wettestMo[0],'#60a5fa')}
-      <button class="hist-export" onclick="exportRecordsCSV()" style="margin-top:0.65rem">⬇ Export CSV</button>`;
-    window._lastRecords = {city,hottest,coldest,wettest,windiest,wettestMo,fmtD};
-  } catch(e) { el.innerHTML=`<div class="r-note">Failed: ${e.message}</div>`; }
-}
-
-function exportRecordsCSV() {
-  if (!window._lastRecords) return;
-  const {city,hottest,coldest,wettest,windiest,wettestMo,fmtD} = window._lastRecords;
-  const rows=[['Record','Value','Date'],['Hottest Day',hottest.v.toFixed(1)+'°F',fmtD(hottest.date)],['Coldest Day',coldest.v.toFixed(1)+'°F',fmtD(coldest.date)],['Wettest Day',wettest.v.toFixed(2)+'"',fmtD(wettest.date)],['Windiest Day',windiest.v.toFixed(0)+' mph',fmtD(windiest.date)],['Wettest Month',wettestMo[1].toFixed(2)+'"',wettestMo[0]]];
-  downloadCSV(rows, `records_${city.name}.csv`);
-}
-
-// ─────────────────── HISTORY: SEASONS ───────────────────
-async function fetchSeasons() {
-  const city = histCity || (cities.length ? cities[active] : null);
-  if (!city) { document.getElementById('hist-result').innerHTML = '<div class="r-note">Select a city first.</div>'; return; }
-  const startYr = parseInt(document.getElementById('seas-start').value);
-  // Cap endYr to previous year — archive API doesn't have complete current year data
-  const endYr = Math.min(parseInt(document.getElementById('seas-end').value), new Date().getFullYear() - 1);
-  const el = document.getElementById('hist-result');
-  el.innerHTML = '<div class="r-note">Loading seasonal data…</div>';
-  const SEASONS = [
-    {name:'Winter (DJF)', months:[12,1,2], color:'#93c5fd', emoji:'❄️'},
-    {name:'Spring (MAM)', months:[3,4,5],  color:'#4ade80', emoji:'🌱'},
-    {name:'Summer (JJA)', months:[6,7,8],  color:'#f87171', emoji:'☀️'},
-    {name:'Fall (SON)',   months:[9,10,11], color:'#fb923c', emoji:'🍂'},
-  ];
-  // Use string keys to avoid JS object key coercion issues
-  const buckets = {'12':[],'1':[],'2':[],'3':[],'4':[],'5':[],'6':[],'7':[],'8':[],'9':[],'10':[],'11':[]};
-  try {
-    for (let y = startYr; y <= endYr; y += 5) {
-      const chunkEnd = Math.min(y + 4, endYr);
-      const s = `${y}-01-01`, e2 = `${chunkEnd}-12-31`;
-      try {
-        const r = await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${city.latitude}&longitude=${city.longitude}&start_date=${s}&end_date=${e2}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=auto`);
-        const d = await r.json();
-        if (d.daily?.time) {
-          d.daily.time.forEach((t, i) => {
-            const mo = String(new Date(t + 'T12:00:00').getMonth() + 1);
-            const hi = d.daily.temperature_2m_max[i];
-            const lo = d.daily.temperature_2m_min[i];
-            const pr = d.daily.precipitation_sum[i];
-            if (hi != null && buckets[mo]) {
-              buckets[mo].push({ hi, lo: lo ?? hi, pr: pr ?? 0 });
-            }
-          });
-        }
-      } catch { /* skip bad chunk, keep going */ }
-    }
-
-    const avg = arr => arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : null;
-    const seasonStats = SEASONS.map(s => {
-      const days = s.months.flatMap(m => buckets[String(m)] || []);
-      const hiAvg = avg(days.map(d => d.hi));
-      const loAvg = avg(days.map(d => d.lo));
-      const prTotal = days.reduce((a,d) => a + d.pr, 0);
-      const numYears = Math.max(endYr - startYr + 1, 1);
-      const prAvgPerSeason = days.length ? prTotal / numYears : null;
-      return { ...s, hiAvg, loAvg, prAvgPerSeason };
-    });
-
-    if (seasonStats.every(s => s.hiAvg == null)) {
-      el.innerHTML = '<div class="r-note">No data returned — try a smaller year range or different city.</div>';
-      return;
-    }
-
-    el.innerHTML = `
-      <div style="font-family:var(--display);font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.65rem">${city.name} · Seasonal Averages ${startYr}–${endYr}</div>
-      <div class="season-grid">
-        ${seasonStats.map(s => `<div class="season-card">
-          <div class="season-name" style="color:${s.color}">${s.emoji} ${s.name}</div>
-          <div class="season-stat">Avg Hi <b>${s.hiAvg != null ? s.hiAvg.toFixed(1)+'°' : '—'}</b></div>
-          <div class="season-stat">Avg Lo <b>${s.loAvg != null ? s.loAvg.toFixed(1)+'°' : '—'}</b></div>
-          <div class="season-stat">Avg Precip/Season <b>${s.prAvgPerSeason != null ? s.prAvgPerSeason.toFixed(2)+'"' : '—'}</b></div>
-        </div>`).join('')}
-      </div>`;
-  } catch(e) { el.innerHTML = `<div class="r-note">Failed: ${e.message}</div>`; }
-}
-
-function exportNormalsCSV() {
-  const table = document.querySelector('#hist-result .hist-table');
-  if (!table) return;
-  const rows = [...table.querySelectorAll('tr')].map(tr=>[...tr.querySelectorAll('th,td')].map(c=>c.textContent.trim()));
-  const city = histCity || (cities.length?cities[active]:null);
-  downloadCSV(rows, `normals_${city?.name||'city'}.csv`);
 }
 
 function downloadCSV(rows, filename) {
