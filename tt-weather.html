@@ -2391,6 +2391,67 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 @media (min-width: 760px) { .rx-bottom { left: auto; width: 440px; } .rx-modes { max-width: 620px; } }
 @media (max-height: 560px) { .rx-src { display: none; } .rx-bottom { left: auto; width: 400px; } .rx-tools { max-width: 420px; } }
 #aqi-map, #smoke-map, #rx-map { background: #15181f !important; }
+
+/* ═══════════ STORMS 2027 ═══════════ */
+#storm-page { position: fixed; inset: 0; z-index: 210; display: flex; flex-direction: column; background: var(--bg); color: var(--text); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(14px); transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+#storm-page.open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity 0.2s, transform 0.2s; }
+@media (prefers-reduced-motion: reduce) { #storm-page, #storm-page.open { transition: none; transform: none; } }
+.sx-head { flex: none; width: 100%; max-width: 560px; margin: 0 auto; box-sizing: border-box; padding: env(safe-area-inset-top, 0px) 16px 0; }
+#storm-page .hx-head { display: flex; flex-direction: row; align-items: center; justify-content: space-between; height: 52px; margin: 0 -10px 0 0; padding: 0; border: 0; }
+#storm-page .hx-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#sx-search { padding-top: 12px; }
+#sx-search .search-in { font-family: var(--sans); font-size: 16px; }
+#sx-found .hcr-item { font-size: 16px; padding: 10px 4px; cursor: pointer; }
+#sx-body { flex: 1; min-height: 0; overflow-y: auto; }
+.sx-in { max-width: 560px; margin: 0 auto; padding: 4px 16px calc(40px + env(safe-area-inset-bottom, 0px)); }
+#sx-body .b2-btn { width: 100%; margin-top: 16px; }
+.sx-odds { display: grid; grid-template-columns: 74px minmax(0, 1fr) 76px; align-items: center; gap: 0 10px; margin-top: 8px; font-size: 16px; font-weight: 600; min-height: 30px; }
+.sx-odds i { display: block; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.sx-odds u { display: block; height: 12px; border-radius: 6px; text-decoration: none; }
+.sx-odds b { text-align: right; font-size: 17px; }
+.sx-odds b.lo { font-weight: 500; font-size: 15px; color: rgba(255,255,255,0.72); }
+.sx-odds em { grid-column: 2 / 4; font-style: normal; font-weight: 500; font-size: 14.5px; line-height: 1.35; color: #fbbf24; }
+.sx-say { margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,0.88); max-width: 62ch; }
+.sx-by { margin: 6px 0 0; font-size: 14px; color: var(--b2-soft); }
+.sx-cnt { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 12px; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; overflow: hidden; }
+.sx-cnt button { border: 0; border-left: 1px solid rgba(255,255,255,0.14); background: none; color: rgba(255,255,255,0.82); font-family: var(--sans); font-size: 14px; line-height: 1.2; font-weight: 600; padding: 10px 2px 9px; cursor: pointer; }
+.sx-cnt button:first-child { border-left: 0; }
+.sx-cnt button b { display: block; font-size: 26px; line-height: 1.1; color: #fff; }
+.sx-cnt button.z b { color: rgba(255,255,255,0.5); }
+.sx-cnt button[aria-pressed="true"] { background: rgba(255,255,255,0.16); color: #fff; }
+.sx-row { display: grid; grid-template-columns: minmax(0, 1fr) 44px; border-bottom: 1px solid var(--card-border); }
+.sx-row > button { border: 0; background: none; color: #fff; font-family: var(--sans); cursor: pointer; text-align: left; padding: 11px 0; min-height: 44px; }
+.sx-row .p { display: grid; place-items: center; padding: 0; color: #9cc6fd; }
+.sx-row strong { display: block; font-size: 17px; line-height: 1.25; }
+.sx-row strong i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: 0; }
+.sx-row span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.38; color: rgba(255,255,255,0.78); }
+.sx-at { display: block; width: 100%; min-height: 48px; margin-top: 10px; padding: 8px 14px; border: 1px solid #fbbf24; border-radius: 10px; background: none; color: #ffd873; font-family: var(--sans); font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; }
+.sx-at span { display: block; font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.8); }
+#sx-mapbox { flex: 1; min-height: 0; position: relative; margin-top: 12px; }
+#sx-mapbox[hidden], #sx-body[hidden] { display: none; }
+#sx-map { position: absolute; inset: 0; z-index: 0; background: #15181f !important; }
+#sx-map .leaflet-control-container { display: none; }
+.sx-mtop, .sx-mbot { position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none; }
+.sx-mtop > *, .sx-mbot > * { pointer-events: auto; }
+.sx-mtop { top: 0; }
+.sx-mtop .rx-tools { margin-top: 8px; }
+.sx-mtop .rx-tools > span { pointer-events: none; }
+.sx-mbot { bottom: 0; padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px)); }
+#sx-me { display: grid; place-items: center; width: 44px; padding: 0; color: #fff; }
+.sx-days { display: flex; overflow-x: auto; scrollbar-width: none; background: rgba(10,13,20,0.94); border-bottom: 1px solid rgba(255,255,255,0.14); padding: 0 8px; }
+.sx-days::-webkit-scrollbar { display: none; }
+.sx-days button { flex: 1 0 auto; min-width: 48px; height: 46px; padding: 0 8px; border: 0; border-bottom: 3px solid transparent; background: none; color: rgba(255,255,255,0.78); font-family: var(--sans); font-size: 15px; font-weight: 600; cursor: pointer; }
+.sx-days button.on { color: #fff; border-bottom-color: #68a7fa; }
+#sx-mkey .hx-seg { margin: 0 0 10px; }
+#sx-mkey p:not(.rx-src) { margin: 0 0 8px; font-size: 15.5px; line-height: 1.35; font-weight: 600; color: #fff; }
+#sx-card { background: rgba(10,13,20,0.96); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 12px 14px; max-width: 560px; margin: 0 auto 8px; position: relative; font-size: 15px; line-height: 1.42; color: rgba(255,255,255,0.9); }
+#sx-card strong { display: block; font-size: 19px; line-height: 1.25; padding-right: 36px; color: #fff; }
+#sx-card .x { position: absolute; right: 2px; top: 2px; }
+#sx-card .sx-at { min-height: 44px; margin-top: 8px; font-size: 15px; }
+#storm-page :focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+@media (max-height: 620px) { #storm-page .hx-head { height: 46px; } #storm-page .hx-tabs { margin-top: 8px; } #sx-mkey .rx-src { display: none; } }
+@media (min-width: 760px) { .sx-mbot { left: auto; width: 460px; } }
+@media (max-height: 520px) and (min-width: 700px) { .sx-mbot { left: auto; right: 0; width: 380px; } .sx-mtop { right: 380px; } .sx-days { border-radius: 0 0 10px 0; } }
 </style>
 
 <!-- PWA -->
@@ -2432,7 +2493,7 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 <div id="toolbar-wrap">
   <nav class="bottom-nav" id="bottom-nav" aria-label="Main">
     <button class="nav-item" onclick="openRadar()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12L18 6M12 3a9 9 0 1 0 9 9M12 7.5a4.5 4.5 0 1 0 4.5 4.5"/></svg><span class="nav-lbl">Radar</span></button>
-    <button class="nav-item" onclick="b2Open('storms-overlay')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg><span class="nav-lbl">Storms</span></button>
+    <button class="nav-item" onclick="openStorms()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg><span class="nav-lbl">Storms</span></button>
     <button class="nav-item" onclick="openAirQuality()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/></svg><span class="nav-lbl">Air</span></button>
     <button class="nav-item" onclick="openTrip()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17a2 2 0 1 0 .01 0M18 3a2 2 0 1 0 .01 0M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg><span class="nav-lbl">Trip</span></button>
     <button class="nav-item" onclick="b2OpenMore()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="nav-lbl">More</span></button>
@@ -2440,15 +2501,6 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 </div>
 
 <!-- Storms chooser -->
-<div class="overlay sheet" id="storms-overlay">
-  <div class="modal-sheet"><div class="sheet-handle"></div>
-    <div class="sheet-head"><h3>Storms</h3><button class="modal-close" data-b2close aria-label="Close">✕</button></div>
-    <div class="sheet-body b2-rows">
-      <button class="b2-row" data-b2go="severe"><span><b>Storm chase map</b><span>Live warnings, outlook and storm reports</span></span></button>
-      <button class="b2-row" data-b2go="sevlookup"><span><b>Severe risk for a city</b><span>Risk score, alerts and storm energy</span></span></button>
-    </div></div>
-</div>
-
 <!-- More -->
 <div class="overlay sheet" id="more-overlay">
   <div class="modal-sheet"><div class="sheet-handle"></div>
@@ -2768,98 +2820,24 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
   </div>
 </div>
 
-<!-- Chase Planner Modal -->
-<div class="overlay" id="severe-overlay">
-  <div class="modal modal-xl" style="display:flex;flex-direction:column;max-height:92vh;padding-bottom:0.75rem">
-    <div class="modal-head" style="flex-shrink:0;padding-bottom:0.5rem;border-bottom:1px solid var(--card-border);margin-bottom:0">
-      <div>
-        <h3>🌪️ Storm Chase Planner</h3>
-        <div id="sev-city-label" style="font-size:0.63rem;color:var(--muted);margin-top:0.1rem">Click map to analyze any target point</div>
-      </div>
-      <button class="modal-close" id="severe-close">✕</button>
-    </div>
-    <div class="chase-layout">
-      <!-- Controls row -->
-      <div class="chase-controls" id="chase-controls">
-        <button class="chase-day-btn active" data-day="1">Day 1</button>
-        <button class="chase-day-btn" data-day="2">Day 2</button>
-        <button class="chase-day-btn" data-day="3">Day 3</button>
-        <span style="font-size:0.6rem;color:var(--muted);margin:0 0.2rem" id="chase-date-label"></span>
-        <button class="chase-toggle on" id="tog-outlook">SPC Outlook</button>
-        <button class="chase-toggle on" id="tog-alerts">Watches/Warnings</button>
-        <button class="chase-toggle on" id="tog-reports">Storm Reports</button>
-        <button class="chase-loc-btn" id="chase-locate">📍 My Location</button>
-      </div>
-      <!-- Map -->
-      <div id="chase-map"></div>
-      <!-- Info panel -->
-      <div class="chase-info-panel">
-        <div class="chase-panel-sec">
-          <div class="chase-panel-hd">Active Watches &amp; Warnings</div>
-          <div id="chase-alert-list"><div style="font-size:0.7rem;color:var(--muted)">Loading…</div></div>
-        </div>
-        <div class="chase-panel-sec">
-          <div class="chase-panel-hd">Target Analysis <span style="font-weight:400;color:var(--muted)">(click map to set)</span></div>
-          <div id="chase-target-panel"><div class="chase-no-target">No target selected — click anywhere on the map to pull CAPE, dewpoint, LCL and drive estimate.</div></div>
-        </div>
-      </div>
-      <!-- SPC Outlook Images -->
-      <div style="flex-shrink:0;padding-top:0.6rem;border-top:1px solid var(--card-border);margin-top:0.4rem">
-        <div style="font-size:0.58rem;text-transform:uppercase;letter-spacing:0.13em;color:var(--muted);font-weight:700;margin-bottom:0.5rem">SPC Convective Outlooks</div>
-        <div style="display:flex;gap:0.5rem;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.08) transparent" id="spc-outlook-row">
-          <div class="spc-outlook-card">
-            <div class="spc-otlk-lbl">Day 1</div>
-            <div class="spc-risk-badge" id="spc-risk-1">—</div>
-            <a href="https://www.spc.noaa.gov/products/outlook/" target="_blank" class="spc-otlk-link">↗ View Outlook</a>
-          </div>
-          <div class="spc-outlook-card">
-            <div class="spc-otlk-lbl">Day 2</div>
-            <div class="spc-risk-badge" id="spc-risk-2">—</div>
-            <a href="https://www.spc.noaa.gov/products/outlook/" target="_blank" class="spc-otlk-link">↗ View Outlook</a>
-          </div>
-          <div class="spc-outlook-card">
-            <div class="spc-otlk-lbl">Day 3</div>
-            <div class="spc-risk-badge" id="spc-risk-3">—</div>
-            <a href="https://www.spc.noaa.gov/products/outlook/" target="_blank" class="spc-otlk-link">↗ View Outlook</a>
-          </div>
-          <div class="spc-outlook-card" id="spc-reports-card">
-            <div class="spc-otlk-lbl">Storm Reports</div>
-            <div class="spc-risk-badge" style="font-size:1.4rem;background:none;border:none">📋</div>
-            <a href="https://www.spc.noaa.gov/climo/reports/today.html" target="_blank" class="spc-otlk-link">↗ View Reports</a>
-          </div>
-        </div>
-        <div style="margin-top:0.4rem;font-family:var(--mono);font-size:0.58rem;color:var(--muted)">
-          <a href="https://www.spc.noaa.gov/products/outlook/" target="_blank" style="color:var(--accent);text-decoration:none">→ SPC Full Outlooks</a>
-          &nbsp;·&nbsp;
-          <a href="https://www.spc.noaa.gov/climo/reports/today.html" target="_blank" style="color:var(--accent);text-decoration:none">→ Today's Storm Reports</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <div id="yd-tooltip" class="yd-tooltip"></div>
 <div id="mc-tooltip" class="mc-tooltip"></div>
 <div id="dm-tooltip" class="dm-tooltip"></div>
 
-<!-- Severe Lookup Modal -->
-<div class="overlay" id="sev-lookup-overlay">
-  <div class="modal modal-lg" style="max-height:90vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.08) transparent">
-    <div class="modal-head" style="position:sticky;top:0;background:var(--modal-bg);z-index:10;padding-bottom:0.65rem;border-bottom:1px solid var(--card-border);margin-bottom:0.85rem">
-      <h3>⚡ Severe Weather Lookup</h3>
-      <button class="modal-close" id="sev-lookup-close">✕</button>
-    </div>
-    <!-- City search -->
-    <div style="margin-bottom:0.85rem">
-      <div style="font-size:0.6rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);font-weight:700;margin-bottom:0.4rem">City</div>
-      <div style="display:flex;gap:0.45rem">
-        <input class="search-in" id="sl-city-in" placeholder="Search any city…" autocomplete="off" style="font-size:0.78rem;padding:0.38rem 0.75rem">
-        <button class="search-go" id="sl-city-go" style="font-size:0.76rem;padding:0.38rem 0.9rem">Search</button>
-      </div>
-      <div id="sl-city-results"></div>
-      <div id="sl-city-active" style="font-size:0.72rem;color:var(--accent);font-weight:600;margin-top:0.35rem;min-height:1rem"></div>
-    </div>
-    <div id="sl-content"><div style="font-size:0.78rem;color:var(--muted);padding:0.5rem 0">Search a city above to load its severe weather parameters.</div></div>
+<!-- Storms -->
+<div id="storm-page" role="dialog" aria-label="Storms">
+  <div class="sx-head">
+    <header class="hx-head"><h2>Storms</h2><button class="b2-ib" id="sx-close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="hx-cities" id="sx-cities"></div>
+    <div id="sx-search" hidden><div class="search-row"><input class="search-in" id="sx-in" placeholder="Any city" autocomplete="off" aria-label="Search any city"><button class="search-go" id="sx-go">Search</button></div><div id="sx-found"></div></div>
+    <div class="hx-tabs" id="sx-tabs" role="tablist"></div>
+  </div>
+  <div id="sx-body"></div>
+  <div id="sx-mapbox" hidden>
+    <div id="sx-map"></div>
+    <div class="sx-mtop"><div class="sx-days" id="sx-mdays"></div>
+      <div class="rx-tools"><button type="button" class="rx-tog" data-sxl="radar" aria-pressed="false">Radar</button><button type="button" class="rx-tog" data-sxl="warn" aria-pressed="true">Warnings</button><button type="button" class="rx-tog" data-sxl="rep" aria-pressed="false">Reports</button><span></span><button type="button" class="rx-tog" id="sx-me" aria-label="Go to my location"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div></div>
+    <div class="sx-mbot"><div id="sx-card" hidden></div><div class="rx-panel" id="sx-mkey"></div></div>
   </div>
 </div>
 
@@ -5489,7 +5467,7 @@ function render(wx, aqi, city) {
 
 // ── Menus ──
 function b2Open(id) { document.getElementById(id).classList.add('open'); }
-function b2CloseSheets() { ['more-overlay', 'storms-overlay'].forEach(function(id) { document.getElementById(id).classList.remove('open'); }); }
+function b2CloseSheets() { ['more-overlay'].forEach(function(id) { document.getElementById(id).classList.remove('open'); }); }
 function b2OpenMore() {
   b2Open('more-overlay');
   var t = localStorage.getItem('ttweather_theme') || 'navy', f = localStorage.getItem('ttweather_font') || 'rajdhani';
@@ -5497,11 +5475,11 @@ function b2OpenMore() {
   document.querySelectorAll('.font-opt').forEach(function(o) { o.classList.toggle('active', o.dataset.font === f); });
 }
 document.addEventListener('click', function(e) {
-  if (e.target.id === 'more-overlay' || e.target.id === 'storms-overlay' || e.target.closest('[data-b2close]')) { b2CloseSheets(); return; }
+  if (e.target.id === 'more-overlay' || e.target.closest('[data-b2close]')) { b2CloseSheets(); return; }
   var g = e.target.closest('[data-b2go]');
   if (!g) return;
   b2CloseSheets();
-  var go = { severe: openSevere, sevlookup: openSevLookup, compare: openCompare, share: shareCity, climate: openClimateModal, tdih: openTDIHModal, history: openHistory, astro: openAstroModal, aurora: openAuroraModal }[g.getAttribute('data-b2go')];
+  var go = { compare: openCompare, share: shareCity, climate: openClimateModal, tdih: openTDIHModal, history: openHistory, astro: openAstroModal, aurora: openAuroraModal }[g.getAttribute('data-b2go')];
   if (go) go();
 });
 document.addEventListener('visibilitychange', function() { document.getElementById('b2-hero').classList.toggle('paused', document.hidden); });
@@ -5839,7 +5817,7 @@ const overlay = document.getElementById('overlay');
 document.getElementById('add-btn').onclick = openModal;
 document.getElementById('modal-close').onclick = closeModal;
 overlay.addEventListener('click', e => { if (e.target===overlay) closeModal(); });
-document.addEventListener('keydown', e => { if (e.key==='Escape') { b2CloseSheets(); closeYearDetail(); closeModal(); closeDayModal(); closeHistory(); closeSevere(); closeSevLookup(); closeTrip(); closeOutlook(); closeRadar(); closeAqiDetail(); closeAirQuality(); document.getElementById('aurora-overlay').classList.remove('open'); document.getElementById('compare-overlay').classList.remove('open'); document.getElementById('alert-detail-overlay').classList.remove('open'); } });
+document.addEventListener('keydown', e => { if (e.key==='Escape') { b2CloseSheets(); closeYearDetail(); closeModal(); closeDayModal(); closeHistory(); if (hxEl('alert-detail-overlay').classList.contains('open')) { hxEl('alert-detail-overlay').classList.remove('open'); return; } closeStorms(); closeTrip(); closeOutlook(); closeRadar(); closeAqiDetail(); closeAirQuality(); document.getElementById('aurora-overlay').classList.remove('open'); document.getElementById('compare-overlay').classList.remove('open'); document.getElementById('alert-detail-overlay').classList.remove('open'); } });
 document.getElementById('aqi-close').onclick = closeAqiDetail;
 document.getElementById('aqi-overlay').addEventListener('click', e => { if (e.target === document.getElementById('aqi-overlay')) closeAqiDetail(); });
 document.getElementById('airquality-overlay').addEventListener('click', e => { if (e.target === document.getElementById('airquality-overlay')) closeAirQuality(); });
@@ -6910,51 +6888,6 @@ hxEl('history-content').addEventListener('click', function(e) {
   if (e.target.closest('[data-hxcsv]') && hx.csv) downloadCSV(hx.csv.rows.map(function(r) { return r.map(function(c) { return String(c).replace(/−/g, '-').replace('–', ''); }); }), hx.csv.file.replace(/[^\w.-]+/g, '_') + '.csv');
 });
 
-// ─────────────────── SEVERE LOOKUP ───────────────────
-let _slCity = null, _slGeoResults = [];
-
-document.getElementById('sev-lookup-close').onclick = closeSevLookup;
-document.getElementById('sev-lookup-overlay').addEventListener('click', e => {
-  if (e.target === document.getElementById('sev-lookup-overlay')) closeSevLookup();
-});
-function closeSevLookup() { document.getElementById('sev-lookup-overlay').classList.remove('open'); }
-
-document.getElementById('sl-city-go').onclick = doSlCitySearch;
-document.getElementById('sl-city-in').addEventListener('keydown', e => { if (e.key==='Enter') doSlCitySearch(); });
-
-async function doSlCitySearch() {
-  const q = document.getElementById('sl-city-in').value.trim();
-  if (!q) return;
-  const res = document.getElementById('sl-city-results');
-  res.innerHTML = '<div style="font-size:0.72rem;color:var(--muted);padding:0.3rem 0">Searching…</div>';
-  try {
-    _slGeoResults = await geocode(q);
-    if (!_slGeoResults.length) { res.innerHTML = '<div style="font-size:0.72rem;color:var(--muted);padding:0.3rem 0">No results found.</div>'; return; }
-    res.innerHTML = `<div style="background:var(--modal-bg);border:1px solid var(--card-border);border-radius:0.65rem;margin-top:0.4rem;padding:0.35rem;display:flex;flex-direction:column;gap:0.25rem">
-      ${_slGeoResults.map((r,i)=>`
-        <div class="r-item" data-slgi="${i}">
-          <div class="r-name">${r.name}</div>
-          <div class="r-sub">${[r.admin1,r.country].filter(Boolean).join(', ')}</div>
-        </div>`).join('')}
-    </div>`;
-  } catch { res.innerHTML = '<div style="font-size:0.72rem;color:var(--muted);padding:0.3rem 0">Search failed.</div>'; }
-}
-
-document.getElementById('sl-city-results').addEventListener('click', e => {
-  const item = e.target.closest('[data-slgi]');
-  if (!item) return;
-  const r = _slGeoResults[parseInt(item.dataset.slgi)];
-  _slCity = { name: r.name, admin1: r.admin1||'', latitude: r.latitude, longitude: r.longitude };
-  document.getElementById('sl-city-active').textContent = `📍 ${r.name}${r.admin1?', '+r.admin1:''}`;
-  document.getElementById('sl-city-results').innerHTML = '';
-  document.getElementById('sl-city-in').value = '';
-  loadSlSevere();
-});
-
-function openSevLookup() {
-  document.getElementById('sev-lookup-overlay').classList.add('open');
-}
-
 function slCapeColor(v) {
   if (v >= 3000) return '#ef4444';
   if (v >= 2000) return '#f97316';
@@ -6962,693 +6895,378 @@ function slCapeColor(v) {
   if (v >= 500)  return '#a3e635';
   return '#6b7280';
 }
-
-function slRiskScore(alerts, capeNow) {
-  let score = 0, reasons = [];
-  for (const a of alerts) {
-    const ev = (a.properties?.event||'').toLowerCase();
-    if (ev.includes('tornado warning'))             { score += 45; reasons.push('Tornado Warning'); break; }
-    if (ev.includes('tornado watch'))               { score += 30; reasons.push('Tornado Watch'); break; }
-    if (ev.includes('severe thunderstorm warning')) { score = Math.max(score,25); reasons.push('SVR T-Storm Warning'); }
-    if (ev.includes('severe thunderstorm watch'))   { score = Math.max(score,15); reasons.push('SVR T-Storm Watch'); }
-  }
-  if (capeNow != null) {
-    if (capeNow >= 3000)      { score += 35; reasons.push(`Extreme CAPE ${capeNow} J/kg`); }
-    else if (capeNow >= 2000) { score += 25; reasons.push(`High CAPE ${capeNow} J/kg`); }
-    else if (capeNow >= 1000) { score += 15; reasons.push(`Moderate CAPE ${capeNow} J/kg`); }
-    else if (capeNow >= 500)  { score += 7;  reasons.push(`Low CAPE ${capeNow} J/kg`); }
-  }
-  score = Math.min(100, score + 5);
-  const label = score>=75?'Significant':score>=55?'Elevated':score>=35?'Marginal':score>=15?'Low':'Minimal';
-  const color = score>=75?'#ef4444':score>=55?'#f97316':score>=35?'#eab308':score>=15?'#a3e635':'#22c55e';
-  const msg   = score>=75?'Significant tornado potential. Monitor warnings closely.'
-               :score>=55?'Environment favorable for tornado development.'
-               :score>=35?'Conditions may support isolated rotating storms.'
-               :'No significant severe weather signals at this time.';
-  return { score, label, color, msg, reasons };
-}
-
-function slGaugeArc(score, color) {
-  const cx=56, cy=56, R=44, sw=11;
-  const filled = (score/100)*Math.PI;
-  const ex = cx + R*Math.cos(Math.PI - filled);
-  const ey = cy - R*Math.sin(Math.PI - filled);
-  return `<svg width="112" height="64" viewBox="0 0 112 64" style="flex-shrink:0">
-    <path d="M ${cx-R} ${cy} A ${R} ${R} 0 0 1 ${cx+R} ${cy}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="${sw}" stroke-linecap="round"/>
-    ${score>0?`<path d="M ${cx-R} ${cy} A ${R} ${R} 0 0 1 ${ex.toFixed(2)} ${ey.toFixed(2)}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round"/>`:''}
-    <text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="18" font-weight="700" fill="${color}" font-family="monospace">${score}</text>
-    <text x="${cx}" y="${cy+10}" text-anchor="middle" font-size="7" fill="rgba(238,242,255,0.3)" font-family="monospace">/ 100</text>
-    <text x="10" y="${cy+14}" font-size="6.5" fill="#22c55e" font-family="monospace">LOW</text>
-    <text x="${cx+28}" y="${cy+14}" font-size="6.5" fill="#ef4444" font-family="monospace">HIGH</text>
-  </svg>`;
-}
-
-
-async function loadSlSevere() {
-  const city = _slCity;
-  if (!city) return;
-  const el = document.getElementById('sl-content');
-  el.innerHTML = '<div class="loading"><div class="spin"></div>Loading severe data…</div>';
-  try {
-    const now = new Date();
-    const params = ['current=temperature_2m,dewpoint_2m,wind_speed_10m,wind_direction_10m','hourly=cape,dewpoint_2m,temperature_2m','temperature_unit=fahrenheit','wind_speed_unit=mph','timezone=auto','forecast_days=2'].join('&');
-    const plParams = 'hourly=wind_speed_925hPa,wind_direction_925hPa,wind_speed_850hPa,wind_direction_850hPa,wind_speed_700hPa,wind_direction_700hPa,wind_speed_500hPa,wind_direction_500hPa&wind_speed_unit=mph&timezone=auto&forecast_days=1';
-    const [wxRes, alertsRes, plRes] = await Promise.all([
-      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&${params}`),
-      fetch(`https://api.weather.gov/alerts/active?point=${city.latitude.toFixed(4)},${city.longitude.toFixed(4)}`,{headers:{'Accept':'application/geo+json','User-Agent':'TT-Weather'}}),
-      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&${plParams}`)
-    ]);
-    const wx = await wxRes.json();
-    const alertData = alertsRes.ok ? await alertsRes.json() : {features:[]};
-    const plData = plRes.ok ? await plRes.json() : null;
-    const alerts = (alertData.features||[]).filter(f => {
-      const ev=(f.properties?.event||'').toLowerCase();
-      return ev.includes('tornado')||ev.includes('severe thunderstorm');
-    });
-
-    let capeNow=null, dpNow=null, tempNow=null;
-    if (wx.hourly) {
-      for (let i=0;i<wx.hourly.time.length;i++) {
-        if (new Date(wx.hourly.time[i])>=now) { capeNow=wx.hourly.cape?.[i]; dpNow=wx.current?.dewpoint_2m; tempNow=wx.current?.temperature_2m; break; }
-      }
-    }
-    let lcl=null;
-    if (tempNow!=null&&dpNow!=null) { const tC=(tempNow-32)*5/9,tdC=(dpNow-32)*5/9; lcl=Math.round(125*(tC-tdC)); }
-
-    // ── Estimated bulk shear: surface vs 500hPa vector difference ──
-    let shearKts=null;
-    const windUV = (spd,dir) => { const r=dir*Math.PI/180; return {u:-spd*Math.sin(r),v:-spd*Math.cos(r)}; };
-    if (plData?.hourly) {
-      const h=plData.hourly;
-      let idx=0; for (let i=0;i<(h.time?.length||0);i++) { if (new Date(h.time[i])>=now){idx=i;break;} }
-      const sfcSpd=wx.current?.wind_speed_10m, sfcDir=wx.current?.wind_direction_10m;
-      const s500=h.wind_speed_500hPa?.[idx], d500=h.wind_direction_500hPa?.[idx];
-      if (sfcSpd!=null&&sfcDir!=null&&s500!=null&&d500!=null) {
-        const sfc=windUV(sfcSpd,sfcDir), top=windUV(s500,d500);
-        const du=top.u-sfc.u, dv=top.v-sfc.v;
-        shearKts=Math.round(Math.sqrt(du*du+dv*dv)*0.868976);
-      }
-    }
-    const shearColor = kts => kts==null?'var(--muted)':kts>=60?'#ef4444':kts>=40?'#f97316':kts>=25?'#eab308':kts>=15?'#a3e635':'#6b7280';
-    const risk=slRiskScore(alerts,capeNow);
-
-    const capeHours=[];
-    if (wx.hourly) {
-      for (let i=0;i<wx.hourly.time.length&&capeHours.length<13;i++) {
-        if (new Date(wx.hourly.time[i])>=now) {
-          const hr=new Date(wx.hourly.time[i]).getHours(), lbl=hr===0?'12a':hr<12?`${hr}a`:hr===12?'12p':`${hr-12}p`;
-          capeHours.push({lbl,cape:wx.hourly.cape?.[i]??0});
-        }
-      }
-    }
-
-    el.innerHTML = `
-      <div class="sl-sec-hd">Tornado Risk Score</div>
-      <div class="sl-gauge-wrap">
-        ${slGaugeArc(risk.score,risk.color)}
-        <div class="sl-gauge-info">
-          <div class="sl-score" style="color:${risk.color}">${risk.score}</div>
-          <div class="sl-label" style="color:${risk.color}">${risk.label}</div>
-          <div class="sl-msg">${risk.msg}</div>
-          ${risk.reasons.length?`<div class="sl-factors">Factors: ${risk.reasons.join(' · ')}</div>`:''}
-        </div>
-      </div>
-      <div class="sl-sec-hd">Active Alerts</div>
-      <div class="sl-alerts-sec">
-        ${!alerts.length?`<div class="sl-no-alerts">✅ No active tornado or severe watches/warnings.</div>`:alerts.slice(0,5).map(f=>{
-          const p=f.properties,ev=(p.event||'').toLowerCase();
-          const border=ev.includes('tornado warning')?'#ef4444':ev.includes('tornado watch')?'#eab308':'#f97316';
-          const icon=ev.includes('tornado warning')?'🌪️':ev.includes('tornado watch')?'⚠️':'⛈️';
-          const exp=p.expires?new Date(p.expires).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'—';
-          return `<div class="sl-alert-item" style="border-color:${border}"><b>${icon} ${p.event}</b> · expires ${exp}</div>`;
-        }).join('')}
-      </div>
-      <div class="sl-sec-hd">Environmental Parameters</div>
-      <div class="sl-env-grid">
-        <div class="sl-env-card">
-          <div class="sl-env-lbl">CAPE</div>
-          <div class="sl-env-val" style="color:${capeNow!=null?slCapeColor(capeNow):'var(--muted)'}">${capeNow!=null?Math.round(capeNow):'—'}</div>
-          <div class="sl-env-unit">J/kg · Instability</div><div class="sl-env-src">Open-Meteo</div>
-        </div>
-        <div class="sl-env-card">
-          <div class="sl-env-lbl">Dewpoint</div>
-          <div class="sl-env-val">${dpNow!=null?Math.round(dpNow)+'°':'—'}</div>
-          <div class="sl-env-unit">°F surface</div><div class="sl-env-src">Open-Meteo</div>
-        </div>
-        <div class="sl-env-card">
-          <div class="sl-env-lbl">Est. LCL</div>
-          <div class="sl-env-val">${lcl!=null?lcl.toLocaleString():'—'}</div>
-          <div class="sl-env-unit">meters AGL</div><div class="sl-env-src">Bolton formula</div>
-        </div>
-        <div class="sl-env-card">
-          <div class="sl-env-lbl">Sfc Wind</div>
-          <div class="sl-env-val">${wx.current?.wind_speed_10m!=null?Math.round(wx.current.wind_speed_10m):'—'}</div>
-          <div class="sl-env-unit">mph</div><div class="sl-env-src">Open-Meteo</div>
-        </div>
-        <div class="sl-env-card">
-          <div class="sl-env-lbl">~0–6km Shear ⚠</div>
-          <div class="sl-env-val" style="color:${shearColor(shearKts)}">${shearKts!=null?shearKts:'—'}</div>
-          <div class="sl-env-unit">knots est.</div><div class="sl-env-src">sfc→500hPa</div>
-        </div>
-        <div class="sl-env-card" style="opacity:0.55">
-          <div class="sl-env-lbl">0–1km SRH</div>
-          <div class="sl-env-val">—</div>
-          <div class="sl-env-unit">m²/s² helicity</div><div class="sl-env-src">Needs RAP</div>
-        </div>
-      </div>
-      ${shearKts!=null?`<div style="font-size:0.59rem;color:rgba(238,242,255,0.3);font-family:var(--mono);margin-bottom:0.85rem;padding:0.4rem 0.65rem;background:rgba(255,255,255,0.03);border-radius:0.5rem;border-left:2px solid rgba(234,179,8,0.35)">⚠ Shear estimated from surface vs 500hPa pressure-level winds. Not equivalent to true RAP sounding shear — general guidance only. Above 40 kts = supercell-capable environment.</div>`:''}
-      ${capeHours.length?`<div class="sl-sec-hd">CAPE — Next 12 Hours</div><div class="sl-cape-row">${capeHours.map((h,i)=>`<div class="sl-cape-cell"><div class="sl-cape-time">${i===0?'Now':h.lbl}</div><div class="sl-cape-val" style="color:${slCapeColor(h.cape)}">${Math.round(h.cape)}</div></div>`).join('')}</div>`:''}
-      <div style="margin-top:0.75rem;font-family:var(--mono);font-size:0.6rem;color:var(--muted)">
-        <a href="https://www.spc.noaa.gov/products/outlook/" target="_blank" style="color:var(--accent);text-decoration:none">→ SPC Outlooks</a>
-        &nbsp;·&nbsp;
-        <a href="https://www.spc.noaa.gov/climo/reports/today.html" target="_blank" style="color:var(--accent);text-decoration:none">→ Today's Storm Reports</a>
-      </div>
-      <div style="margin-top:1rem;border-top:1px solid var(--card-border);padding-top:0.85rem">
-        <div style="font-size:0.58rem;text-transform:uppercase;letter-spacing:0.13em;color:var(--muted);font-weight:700;margin-bottom:0.6rem">How to Interpret</div>
-        <div style="display:flex;flex-direction:column;gap:0.55rem">
-          <div style="background:rgba(255,255,255,0.03);border-radius:0.6rem;padding:0.6rem 0.75rem">
-            <div style="font-size:0.65rem;font-weight:700;color:var(--text);margin-bottom:0.2rem">⚡ Risk Score (0–100)</div>
-            <div style="font-family:var(--mono);font-size:0.6rem;color:var(--muted);line-height:1.55"><span style="color:#4ade80">0–14 Minimal</span> · <span style="color:#a3e635">15–34 Low</span> · <span style="color:#fbbf24">35–54 Marginal</span> · <span style="color:#fb923c">55–74 Elevated</span> · <span style="color:#f87171">75+ Significant</span><br>Driven by active NWS alerts (tornado warning = +45 pts) and CAPE levels.</div>
-          </div>
-          <div style="background:rgba(255,255,255,0.03);border-radius:0.6rem;padding:0.6rem 0.75rem">
-            <div style="font-size:0.65rem;font-weight:700;color:var(--text);margin-bottom:0.2rem">🌪 CAPE (Convective Available Potential Energy)</div>
-            <div style="font-family:var(--mono);font-size:0.6rem;color:var(--muted);line-height:1.55">Measures atmospheric instability — the fuel for thunderstorms.<br><span style="color:#6b7280">0–500 Weak</span> · <span style="color:#a3e635">500–1000 Moderate</span> · <span style="color:#eab308">1000–2000 High</span> · <span style="color:#f97316">2000–3000 Very High</span> · <span style="color:#ef4444">3000+ Extreme</span></div>
-          </div>
-          <div style="background:rgba(255,255,255,0.03);border-radius:0.6rem;padding:0.6rem 0.75rem">
-            <div style="font-size:0.65rem;font-weight:700;color:var(--text);margin-bottom:0.2rem">💧 Dewpoint</div>
-            <div style="font-family:var(--mono);font-size:0.6rem;color:var(--muted);line-height:1.55">Surface moisture — the fuel for deep convection.<br><span>Below 50°F Low</span> · <span style="color:#a3e635">50–59°F Moderate</span> · <span style="color:#eab308">60–64°F Good</span> · <span style="color:#ef4444">65°F+ Juicy</span></div>
-          </div>
-          <div style="background:rgba(255,255,255,0.03);border-radius:0.6rem;padding:0.6rem 0.75rem">
-            <div style="font-size:0.65rem;font-weight:700;color:var(--text);margin-bottom:0.2rem">☁️ LCL (Lifted Condensation Level)</div>
-            <div style="font-family:var(--mono);font-size:0.6rem;color:var(--muted);line-height:1.55">Estimated cloud base height (Bolton formula: 125 × (T - Td)).<br><span style="color:#4ade80">Below 800m Favorable</span> · <span style="color:#eab308">800–1200m Marginal</span> · <span style="color:#6b7280">Above 1200m Unfavorable</span></div>
-          </div>
-          <div style="background:rgba(255,255,255,0.03);border-radius:0.6rem;padding:0.6rem 0.75rem">
-            <div style="font-size:0.65rem;font-weight:700;color:var(--text);margin-bottom:0.2rem">🌬 ~0–6km Bulk Shear (Estimated)</div>
-            <div style="font-family:var(--mono);font-size:0.6rem;color:var(--muted);line-height:1.55">Vector wind difference from surface to 500hPa (~5.5km). Organizes supercells and tornadoes.<br><span style="color:#6b7280">Below 25 kts Weak</span> · <span style="color:#a3e635">25–40 Moderate</span> · <span style="color:#eab308">40–60 Strong</span> · <span style="color:#ef4444">60+ Extreme</span><br>Estimated from model pressure levels — not a true RAP sounding. Use as rough guidance.</div>
-          </div>
-          <div style="background:rgba(255,255,255,0.03);border-radius:0.6rem;padding:0.6rem 0.75rem">
-            <div style="font-size:0.65rem;font-weight:700;color:var(--text);margin-bottom:0.2rem">🌀 0–1km SRH (Storm-Relative Helicity)</div>
-            <div style="font-family:var(--mono);font-size:0.6rem;color:var(--muted);line-height:1.55">Low-level rotation potential requiring a storm motion vector + full wind profile.<br>Above 150 m²/s² notable · Above 300 significant · Above 500 violent tornado potential.<br>Requires RAP/NAM sounding data — not available via Open-Meteo.</div>
-          </div>
-        </div>
-      </div>`;
-  } catch(e) {
-    el.innerHTML = `<div class="err">⚠️ Failed to load severe data: ${e.message}</div>`;
-  }
-}
-
-// ─────────────────── CHASE PLANNER ───────────────────
-document.getElementById('severe-close').onclick = closeSevere;
-document.getElementById('severe-overlay').addEventListener('click', e => { if (e.target === document.getElementById('severe-overlay')) closeSevere(); });
-function closeSevere() {
-  stopChasePlay();
-  document.getElementById('severe-overlay').classList.remove('open');
-}
-
-let chaseMap = null, chaseDay = 1, chaseMarker = null;
-let chaseOutlookLayer = null, chaseAlertLayers = [], chaseReportLayer = null;
-let chaseWmsLayer = null; // NOAA official WWA WMS layer
-let chaseUserLat = null, chaseUserLon = null, chaseUserMarker = null;
-let chaseAlerts = [];
-let chaseReportTimer = null;
-
-// NWS WWA WMS — official NOAA watches/warnings/advisories tile service
-const NWS_WWA_WMS = 'https://mapservices.weather.noaa.gov/eventdriven/services/WWA/watch_warn_adv/MapServer/WMSServer';
-const SPC_BOUNDS = [[20.0, -125.5], [50.5, -64.5]];
-
-function capeColor(v) {
-  if (v >= 3000) return '#ef4444';
-  if (v >= 2000) return '#f97316';
-  if (v >= 1000) return '#eab308';
-  if (v >= 500)  return '#a3e635';
-  return '#6b7280';
-}
-
-function chaseAlertClass(event) {
-  const e = (event||'').toLowerCase();
-  if (e.includes('tornado warning'))             return 'ca-tor-warn';
-  if (e.includes('tornado watch'))               return 'ca-tor-watch';
-  if (e.includes('severe thunderstorm'))         return 'ca-svr';
-  return 'ca-other';
-}
-
-function chaseAlertIcon(event) {
-  const e = (event||'').toLowerCase();
-  if (e.includes('tornado warning')) return '🌪️';
-  if (e.includes('tornado watch'))   return '⚠️';
-  if (e.includes('severe'))          return '⛈️';
-  return '🔔';
-}
-
 function haversineKm(lat1,lon1,lat2,lon2) {
   const R=6371, dLat=(lat2-lat1)*Math.PI/180, dLon=(lon2-lon1)*Math.PI/180;
   const a=Math.sin(dLat/2)**2+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
   return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
 }
 
-function chaseDate(dayOffset) {
-  const d = new Date(); d.setDate(d.getDate() + dayOffset - 1);
-  return d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});
+// ─────────────────── STORMS 2027 ───────────────────
+// Risk areas and odds: NOAA Storm Prediction Center, through the Weather Service map server.
+// Warnings: api.weather.gov. Storm reports: Iowa State. Fuel and wind: Open-Meteo. None need a key.
+var SX_SPC = 'https://mapservices.weather.noaa.gov/vector/rest/services/outlooks/SPC_wx_outlks/MapServer/';
+var SX_WWA = 'https://mapservices.weather.noaa.gov/eventdriven/rest/services/WWA/watch_warn_adv/MapServer/1/query';
+var SX_LV = { TSTM: 0.4, MRGL: 1, SLGT: 2, ENH: 3, MDT: 4, HIGH: 5 };
+var SX_NAME = ['None', 'Marginal', 'Slight', 'Enhanced', 'Moderate', 'High'];
+var SX_COL = ['#7fd08a', '#3fa64a', '#ffe066', '#ffa366', '#ff6b6b', '#f58bf5'];
+var SX_MEAN = ['', 'An isolated severe storm is possible. Most places won’t see one.', 'Scattered severe storms are possible, usually short-lived.', 'Numerous severe storms are possible, and some could be long-lasting.', 'Widespread severe storms are likely, with many strong ones.', 'A severe weather outbreak is expected. Have a shelter plan ready.'];
+// Map layers by day: overall risk, tornado, wind, hail, or a single chance further out
+var SX_LAY = [{ cat: 1, torn: 3, hail: 5, wind: 7 }, { cat: 9, torn: 11, hail: 13, wind: 15 }, { cat: 17, any: 19 }, { any: 21 }, { any: 22 }, { any: 23 }, { any: 24 }, { any: 25 }];
+var SX_EV = { 'Tornado Warning': ['#ff3b3b', 0, 'torn'], 'Extreme Wind Warning': ['#ff8c00', 1, 'storm'], 'Severe Thunderstorm Warning': ['#ffd400', 2, 'storm'], 'Flash Flood Warning': ['#39e600', 3, 'flood'], 'Snow Squall Warning': ['#ff7ae0', 4, 'storm'], 'Tornado Watch': ['#ff8f8f', 5, 'watch'], 'Severe Thunderstorm Watch': ['#ffe98a', 6, 'watch'] };
+var SX_REP = [['torn', 'Tornado<br>or funnel', 'TCW'], ['hail', 'Hail<br>&nbsp;', 'H'], ['wind', 'Strong<br>wind', 'GDNOM'], ['flood', 'Flood or<br>mudslide', 'EFx']];
+var sx = { tab: 'risk', city: null, day: 0, kind: 'cat', on: { radar: false, warn: true, rep: false }, memo: {}, tok: 0, rf: 'wind', af: '' };
+
+function sxJ(u, h) { return fetch(u, h ? { headers: h } : undefined).then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+// Keeps an answer for a few minutes so switching tabs doesn't download it again
+function sxMemo(k, mins, f) {
+  var m = sx.memo[k]; if (m && Date.now() - m.t < mins * 60000) return m.p;
+  var p = f(); sx.memo[k] = { t: Date.now(), p: p }; p.catch(function() { delete sx.memo[k]; }); return p;
 }
-
-async function openSevere() {
-  document.getElementById('severe-overlay').classList.add('open');
-  // Update date labels
-  document.getElementById('chase-date-label').textContent = chaseDate(chaseDay);
-  // Init map on next tick so modal is visible
-  setTimeout(initChaseMap, 120);
-}
-
-async function initChaseMap() {
-  if (!chaseMap) {
-    if (!window.L) {
-      await new Promise(res => {
-        const css = document.createElement('link');
-        css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-        document.head.appendChild(css);
-        const s = document.createElement('script');
-        s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-        s.onload = res; document.head.appendChild(s);
-      });
-    }
-    chaseMap = L.map('chase-map', { zoomControl: true, attributionControl: false })
-      .setView([37, -97], 4);
-
-    // Light ESRI basemap — makes colored alert polygons much more visible
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 16, attribution: 'ESRI'
-    }).addTo(chaseMap);
-
-    // NOAA official WMS — county-level watches, warnings & advisories
-    chaseWmsLayer = L.tileLayer.wms(NWS_WWA_WMS, {
-      layers: '0',
-      format: 'image/png',
-      transparent: true,
-      opacity: 0.75,
-      version: '1.3.0'
-    }).addTo(chaseMap);
-
-    // US state boundaries for context
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 16, opacity: 0.5
-    }).addTo(chaseMap);
-
-    // Click to set target AND filter alerts by location
-    chaseMap.on('click', e => {
-      setChaseTarget(e.latlng.lat, e.latlng.lng);
-      filterAlertsByPoint(e.latlng.lat, e.latlng.lng);
-    });
-
-    // Wire overlay toggles
-    document.getElementById('tog-outlook').addEventListener('click', function() {
-      this.classList.toggle('on'); toggleOutlook();
-    });
-    document.getElementById('tog-alerts').addEventListener('click', function() {
-      this.classList.toggle('on'); toggleAlertLayers();
-    });
-    document.getElementById('tog-reports').addEventListener('click', function() {
-      this.classList.toggle('on'); toggleReportLayer();
-    });
-
-    // Day picker
-    document.querySelectorAll('.chase-day-btn').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('.chase-day-btn').forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
-      chaseDay = parseInt(b.dataset.day);
-      document.getElementById('chase-date-label').textContent = chaseDate(chaseDay);
-      updateOutlookLayer();
-    }));
-
-    // My location
-    document.getElementById('chase-locate').addEventListener('click', locateUser);
-  }
-
-  setTimeout(() => chaseMap.invalidateSize(), 180);
-  // Refresh WMS to get latest alerts
-  if (chaseWmsLayer) chaseWmsLayer.setUrl(NWS_WWA_WMS + '?_=' + Date.now());
-  updateOutlookLayer();
-  loadChaseAlerts();
-  loadReportLayer();
-}
-
-function updateOutlookLayer() {
-  // SPC outlook now shown as images in the panel below — no map overlay needed
-  if (chaseOutlookLayer) { chaseMap.removeLayer(chaseOutlookLayer); chaseOutlookLayer = null; }
-}
-
-function toggleOutlook() {
-  // Outlook toggle now just shows/hides the SPC image panel
-  const row = document.getElementById('spc-outlook-row');
-  if (row) row.style.display = document.getElementById('tog-outlook').classList.contains('on') ? 'flex' : 'none';
-}
-
-async function loadChaseAlerts() {
-  try {
-    // Fetch ALL active NWS alerts for CONUS — no event type filter
-    const res = await fetch('https://api.weather.gov/alerts/active?status=actual&message_type=alert&region_type=land',
-      { headers:{ 'Accept':'application/geo+json','User-Agent':'TT-Weather-Chase' } });
-    if (!res.ok) throw new Error(res.status);
-    const d = await res.json();
-    chaseAlerts = d.features || [];
-    renderAlertList();
-    drawAlertLayers();
-  } catch {
-    document.getElementById('chase-alert-list').innerHTML = '<div style="font-size:0.68rem;color:var(--muted)">Could not load NWS alerts.</div>';
-  }
-  // Also try to fetch SPC risk levels
-  fetchSPCRiskLevels();
-}
-
-async function fetchSPCRiskLevels() {
-  const risks = { 1:'—', 2:'—', 3:'—' };
-  try {
-    const r = await fetch('https://www.spc.noaa.gov/products/outlook/', { mode:'cors' });
-    if (r.ok) {
-      const txt = await r.text();
-      const matches = txt.match(/Forecast Risk[^:]*:\s*<[^>]*>([^<]+)</gi) || [];
-      matches.forEach((m, i) => {
-        if (i < 3) {
-          risks[i+1] = m.replace(/<[^>]*>/g,'').replace('Forecast Risk of Severe Storms:','').trim();
-        }
-      });
-    }
-  } catch {}
-  [1,2,3].forEach(d => {
-    const el = document.getElementById(`spc-risk-${d}`);
-    if (!el) return;
-    const risk = risks[d];
-    el.textContent = risk;
-    // Apply color class based on risk level
-    el.className = 'spc-risk-badge';
-    const r = risk.toLowerCase();
-    if (r.includes('no tstms') || r === '—')       el.classList.add('no-tstms');
-    else if (r.includes('no svr'))                  el.classList.add('no-svr');
-    else if (r.includes('marginal'))                el.classList.add('marginal');
-    else if (r.includes('slight'))                  el.classList.add('slight');
-    else if (r.includes('enhanced'))                el.classList.add('enhanced');
-    else if (r.includes('moderate'))                el.classList.add('moderate');
-    else if (r.includes('high'))                    el.classList.add('high');
-  });
-}
-
-function renderAlertList(filtered = null) {
-  const el = document.getElementById('chase-alert-list');
-  const alerts = filtered !== null ? filtered : chaseAlerts;
-
-  if (!chaseAlerts.length) {
-    el.innerHTML = '<div style="font-size:0.7rem;color:#4ade80">✅ No active watches/warnings nationwide.</div>';
-    return;
-  }
-
-  const isFiltered = filtered !== null;
-  const resetBtn = isFiltered
-    ? `<button onclick="renderAlertList()" style="background:none;border:1px solid var(--card-border);color:var(--accent);font-family:var(--mono);font-size:0.6rem;padding:0.2rem 0.6rem;border-radius:2rem;cursor:pointer;margin-bottom:0.4rem;display:block">✕ Show all ${chaseAlerts.length} alerts</button>`
-    : '';
-
-  if (!alerts.length) {
-    el.innerHTML = resetBtn + '<div style="font-size:0.7rem;color:#4ade80">✅ No active alerts at this location.</div>';
-    return;
-  }
-
-  const locationNote = isFiltered
-    ? `<div style="font-size:0.6rem;color:var(--accent);font-family:var(--mono);margin-bottom:0.35rem">${alerts.length} alert${alerts.length!==1?'s':''} at clicked point</div>`
-    : '';
-
-  el.innerHTML = resetBtn + locationNote + alerts.slice(0, 12).map(f => {
-    const p = f.properties;
-    const area = (p.areaDesc||'').split(';')[0].trim();
-    const expires = p.expires ? new Date(p.expires).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}) : '—';
-    return `<div class="chase-alert-item ${chaseAlertClass(p.event)}">
-      <div class="ca-title">${chaseAlertIcon(p.event)} ${p.event}</div>
-      <div class="ca-area">${area} · expires ${expires}</div>
-    </div>`;
-  }).join('');
-}
-
-// Point-in-polygon ray casting for GeoJSON geometries
-function pointInPolygon(lat, lon, coords) {
-  let inside = false;
-  for (let i = 0, j = coords.length - 1; i < coords.length; j = i++) {
-    const xi = coords[i][0], yi = coords[i][1];
-    const xj = coords[j][0], yj = coords[j][1];
-    if (((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi)) {
-      inside = !inside;
-    }
-  }
-  return inside;
-}
-
-function pointInFeature(lat, lon, geometry) {
-  if (!geometry) return false;
-  const type = geometry.type;
-  if (type === 'Polygon') {
-    return pointInPolygon(lat, lon, geometry.coordinates[0]);
-  }
-  if (type === 'MultiPolygon') {
-    return geometry.coordinates.some(poly => pointInPolygon(lat, lon, poly[0]));
-  }
-  return false;
-}
-
-/* Filter the alert list to only those affecting the clicked point.
-
-   Alerts from NWS come in two flavors:
-     1. Geometry alerts — include an inline Polygon/MultiPolygon. Fast to test
-        client-side with point-in-polygon ray casting.
-     2. Zone-referenced alerts — geometry is null and the alert applies to a
-        list of county/forecast zones (affectedZones URLs). The majority of
-        watches (Tornado Watch, Severe Thunderstorm Watch) are this type.
-
-   The old code only handled case 1, which is why clicking inside a watch
-   polygon often showed "no active alerts" even though the pink overlay was
-   clearly visible — that pink was a WMS server-rendered layer backed by
-   zone-based alerts that the client-side filter silently dropped.
-
-   The fix: call NWS's server-side point endpoint, which handles both cases
-   authoritatively. Return value is the canonical set of alerts active at
-   that exact coordinate. We match by alert ID against our already-loaded
-   chaseAlerts list so rendering uses the same objects we already have. */
-async function filterAlertsByPoint(lat, lon) {
-  if (!chaseAlerts.length) return;
-  const el = document.getElementById('chase-alert-list');
-
-  // Quick synchronous pass — if any inline-geometry alerts match, show them
-  // immediately while the network call runs. Feels instant for the common
-  // "clicked a tornado warning polygon" case.
-  const geoHits = chaseAlerts.filter(f => pointInFeature(lat, lon, f.geometry));
-  if (geoHits.length) renderAlertList(geoHits);
-  else if (el) el.innerHTML = '<div style="font-size:0.68rem;color:var(--muted);font-family:var(--mono)">Checking alerts at this point…</div>';
-
-  // Authoritative pass — ask NWS what's active at this exact point. This
-  // picks up zone-referenced alerts that have no inline geometry.
-  try {
-    const url = `https://api.weather.gov/alerts/active?status=actual&message_type=alert&point=${lat.toFixed(4)},${lon.toFixed(4)}`;
-    const res = await fetch(url, { headers: { 'Accept':'application/geo+json','User-Agent':'TT-Weather-Chase' } });
-    if (!res.ok) {
-      // Network call failed — fall back to whatever the sync pass found
-      if (!geoHits.length) renderAlertList([]);
-      return;
-    }
-    const d = await res.json();
-    const pointAlerts = d.features || [];
-    const pointIds = new Set(pointAlerts.map(f => f.id || f.properties?.id).filter(Boolean));
-
-    // Prefer our already-loaded alert objects (they were used to style things)
-    // but fall back to the server response for alerts we haven't seen yet.
-    const seen = new Set();
-    const hits = [];
-    chaseAlerts.forEach(f => {
-      const id = f.id || f.properties?.id;
-      if (id && pointIds.has(id)) { hits.push(f); seen.add(id); }
-    });
-    pointAlerts.forEach(f => {
-      const id = f.id || f.properties?.id;
-      if (id && !seen.has(id)) hits.push(f);
-    });
-
-    renderAlertList(hits);
-  } catch {
-    // Keep whatever the sync pass rendered
-    if (!geoHits.length) renderAlertList([]);
-  }
-}
-
-function chaseAlertColor(event) {
-  const e = (event||'').toLowerCase();
-  if (e.includes('tornado warning'))             return { color:'#ef4444', fill: 0.25 };
-  if (e.includes('tornado watch'))               return { color:'#eab308', fill: 0.15 };
-  if (e.includes('severe thunderstorm warning')) return { color:'#f97316', fill: 0.2  };
-  if (e.includes('severe thunderstorm watch'))   return { color:'#fbbf24', fill: 0.12 };
-  if (e.includes('red flag'))                    return { color:'#f97316', fill: 0.18 };
-  if (e.includes('fire weather') && e.includes('warning')) return { color:'#f97316', fill: 0.2 };
-  if (e.includes('fire weather'))                return { color:'#fb923c', fill: 0.12 };
-  if (e.includes('flash flood warning'))         return { color:'#22c55e', fill: 0.2  };
-  if (e.includes('flash flood watch'))           return { color:'#16a34a', fill: 0.12 };
-  if (e.includes('flood warning'))               return { color:'#22c55e', fill: 0.15 };
-  if (e.includes('flood'))                       return { color:'#4ade80', fill: 0.1  };
-  if (e.includes('blizzard warning'))            return { color:'#60a5fa', fill: 0.2  };
-  if (e.includes('winter storm warning'))        return { color:'#93c5fd', fill: 0.2  };
-  if (e.includes('winter storm watch'))          return { color:'#bfdbfe', fill: 0.12 };
-  if (e.includes('ice storm'))                   return { color:'#7dd3fc', fill: 0.18 };
-  if (e.includes('freeze warning') || e.includes('frost'))  return { color:'#a5f3fc', fill: 0.1 };
-  if (e.includes('high wind warning'))           return { color:'#c084fc', fill: 0.18 };
-  if (e.includes('wind advisory'))               return { color:'#d8b4fe', fill: 0.1  };
-  if (e.includes('heat') && e.includes('warning')) return { color:'#fb7185', fill: 0.18 };
-  if (e.includes('excessive heat'))              return { color:'#fb7185', fill: 0.15 };
-  return { color:'#94a3b8', fill: 0.07 };
-}
-
-function drawAlertLayers() {
-  chaseAlertLayers.forEach(l => chaseMap.removeLayer(l)); chaseAlertLayers = [];
-  if (!document.getElementById('tog-alerts').classList.contains('on')) return;
-  // GeoJSON layers are transparent hit-areas for tooltips — WMS provides the visuals
-  chaseAlerts.forEach(f => {
-    if (!f.geometry) return;
-    const ev = f.properties?.event || '';
-    const layer = L.geoJSON(f.geometry, {
-      style: { color: 'transparent', weight: 0, fillColor: 'transparent', fillOpacity: 0 }
-    }).addTo(chaseMap);
-    const exp = f.properties?.expires
-      ? new Date(f.properties.expires).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})
-      : '—';
-    layer.bindTooltip(`<b>${ev}</b><br/>${(f.properties?.areaDesc||'').split(';')[0].trim()}<br/>Expires ${exp}`, { sticky: true });
-    chaseAlertLayers.push(layer);
-  });
-}
-
-function toggleAlertLayers() {
-  const on = document.getElementById('tog-alerts').classList.contains('on');
-  // Toggle WMS visual layer
-  if (chaseWmsLayer) {
-    if (on) { if (!chaseMap.hasLayer(chaseWmsLayer)) chaseWmsLayer.addTo(chaseMap); }
-    else chaseMap.removeLayer(chaseWmsLayer);
-  }
-  // Toggle GeoJSON tooltip layer
-  if (on) drawAlertLayers();
-  else { chaseAlertLayers.forEach(l => chaseMap.removeLayer(l)); chaseAlertLayers = []; }
-}
-
-function loadReportLayer() {
-  // Remove any existing map overlay
-  if (chaseReportLayer) { chaseMap.removeLayer(chaseReportLayer); chaseReportLayer = null; }
-  // Storm reports shown in the SPC panel below, not as a map overlay
-  const card = document.getElementById('spc-reports-card');
-  if (card) card.style.display = document.getElementById('tog-reports').classList.contains('on') ? 'block' : 'none';
-}
-
-function toggleReportLayer() {
-  loadReportLayer();
-}
-
-function stopChasePlay() { /* placeholder for future animation */ }
-
-async function setChaseTarget(lat, lon) {
-  // Drop / move marker
-  if (chaseMarker) chaseMap.removeLayer(chaseMarker);
-  chaseMarker = L.circleMarker([lat, lon], {
-    radius: 9, color: '#f97316', fillColor: '#f97316',
-    fillOpacity: 0.9, weight: 2
-  }).addTo(chaseMap).bindTooltip('Target', { permanent: false });
-
-  const panel = document.getElementById('chase-target-panel');
-  panel.innerHTML = '<div style="font-size:0.68rem;color:var(--muted)">Fetching parameters…</div>';
-
-  try {
-    const params = [
-      'current=temperature_2m,dewpoint_2m,wind_speed_10m',
-      'hourly=temperature_2m,dewpoint_2m,cape',
-      'temperature_unit=fahrenheit','wind_speed_unit=mph',
-      'timezone=auto','forecast_days=2'
-    ].join('&');
-    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&${params}`);
-    const d = await r.json();
-
-    const c = d.current;
-    const tempF = c?.temperature_2m;
-    const dpF   = c?.dewpoint_2m;
-    const wind  = c?.wind_speed_10m;
-
-    // Find nearest hourly cape
-    const now = new Date();
-    let cape = null;
-    if (d.hourly) {
-      for (let i=0;i<d.hourly.time.length;i++) {
-        if (new Date(d.hourly.time[i]) >= now) { cape = d.hourly.cape?.[i]; break; }
+function sxUtc(s) { return Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), +s.slice(8, 10), +s.slice(10, 12)); }
+function sxTime(t) { var d = new Date(t), h = d.getHours(), m = d.getMinutes(); return (h % 12 || 12) + (m ? ':' + (m < 10 ? '0' : '') + m : '') + (h < 12 ? 'am' : 'pm'); }
+function sxWhen(t) { var d = new Date(t), n = new Date(); return (d.toDateString() === n.toDateString() ? '' : d.toLocaleDateString('en-US', { weekday: 'short' }) + ' ') + sxTime(t); }
+function sxMiles(c, lat, lon) { return haversineKm(c.latitude, c.longitude, lat, lon) * 0.6214; }
+function sxDir(c, lat, lon) { var y = (lon - c.longitude) * Math.cos((lat + c.latitude) * Math.PI / 360), x = lat - c.latitude; return ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'][Math.round(((Math.atan2(y, x) * 180 / Math.PI + 360) % 360) / 45) % 8]; }
+function sxFar(c, lat, lon) { var m = sxMiles(c, lat, lon); return m < 8 ? 'here' : (m < 100 ? Math.round(m) : Math.round(m / 10) * 10).toLocaleString('en-US') + ' mi ' + sxDir(c, lat, lon); }
+function sxUS(lat, lon) { return lat > 24 && lat < 49.6 && lon > -125.5 && lon < -66; }
+function sxPolys(g) { return !g ? [] : g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []; }
+// Nearest point on the edge of an area, or the place itself when it is inside
+function sxNear(c, g) {
+  var b = null, bd = Infinity, kx = Math.cos(c.latitude * Math.PI / 180), inn = false;
+  sxPolys(g).forEach(function(p) {
+    var odd = false;
+    p.forEach(function(r) {
+      for (var i = 0, j = r.length - 1; i < r.length; j = i++) {
+        var ax = (r[j][0] - c.longitude) * kx, ay = r[j][1] - c.latitude, bx = (r[i][0] - c.longitude) * kx, by = r[i][1] - c.latitude, dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+        if ((ay > 0) !== (by > 0) && ax - ay * dx / dy > 0) odd = !odd;
+        var t = L2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L2)) : 0, x = ax + t * dx, y = ay + t * dy, d = x * x + y * y;
+        if (d < bd) { bd = d; b = [c.longitude + x / kx, c.latitude + y]; }
       }
-    }
+    });
+    if (odd) inn = true;
+  });
+  return !b ? null : inn ? { m: 0, lat: c.latitude, lon: c.longitude } : { m: sxMiles(c, b[1], b[0]), lat: b[1], lon: b[0] };
+}
 
-    // LCL estimate (Bolton)
-    let lcl = null;
-    if (tempF != null && dpF != null) {
-      const tC = (tempF-32)*5/9, tdC = (dpF-32)*5/9;
-      lcl = Math.round(125*(tC-tdC));
-    }
+// ── Data ──
+function sxLayer(id) { return sxMemo('L' + id, 10, function() { return sxJ(SX_SPC + id + '/query?where=1%3D1&outFields=label,dn,valid,expire&f=geojson&geometryPrecision=2&maxAllowableOffset=0.03').then(function(d) { return (d.features || []).filter(function(f) { return f.geometry && f.properties.label; }); }); }); }
+// The storm day runs 12Z to 12Z (5am to 5am in Colorado)
+function sxBase() { return sxLayer(1).then(function(F) { if (F.length) return sxUtc(F[0].properties.expire) - 86400000; var n = new Date(); return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() - (n.getUTCHours() < 6 ? 1 : 0), 12); }); }
+function sxPoint(lat, lon) {
+  return sxMemo('P' + lat.toFixed(2) + ',' + lon.toFixed(2), 10, function() {
+    return Promise.all([sxBase(), sxJ(SX_SPC + 'identify?geometry=' + lon.toFixed(3) + ',' + lat.toFixed(3) + '&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=1&mapExtent=' + [lon - 0.1, lat - 0.1, lon + 0.1, lat + 0.1].map(function(v) { return v.toFixed(2); }).join(',') + '&imageDisplay=400,400,96&returnGeometry=false&f=json')]).then(function(r) {
+      if (r[1].error) throw new Error('spc');
+      var D = []; for (var i = 0; i < 8; i++) D.push({ t: r[0] + i * 86400000, lv: 0, sig: {} });
+      (r[1].results || []).forEach(function(h) {
+        var id = h.layerId, a = h.attributes, lab = a.label; if (!lab || lab === 'Null') return;
+        var n = id < 8 ? 0 : id < 16 ? 1 : id < 20 ? 2 : id - 18;
+        if (/^\d{12}$/.test(a.expire || '')) n = Math.round((sxUtc(a.expire) - 86400000 - r[0]) / 86400000);   // trust the date over the layer
+        var d = D[n]; if (!d) return;
+        if (SX_LV[lab]) { d.lv = Math.max(d.lv, SX_LV[lab]); return; }
+        var k = { 2: 'torn', 3: 'torn', 10: 'torn', 11: 'torn', 4: 'hail', 5: 'hail', 12: 'hail', 13: 'hail', 6: 'wind', 7: 'wind', 14: 'wind', 15: 'wind' }[id] || 'any';
+        if (/^CIG|SIG/i.test(lab)) { d.sig[k] = Math.max(d.sig[k] || 0, +lab.replace(/\D/g, '') || 1); return; }
+        var p = Math.round(parseFloat(lab) * 100); if (!p) return;
+        d[k] = Math.max(d[k] || 0, p);
+        if (id > 20) { d.far = true; d.lv = Math.max(d.lv, p >= 30 ? 3 : 2); }
+      });
+      return D;
+    });
+  });
+}
+function sxTop() { // highest risk anywhere in the country today
+  return sxLayer(1).then(function(F) { var b = null; F.forEach(function(f) { var l = SX_LV[f.properties.label] || 0; if (l >= 1 && (!b || l > b.l)) b = { l: l, f: f }; }); return b; });
+}
+function sxWords(n) {
+  if (n > 2) return Promise.resolve(null);
+  return sxMemo('W' + n, 15, function() { return sxJ('https://api.weather.gov/products/types/SWO/locations/DY' + (n + 1) + '/latest').then(function(d) {
+    var t = (d.productText || '').replace(/\r/g, ''), m = t.match(/\.\.\.\s*SUMMARY\s*\.\.\.\s*([\s\S]*?)\n\s*\n/i);
+    return m ? { say: m[1].replace(/\s*\n\s*/g, ' ').trim(), at: d.issuanceTime } : null;
+  }); });
+}
+function sxFuel(lat, lon) {
+  return sxMemo('F' + lat.toFixed(2) + ',' + lon.toFixed(2), 20, function() {
+    return sxJ('https://api.open-meteo.com/v1/forecast?latitude=' + lat.toFixed(3) + '&longitude=' + lon.toFixed(3) + '&hourly=cape,temperature_2m,dew_point_2m,wind_speed_10m,wind_direction_10m,wind_speed_500hPa,wind_direction_500hPa&forecast_hours=72&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto').then(function(d) {
+      var h = d.hourly, uv = function(s, a) { a *= Math.PI / 180; return [-s * Math.sin(a), -s * Math.cos(a)]; };
+      return h.time.map(function(t, i) {
+        var a = uv(h.wind_speed_10m[i], h.wind_direction_10m[i]), b = uv(h.wind_speed_500hPa[i], h.wind_direction_500hPa[i]), no = h.wind_speed_500hPa[i] == null;
+        return { t: Date.parse(t + 'Z'), cape: Math.round(h.cape[i] || 0), sh: no ? null : Math.round(Math.hypot(a[0] - b[0], a[1] - b[1])), dp: h.dew_point_2m[i], cb: Math.max(0, Math.round((h.temperature_2m[i] - h.dew_point_2m[i]) * 228 / 100) * 100) };
+      });
+    });
+  });
+}
+function sxAlerts() {
+  return sxMemo('A', 1, function() { return sxJ('https://api.weather.gov/alerts/active?status=actual&event=' + encodeURIComponent(Object.keys(SX_EV).join(',')), { Accept: 'application/geo+json' }).then(function(d) { return (d.features || []).filter(function(f) { var p = f.properties; return SX_EV[p.event] && !(Date.parse(p.ends || p.expires) < Date.now()); }); }); });
+}
+function sxHere(lat, lon) { return sxMemo('H' + lat.toFixed(2) + ',' + lon.toFixed(2), 1, function() { return sxJ('https://api.weather.gov/alerts/active?status=actual&point=' + lat.toFixed(4) + ',' + lon.toFixed(4), { Accept: 'application/geo+json' }).then(function(d) { return d.features || []; }); }); }
+function sxReps() { return sxMemo('R', 3, function() { return sxJ(RX_IEM + 'geojson/lsr.php?hours=24').then(function(d) { return (d.features || []).map(function(f) { return f.properties; }); }); }); }
+function sxRepKind(p) { for (var i = 0; i < SX_REP.length; i++) if (SX_REP[i][2].indexOf(p.type) >= 0) return SX_REP[i][0]; return ''; }
+function sxRepName(p) { var w = RX_WORD[p.typetext] || p.typetext.charAt(0) + p.typetext.slice(1).toLowerCase(), u = (p.unit || '').toLowerCase(); return w + (p.magnitude ? ', ' + p.magnitude + ' ' + (u === 'inch' ? 'in' : u === 'mile' ? 'mi' : u) : ''); }
 
-    // Drive estimate
-    let driveStr = '';
-    if (chaseUserLat != null) {
-      const km = haversineKm(chaseUserLat, chaseUserLon, lat, lon);
-      const mi = Math.round(km * 0.621);
-      const hrs = (km / 100).toFixed(1); // rough ~62mph avg
-      driveStr = `🚗 ~${mi} mi · est. ${hrs} hrs drive`;
-    }
+// ── Page ──
+function openStorms(tab) {
+  if (tab) sx.tab = tab;
+  var c = cities[active]; if (c && !(sx.city && sx.city.found)) sx.city = { name: c.name, latitude: c.latitude, longitude: c.longitude };
+  hxEl('storm-page').classList.add('open'); sxShell(); sxShow();
+  clearInterval(sx.tick); sx.tick = setInterval(function() { if (!document.hidden && sx.tab !== 'risk') sxShow(true); }, 120000);
+}
+function closeStorms() { hxEl('storm-page').classList.remove('open'); clearInterval(sx.tick); hxEl('sx-search').hidden = true; if (sx.city) sx.city.found = false; sxCard(''); }
+function sxShell() {
+  var list = cities.slice(), same = function(c) { return sx.city && hxKey(c) === hxKey(sx.city); };
+  if (sx.city && !list.some(same)) list.push(sx.city);
+  sx.list = list;
+  hxEl('sx-cities').innerHTML = list.map(function(c, i) { return '<button type="button" data-sc="' + i + '" class="' + (same(c) ? 'on' : '') + '" aria-pressed="' + !!same(c) + '">' + b2Esc(c.name) + '</button>'; }).join('') + '<button type="button" class="hx-find" data-sc="find" aria-label="Search any city"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5L20 20"/></svg></button>';
+  hxEl('sx-tabs').innerHTML = [['risk', 'Risk'], ['map', 'Map'], ['now', 'Right now']].map(function(t) { var on = t[0] === sx.tab; return '<button type="button" role="tab" data-st="' + t[0] + '" aria-selected="' + on + '" class="' + (on ? 'on' : '') + '">' + t[1] + '</button>'; }).join('');
+  hxEl('sx-body').hidden = sx.tab === 'map'; hxEl('sx-mapbox').hidden = sx.tab !== 'map';
+}
+function sxShow(quiet) {
+  var tok = ++sx.tok, el = hxEl('sx-body');
+  if (sx.tab === 'map') { sxMap(); return; }
+  if (!sx.city) { el.innerHTML = '<div class="sx-in"><p class="hx-wait">Search for a city to see its storm risk.</p></div>'; hxEl('sx-search').hidden = false; return; }
+  if (!quiet) { el.innerHTML = '<div class="sx-in"><div class="hx-wait"><div class="spin"></div>Checking for storms</div></div>'; el.scrollTop = 0; }
+  (sx.tab === 'risk' ? sxRisk : sxNow)(tok).catch(function() { if (tok === sx.tok && !quiet) el.innerHTML = '<div class="sx-in"><div class="hx-wait">The storm outlook didn’t load. Check your connection, or try again in a minute.<br><button class="b2-btn" type="button" onclick="sxShow()">Try again</button></div></div>'; });
+}
+function sxDayName(t, long) { var d = new Date(t), n = new Date(), k = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 86400000); return k === 0 ? (long ? 'today' : 'Today') : k === 1 && long ? 'tomorrow' : d.toLocaleDateString('en-US', { weekday: long ? 'long' : 'short' }); }
+function sxCap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function sxLvName(d) { return d.far && d.any ? d.any + '%' : d.lv >= 1 ? SX_NAME[d.lv] : d.lv ? 'Thunder' : 'None'; }
 
-    panel.innerHTML = `
-      <div class="chase-target">
-        <div class="chase-target-coords">${lat.toFixed(3)}°N, ${Math.abs(lon).toFixed(3)}°W</div>
-        <div class="chase-param-grid">
-          <div class="chase-param">
-            <div class="chase-param-val" style="color:${cape!=null?capeColor(cape):'var(--muted)'}">${cape!=null?Math.round(cape):'—'}</div>
-            <div class="chase-param-lbl">CAPE J/kg</div>
-          </div>
-          <div class="chase-param">
-            <div class="chase-param-val">${dpF!=null?Math.round(dpF)+'°':'—'}</div>
-            <div class="chase-param-lbl">Dewpoint °F</div>
-          </div>
-          <div class="chase-param">
-            <div class="chase-param-val">${lcl!=null?lcl.toLocaleString():'—'}</div>
-            <div class="chase-param-lbl">LCL m</div>
-          </div>
-          <div class="chase-param">
-            <div class="chase-param-val">${tempF!=null?Math.round(tempF)+'°':'—'}</div>
-            <div class="chase-param-lbl">Temp °F</div>
-          </div>
-          <div class="chase-param">
-            <div class="chase-param-val">${wind!=null?Math.round(wind):'—'}</div>
-            <div class="chase-param-lbl">Wind mph</div>
-          </div>
-          <div class="chase-param">
-            <div class="chase-param-val" style="font-size:0.72rem;color:var(--muted)">RAP<br>needed</div>
-            <div class="chase-param-lbl">SRH m²/s²</div>
-          </div>
-        </div>
-        ${driveStr ? `<div class="chase-drive">${driveStr}</div>` : ''}
-      </div>`;
-  } catch(e) {
-    panel.innerHTML = `<div class="chase-no-target">Failed to fetch target data: ${e.message}</div>`;
+// ── Risk tab ──
+function sxRisk(tok) {
+  var c = sx.city, us = sxUS(c.latitude, c.longitude);
+  return Promise.all([us ? sxPoint(c.latitude, c.longitude) : null, us ? sxTop().catch(function() { return null; }) : null]).then(function(r) {
+    if (tok !== sx.tok) return;
+    var D = r[0], h = '';
+    if (!D) h = '<h3 class="hx-big">No official storm outlook here</h3><p class="hx-sub">The Storm Prediction Center covers the lower 48 states. Storm fuel for ' + b2Esc(c.name) + ' is below.</p>';
+    else {
+      var w = D.filter(function(d) { return d.lv >= 1; }).sort(function(a, b) { return b.lv - a.lv || a.t - b.t; })[0], th = D.filter(function(d) { return d.lv > 0; })[0], top = r[1], nm = b2Esc(c.name);
+      sx.day = w ? D.indexOf(w) : th ? D.indexOf(th) : 0; sx.D = D;
+      h = '<h3 class="hx-big">' + (w ? (w.far ? w.any + '% chance of severe storms ' + sxDayName(w.t, 1) + ' near ' + nm : sxCap(SX_NAME[w.lv].toLowerCase()) + ' severe storm risk ' + sxDayName(w.t, 1) + ' in ' + nm) : th ? 'Thunderstorms possible ' + sxDayName(th.t, 1) + ' in ' + nm + ', but not severe' : 'No severe storms in the outlook for ' + nm) + '</h3>';
+      var sub = '';
+      if (top) { var n = sxNear(c, top.f.geometry), inn = D[0].lv >= top.l; sub = inn ? 'That’s the highest risk in the country today.' : 'The highest risk in the country today is ' + SX_NAME[top.l].toLowerCase() + ', ' + (n ? 'about ' + sxFar(c, n.lat, n.lon) : 'elsewhere') + ' of you.'; }
+      else if (top === null) sub = 'No severe storms are expected anywhere in the country today.';
+      h += '<p class="hx-sub">' + sub.replace(/ mi (\w+) of you/, ' miles $1 of ' + nm) + '</p>' + sxDaysSvg(D) + '<div id="sx-day"></div>';
+    }
+    hxEl('sx-body').innerHTML = '<div class="sx-in">' + h + '<h4 class="hx-h">Storm ingredients</h4><div id="sx-ing"><p class="hx-sub">Loading</p></div><p class="hx-note">' + (D ? 'Risk levels and odds come from NOAA’s Storm Prediction Center, updated up to 5 times a day. ' : '') + 'Fuel and wind are from Open-Meteo’s forecast models.</p></div>';
+    if (D) hxCols('sx-8', 8, function(i) { sx.day = i; sxDayPanel(D[i], i); }, sx.day);
+    sxFuel(c.latitude, c.longitude).then(function(F) { if (tok === sx.tok) sxIngr(F); }).catch(function() { if (tok === sx.tok) hxEl('sx-ing').innerHTML = '<p class="hx-sub">Fuel and wind didn’t load. The risk above is still current.</p>'; });
+  });
+}
+function sxDaysSvg(D) {
+  var w = 52, y0 = 128, s = hxHl(w, 172), i;
+  for (i = 1; i <= 5; i++) s += hxLine(0, y0 - i * 21, 416, y0 - i * 21, 'rgba(255,255,255,0.1)', 1);
+  s += hxLine(0, y0, 416, y0, 'rgba(255,255,255,0.35)', 1);
+  D.forEach(function(d, i) {
+    var x = i * w + w / 2, hh = d.lv >= 1 ? d.lv * 21 : d.lv ? 9 : 0, col = SX_COL[Math.floor(d.lv)];
+    if (hh) s += hxBox(x - 15, y0 - hh, 30, hh, col, 4);
+    if (d.lv >= 1) s += hxTx(x, y0 - hh - 6, d.far ? d.any + '%' : String(d.lv), { a: 'middle', s: 16, w: 700, c: '#fff' });
+    s += hxTx(x, y0 + 19, sxDayName(d.t), { a: 'middle', s: 14.5, w: 700, c: '#fff' }) + hxTx(x, y0 + 36, d.far ? 'chance' : sxLvName(d), { a: 'middle', s: 13, w: 600, c: d.lv ? '#fff' : '#a9adbd' });
+  });
+  return '<div style="margin-top:14px">' + hxSvg('sx-8', 172, s, 'Severe storm risk for the next 8 days, from 0 to 5') + '</div>';
+}
+// The Storm Prediction Center’s own match between odds and risk level
+function sxPc(k, v) { return k === 'torn' ? (v >= 30 ? 5 : v >= 15 ? 4 : v >= 10 ? 3 : v >= 5 ? 2 : 1) : (v >= 60 ? 5 : v >= 45 ? 4 : v >= 30 ? 3 : v >= 15 ? 2 : 1); }
+function sxOdds(l, v, min, sig) {
+  var col = SX_COL[sxPc(l === 'Tornado' ? 'torn' : l, v)];
+  return '<div class="sx-odds"><span>' + l + '</span><i><u style="width:' + (v ? Math.max(4, Math.min(100, v / 45 * 100)) : 0).toFixed(0) + '%;background:' + col + '"></u></i>' + (v ? '<b>' + v + '%</b>' : '<b class="lo">under ' + min + '%</b>') + (sig ? '<em>Any that form could be ' + (sig > 1 ? 'very ' : '') + 'strong.</em>' : '') + '</div>';
+}
+function sxDayPanel(d, i) {
+  var day = sxDayName(d.t, 1), h = '<h4 class="hx-h">' + sxCap(day) + (d.far ? '' : ': ' + (d.lv >= 1 ? 'level ' + d.lv + ' of 5, ' + SX_NAME[d.lv].toLowerCase() : d.lv ? 'ordinary thunderstorms' : 'no storms expected')) + '</h4>';
+  if (d.lv >= 1 && !d.far) h += '<p class="hx-sub">' + SX_MEAN[d.lv] + '</p>';
+  else if (!d.lv && i > 2) h = '<h4 class="hx-h">' + sxCap(day) + ': no risk area here</h4><p class="hx-sub">Forecasters only mark days 4 to 8 when the chance reaches 15%.</p>';
+  else if (d.lv && d.lv < 1) h += '<p class="hx-sub">Lightning and rain are possible, but severe wind or hail is unlikely.</p>';
+  if (i < 2 && (d.lv >= 1)) h += sxOdds('Tornado', d.torn, 2, d.sig.torn) + sxOdds('Wind', d.wind, 5, d.sig.wind) + sxOdds('Hail', d.hail, 5, d.sig.hail);
+  else if (d.any) h += sxOdds('Severe', d.any, 5, d.sig.any);
+  if (d.lv >= 1) h += '<p class="sx-by">Chance of one within 25 miles. Even 5% is well above a normal day.</p>';
+  h += '<div id="sx-words"></div><button class="b2-btn" type="button" data-sxmap="' + i + '">See ' + day + ' on the map</button>';
+  hxEl('sx-day').innerHTML = h;
+  sxWords(i).then(function(w) { var el = hxEl('sx-words'); if (!w || sx.day !== i || !el) return; el.innerHTML = '<h4 class="hx-h">The forecaster’s summary for the country</h4><p class="sx-say">' + b2Esc(w.say) + '</p><p class="sx-by">Storm Prediction Center, ' + sxWhen(w.at) + '</p>'; }).catch(function() {});
+}
+function sxFuelWord(v) { return v >= 3000 ? 'extreme' : v >= 2000 ? 'strong' : v >= 1000 ? 'moderate' : v >= 300 ? 'weak' : v > 0 ? 'very little' : 'none'; }
+function sxIngr(F) {
+  var n = F.length, off = 40, w = (416 - off) / n, mx = 2000, ms = 80, pk = F[0], s, i; if (!n) throw 0;
+  F.forEach(function(f) { mx = Math.max(mx, f.cape); ms = Math.max(ms, f.sh || 0); if (f.cape > pk.cape) pk = f; });
+  mx = Math.ceil(mx / 1000) * 1000; ms = Math.ceil(ms / 20) * 20;
+  var y = function(v) { return 118 - v / mx * 100; }, ys = function(v) { return 252 - v / ms * 86; };
+  s = '<rect class="hx-hl" x="0" y="0" width="' + Math.max(3, w).toFixed(2) + '" height="256" fill="#fff" fill-opacity="0.35"/>';
+  s += hxTx(0, 12, 'Storm fuel (CAPE)', { a: 'start', s: 15, w: 700, c: '#fff' }) + hxTx(0, 156, 'Wind change with height, mph', { a: 'start', s: 15, w: 700, c: '#fff' });
+  s += hxLine(off, 118, 416, 118, 'rgba(255,255,255,0.35)', 1) + hxLine(off, 252, 416, 252, 'rgba(255,255,255,0.35)', 1);
+  s += hxLine(off, y(1000), 416, y(1000), '#fbbf24', 1.5, ' stroke-dasharray="4 4"') + hxTx(off - 6, y(1000) + 5, '1,000', { a: 'end', s: 13, c: '#fbbf24' }) + hxTx(off - 6, 123, '0', { a: 'end', s: 13, c: '#c4c7d8' });
+  s += hxLine(off, ys(45), 416, ys(45), '#fbbf24', 1.5, ' stroke-dasharray="4 4"') + hxTx(off - 6, ys(45) + 5, '45', { a: 'end', s: 13, c: '#fbbf24' }) + hxTx(off - 6, 257, '0', { a: 'end', s: 13, c: '#c4c7d8' });
+  F.forEach(function(f, i) { if (f.cape > 0) s += hxBox(off + i * w, y(f.cape), Math.max(1, w - 0.8), f.cape / mx * 100, f.cape >= 1000 ? '#ffa366' : '#68a7fa', 1); });
+  var L = []; F.forEach(function(f, i) { if (f.sh != null) L.push([off + (i + 0.5) * w, ys(f.sh)]); }); if (L.length > 1) s += '<path d="' + hxPath(L) + '" fill="none" stroke="#9fe8d8" stroke-width="2.5" stroke-linejoin="round"/>';
+  F.forEach(function(f, i) { var h = new Date(f.t).getUTCHours(); if (h === 0 && i) s += hxLine(off + i * w, 20, off + i * w, 256, 'rgba(255,255,255,0.16)', 1); if (h === 12) s += hxTx(Math.min(396, off + (i + 0.5) * w), 276, b2DayOf(f.t) === b2DayOf(F[0].t) ? 'Today' : new Date(f.t).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }), { a: 'middle', s: 14, c: '#c4c7d8' }); });
+  var day = function(t) { return b2DayOf(t) === b2DayOf(F[0].t) ? 'today' : new Date(t).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' }); };
+  hxEl('sx-ing').innerHTML = '<p class="hx-sub">' + (pk.cape < 100 ? 'Almost no storm fuel for the next 3 days.' : 'Fuel peaks ' + day(pk.t) + ' around ' + b2Hr(pk.t) + ' at ' + pk.cape.toLocaleString('en-US') + ', which is ' + sxFuelWord(pk.cape) + '.') + ' The strongest storms need plenty of both at once. The dashes mark plenty.</p><div class="hx-read" id="sx-ir"></div>' + hxSvg('sx-ic', 280, s, 'Storm fuel and wind change for the next 3 days');
+  hxCols('sx-ic', n, function(i) { var f = F[i]; hxEl('sx-ir').innerHTML = '<strong>' + sxCap(day(f.t)).slice(0, day(f.t) === 'today' ? 5 : 3) + ' ' + b2Hr(f.t) + '</strong><span>Fuel ' + f.cape.toLocaleString('en-US') + ', ' + sxFuelWord(f.cape) + '</span>' + (f.sh == null ? '' : '<span>Wind change ' + f.sh + ' mph</span>') + '<span>Dew point ' + hxT(f.dp) + '</span><span>Cloud base ' + f.cb.toLocaleString('en-US') + ' ft</span>'; }, F.indexOf(pk), off);
+}
+
+// ── Right now tab ──
+function sxDetail(f, name) { var k = 'sx' + (sx.dn = (sx.dn || 0) + 1); _alertDetailMap[k] = { f: f, city: { name: name } }; openAlertDetail(k); }
+function sxFacts(f) {
+  var p = f.properties, q = p.parameters || {}, o = [], m = ((q.eventMotionDescription || [])[0] || '').match(/(\d+)DEG\D+(\d+)KT/), g = (q.maxWindGust || [])[0], hl = parseFloat((q.maxHailSize || [])[0]);
+  if (m && +m[2] > 0) o.push('Moving ' + ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'][Math.round((((+m[1]) + 180) % 360) / 45) % 8] + ' at ' + Math.round(m[2] * 1.151) + ' mph');
+  if (g && parseInt(g, 10) > 0 && !/flood/i.test(p.event)) o.push('gusts ' + g.toLowerCase());
+  if (hl > 0) o.push('hail ' + hl + ' in');
+  return o.length ? sxCap(o.join(', ')) : '';
+}
+function sxPin() { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>'; }
+function sxNow(tok) {
+  var c = sx.city, no = function() { return null; };
+  return Promise.all([sxAlerts().catch(no), sxHere(c.latitude, c.longitude).catch(no), sxReps().catch(no)]).then(function(r) {
+    if (tok !== sx.tok) return; if (!r[0] && !r[1] && !r[2]) throw 0;
+    sx.N = r; sxNowDraw();
+  });
+}
+function sxNowDraw() {
+  var c = sx.city, r = sx.N, A = r[0], H = r[1], R = r[2], h = '<div class="sx-in">', nm = b2Esc(c.name), cnt = { torn: 0, storm: 0, flood: 0, watch: 0 };
+  if (!H) h += '<h3 class="hx-big">Couldn’t check alerts for ' + nm + '</h3><p class="hx-sub">' + (sxUS(c.latitude, c.longitude) ? 'The Weather Service isn’t answering. Try again in a minute.' : 'Alerts here cover the US only.') + '</p>';
+  else if (!H.length) h += '<h3 class="hx-big">No alerts for ' + nm + '</h3>';
+  else h += '<h3 class="hx-big">' + (H.length === 1 ? '1 alert' : H.length + ' alerts') + ' for ' + nm + '</h3>' + H.map(function(f, i) { return '<button type="button" class="sx-at" data-sxh="' + i + '">' + b2Esc(f.properties.event) + '<span>Until ' + sxWhen(f.properties.ends || f.properties.expires) + '</span></button>'; }).join('');
+  h += '<h4 class="hx-h">Across the country</h4>';
+  if (!A) h += '<p class="hx-sub">The warning list didn’t load. It tries again every 2 minutes.</p>';
+  else {
+    sx.AL = A.map(function(f) { var n = sxNear(c, f.geometry), e = SX_EV[f.properties.event]; cnt[e[2]]++; return { f: f, n: n, e: e }; }).sort(function(a, b) { return (a.e[2] === 'watch') - (b.e[2] === 'watch') || (a.n ? a.n.m : 9e9) - (b.n ? b.n.m : 9e9); });
+    h += '<div class="sx-cnt" id="sx-ac">' + [['torn', 'Tornado<br>warnings'], ['storm', 'Storm<br>warnings'], ['flood', 'Flash flood<br>warnings'], ['watch', 'Storm<br>watches']].map(function(k) { return '<button type="button" data-v="' + k[0] + '" aria-pressed="' + (sx.af === k[0]) + '" class="' + (cnt[k[0]] ? '' : 'z') + '"><b>' + cnt[k[0]] + '</b>' + k[1] + '</button>'; }).join('') + '</div>';
+    var S = sx.AL.map(function(a, i) { a.i = i; return a; }).filter(function(a) { return !sx.af || a.e[2] === sx.af; }), cap = sx.all ? S.length : 6;
+    h += !S.length ? '<p class="hx-sub">' + (A.length ? 'None right now.' : 'No storm warnings or watches anywhere in the US right now.') + '</p>' : '<p class="sx-by">Closest to ' + nm + ' first. Tap a number to show only that kind.</p>' + S.slice(0, cap).map(function(a) {
+      var p = a.f.properties, ar = (p.areaDesc || '').split(';').map(function(x) { return x.trim(); }), x = sxFacts(a.f);
+      return '<div class="sx-row"><button type="button" data-sxa="' + a.i + '"><strong><i style="background:' + a.e[0] + '"></i>' + b2Esc(p.event) + '</strong><span>' + b2Esc(ar.slice(0, 2).join('; ')) + (ar.length > 2 ? ' and ' + (ar.length - 2) + ' more' : '') + '</span><span>Until ' + sxWhen(p.ends || p.expires) + (a.n ? ', ' + sxFar(c, a.n.lat, a.n.lon) : '') + '</span>' + (x ? '<span>' + b2Esc(x) + '</span>' : '') + '</button>' + (a.n ? '<button type="button" class="p" data-sxp="' + a.n.lat + ',' + a.n.lon + '" aria-label="Show on the map">' + sxPin() + '</button>' : '') + '</div>';
+    }).join('') + (S.length > cap ? '<button class="b2-btn" type="button" id="sx-all">Show all ' + S.length + '</button>' : '');
   }
+  h += '<h4 class="hx-h">Storm reports, last 24 hours</h4>';
+  if (!R) h += '<p class="hx-sub">Reports didn’t load. They try again every 2 minutes.</p>';
+  else {
+    var K = { torn: [], hail: [], wind: [], flood: [] }; R.forEach(function(p) { var k = sxRepKind(p); if (k) K[k].push(p); });
+    if (!sx.rt) { sx.rt = true; sx.rf = K.torn.length ? 'torn' : K.hail.length > K.wind.length ? 'hail' : 'wind'; }
+    h += '<div class="sx-cnt" id="sx-rc">' + SX_REP.map(function(k) { return '<button type="button" data-v="' + k[0] + '" aria-pressed="' + (sx.rf === k[0]) + '" class="' + (K[k[0]].length ? '' : 'z') + '"><b>' + K[k[0]].length + '</b>' + k[1] + '</button>'; }).join('') + '</div>';
+    var Q = K[sx.rf].map(function(p) { return { p: p, m: sxMiles(c, p.lat, p.lon) }; }).sort(function(a, b) { return a.m - b.m; });
+    h += !Q.length ? '<p class="hx-sub">None reported.</p>' : Q.slice(0, 8).map(function(q) { var p = q.p; return '<div class="sx-row"><button type="button" data-sxp="' + p.lat + ',' + p.lon + '"><strong>' + b2Esc(sxRepName(p)) + '</strong><span>' + b2Esc(p.city) + ', ' + b2Esc(p.st) + ', ' + sxFar(c, p.lat, p.lon) + ', ' + sxWhen(p.valid) + '</span>' + (p.remark ? '<span>' + b2Esc(p.remark) + '</span>' : '') + '</button><button type="button" class="p" data-sxp="' + p.lat + ',' + p.lon + '" data-rep="1" aria-label="Show on the map">' + sxPin() + '</button></div>'; }).join('') + (Q.length > 8 ? '<p class="sx-by">The 8 closest of ' + Q.length + '. The map shows them all.</p>' : '');
+  }
+  hxEl('sx-body').innerHTML = h + '<p class="hx-note">Warnings: National Weather Service. Reports: local weather offices, collected by Iowa State. This page refreshes every 2 minutes while it’s open. Don’t rely on it alone in dangerous weather.</p></div>';
 }
 
-function locateUser() {
-  if (!navigator.geolocation) return;
-  navigator.geolocation.getCurrentPosition(pos => {
-    chaseUserLat = pos.coords.latitude;
-    chaseUserLon = pos.coords.longitude;
-    if (chaseUserMarker) chaseMap.removeLayer(chaseUserMarker);
-    chaseUserMarker = L.circleMarker([chaseUserLat, chaseUserLon], {
-      radius: 8, color:'#4ade80', fillColor:'#4ade80', fillOpacity:0.9, weight:2
-    }).addTo(chaseMap).bindTooltip('You are here', { permanent: false });
-    chaseMap.setView([chaseUserLat, chaseUserLon], 6);
-  }, () => {});
+// ── Map tab ──
+function sxMap() {
+  b2Leaflet().then(function() {
+    if (sx.tab !== 'map') return;
+    if (!sx.map) {
+      var m = sx.map = L.map('sx-map', { zoomControl: false, attributionControl: false, minZoom: 3, maxZoom: 11, zoomSnap: 0.5 }).setView([38, -97], 4);
+      [['sxp', 355], ['sxr', 360], ['sxl', 450], ['sxv', 460]].forEach(function(p) { m.createPane(p[0]); m.getPane(p[0]).style.zIndex = p[1]; if (p[0] !== 'sxv') m.getPane(p[0]).style.pointerEvents = 'none'; });
+      b2Base(m, 'sxl');
+      ['areas', 'pins', 'polys', 'dots'].forEach(function(k) { sx[k] = L.layerGroup().addTo(m); });
+      m.on('click', function(e) { sxTap(e.latlng); });
+      m.on('moveend', function() { clearTimeout(sx.mv); sx.mv = setTimeout(sxRadar, 350); });
+    }
+    sx.map.invalidateSize();
+    var c = sx.city, k = c ? hxKey(c) : '';
+    if (sx.go) { sx.map.setView(sx.go, 8, { animate: false }); sx.go = null; sx.at = k; }
+    else if (sx.at !== k) { sx.at = k; if (c && !sxUS(c.latitude, c.longitude)) sx.map.setView([c.latitude, c.longitude], 5, { animate: false }); else sx.map.setView(c ? [(c.latitude * 2 + 38) / 3, (c.longitude * 2 - 97) / 3] : [38, -97], 4, { animate: false }); }
+    sxPins(); sxDraw(); sxWarn(); sxDots(); sxRadar();
+  }).catch(function() { hxEl('sx-mkey').innerHTML = '<p>The map didn’t load. Check your connection.</p><button class="b2-btn" type="button" onclick="sxShow()">Try again</button>'; });
+}
+function sxPins() {
+  sx.pins.clearLayers();
+  sx.list.forEach(function(c, i) { var on = sx.city && hxKey(c) === hxKey(sx.city), left = sx.list.slice(0, i).some(function(o) { return Math.abs(o.latitude - c.latitude) < 2 && Math.abs(o.longitude - c.longitude) < 4; }); L.circleMarker([c.latitude, c.longitude], { radius: on ? 7 : 5, color: '#000', weight: 2, fillColor: on ? '#fff' : '#68a7fa', fillOpacity: 1, pane: 'sxv', interactive: false }).addTo(sx.pins).bindTooltip(b2Esc(c.name), { permanent: true, direction: left ? 'left' : 'right', offset: [left ? -8 : 8, 0], className: 'rx-city' }); });
+}
+function sxDraw() {
+  var n = sx.day, lay = SX_LAY[n]; if (!lay[sx.kind]) sx.kind = lay.cat ? 'cat' : 'any';
+  var id = lay[sx.kind], tok = sx.dt = (sx.dt || 0) + 1;
+  sxBase().then(function(b) {
+    if (tok !== sx.dt) return;
+    hxEl('sx-mdays').innerHTML = SX_LAY.map(function(l, i) { return '<button type="button" data-d="' + i + '" class="' + (i === n ? 'on' : '') + '">' + sxDayName(b + i * 86400000) + '</button>'; }).join('');
+    var on = hxEl('sx-mdays').querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    return sxLayer(id).then(function(F) {
+      if (tok !== sx.dt) return;
+      sx.areas.clearLayers();
+      var K = [], big = null;
+      F.slice().sort(function(a, b) { return a.properties.dn - b.properties.dn; }).forEach(function(f) {
+        var l = f.properties.label, cat = SX_LV[l], v = Math.round(parseFloat(l) * 100), lv = cat != null ? cat : v ? sxPc(sx.kind, v) : 0; if (!lv) return;
+        var col = SX_COL[Math.floor(lv)];
+        L.geoJSON(f, { pane: 'sxp', interactive: false, style: { color: col, weight: 2, fillColor: col, fillOpacity: lv < 1 ? 0.14 : 0.38 } }).addTo(sx.areas);
+        K.push([col, cat != null ? (lv < 1 ? 'Thunder' : SX_NAME[lv]) : v + '%']); big = { lv: lv, v: v, cat: cat };
+      });
+      var d = sxDayName(b + n * 86400000, 1), what = { torn: 'tornado', wind: 'damaging wind', hail: 'large hail', any: 'severe storm' }[sx.kind];
+      var kinds = lay.torn ? [['cat', 'Overall'], ['torn', 'Tornado'], ['wind', 'Wind'], ['hail', 'Hail']] : null;
+      hxEl('sx-mkey').innerHTML = (kinds ? hxSegs('sx-kind', kinds, sx.kind) : '') + '<p>' + (!big ? (sx.kind === 'cat' ? 'No storms expected ' + d : n > 2 ? 'No risk area marked for ' + d : 'No ' + what + ' risk ' + d) : sx.kind === 'cat' ? (big.lv < 1 ? 'Thunderstorms ' + d + ', none severe' : 'Highest risk ' + d + ': ' + SX_NAME[big.lv].toLowerCase() + ', level ' + big.lv + ' of 5') : 'Chance of ' + (sx.kind === 'torn' || sx.kind === 'any' ? 'a ' : '') + what + ' within 25 miles ' + d) + '</p>' + (K.length ? '<div class="rx-sw">' + K.map(function(k) { return '<span><i style="background:' + k[0] + '"></i>' + k[1] + '</span>'; }).join('') + '</div>' : '') + '<p class="rx-src">Tap the map for the risk and warnings at any spot. Areas: NOAA Storm Prediction Center. Map: Esri.</p>';
+    });
+  }).catch(function() { if (tok === sx.dt) { sx.areas.clearLayers(); hxEl('sx-mkey').innerHTML = '<p>The risk areas didn’t load.</p><button class="b2-btn" type="button" onclick="sxDraw()">Try again</button>'; } });
+}
+function sxWarn() {
+  var tok = sx.wt = (sx.wt || 0) + 1; if (!sx.on.warn) { sx.polys.clearLayers(); return; }
+  var add = function(f, ev, dash) { var e = SX_EV[ev]; if (f.geometry && e) L.geoJSON(f, { pane: 'sxv', interactive: false, style: { color: e[0], weight: dash ? 2 : 3, dashArray: dash ? '6 5' : null, fillColor: e[0], fillOpacity: dash ? 0.08 : 0.15 } }).addTo(sx.polys); };
+  // Watches cover whole counties, so their shapes come from the map server
+  Promise.all([sxAlerts().catch(function() { return []; }), sxMemo('WW', 3, function() { return sxJ(SX_WWA + '?where=' + encodeURIComponent("prod_type IN ('Tornado Watch','Severe Thunderstorm Watch')") + '&outFields=prod_type&f=geojson&geometryPrecision=2&maxAllowableOffset=0.03').then(function(d) { return d.features || []; }); }).catch(function() { return []; })]).then(function(r) {
+    if (tok !== sx.wt) return; sx.polys.clearLayers();
+    r[1].forEach(function(f) { add(f, f.properties.prod_type, true); });
+    r[0].slice().sort(function(a, b) { return SX_EV[b.properties.event][1] - SX_EV[a.properties.event][1]; }).forEach(function(f) { if (!/Watch/.test(f.properties.event)) add(f, f.properties.event); });
+  });
+}
+function sxDots() {
+  var tok = sx.pt = (sx.pt || 0) + 1; sx.dots.clearLayers(); if (!sx.on.rep) return;
+  sxReps().then(function(R) { if (tok !== sx.pt) return; R.forEach(function(p) { if (!sxRepKind(p)) return; L.circleMarker([p.lat, p.lon], { radius: 7, color: '#000', weight: 1.5, fillColor: RX_RCOL[p.type] || (sxRepKind(p) === 'torn' ? '#ff2d2d' : '#c4b5fd'), fillOpacity: 1, pane: 'sxv', bubblingMouseEvents: false }).on('click', function() { sxCard('<strong>' + b2Esc(sxRepName(p)) + '</strong>' + b2Esc(p.city) + ', ' + b2Esc(p.st) + ', ' + sxWhen(p.valid) + (p.remark ? '<br>' + b2Esc(p.remark) : '')); }).addTo(sx.dots); }); })
+    .catch(function() { if (tok === sx.pt) sxCard('<strong>Storm reports didn’t load</strong>Try the Reports button again in a minute.'); });
+}
+function sxRadar() {
+  if (!sx.map || sx.tab !== 'map') return;
+  if (!sx.on.radar) { if (sx.rl) { sx.map.removeLayer(sx.rl); sx.rl = null; } return; }
+  var b = sx.map.getBounds().pad(0.12), a = L.CRS.EPSG3857.project(b.getSouthWest()), z = L.CRS.EPSG3857.project(b.getNorthEast()), s = sx.map.getSize(), old = sx.rl;
+  sx.rl = L.imageOverlay(rxWms(RX_NOAA + 'conus/conus_bref_qcd/ows', 'conus_bref_qcd') + '&width=' + Math.round(s.x * 1.24) + '&height=' + Math.round(s.y * 1.24) + '&bbox=' + [a.x, a.y, z.x, z.y].map(Math.round).join(',') + '&time=' + rxIso(Math.floor((Date.now() - 180000) / 120000) * 120000), b, { opacity: 0.8, pane: 'sxr' });
+  var drop = function() { if (old) { sx.map.removeLayer(old); old = null; } };
+  sx.rl.on('load', drop); sx.rl.on('error', function() { drop(); sxCard('<strong>Radar didn’t load</strong>The Radar tab may still have it.'); }); sx.rl.addTo(sx.map);
+}
+function sxCard(h) { var c = hxEl('sx-card'); c.hidden = !h; c.innerHTML = h ? h + '<button type="button" class="b2-ib x" aria-label="Close" onclick="sxUntap()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : ''; if (!h && sx.spot) { sx.map.removeLayer(sx.spot); sx.spot = null; } }
+function sxUntap() { sx.sk = (sx.sk || 0) + 1; sxCard(''); }
+function sxTap(ll) {
+  ll = L.latLng(ll).wrap(); var k, lat = ll.lat, lon = ll.lng, c = sx.city, no = function() { return null; }, n = sx.day;
+  sxCard(''); k = sx.sk = (sx.sk || 0) + 1;
+  sx.spot = L.circleMarker(ll, { radius: 9, color: '#fff', weight: 3, fill: false, pane: 'sxv', interactive: false }).addTo(sx.map); sxCard('<strong>Checking this spot</strong>');
+  Promise.all([sxUS(lat, lon) ? sxPoint(lat, lon).catch(no) : null, sxFuel(lat, lon).catch(no), sxHere(lat, lon).catch(no)]).then(function(r) {
+    if (k !== sx.sk) return;
+    var d = r[0] && r[0][n], F = r[1], A = r[2] || [], h = '', pk = null, m = c ? sxMiles(c, lat, lon) : 0;
+    if (d) { var dn = sxDayName(d.t, 1); h = '<strong>' + (d.lv >= 1 ? (d.far ? d.any + '% severe chance ' : SX_NAME[d.lv] + ' risk ') + dn : d.lv ? 'Thunderstorms ' + dn + ', not severe' : 'No severe risk ' + dn) + '</strong>'; if (n < 2 && d.lv >= 1) h += 'Tornado ' + (d.torn || 'under 2') + '%, wind ' + (d.wind || 'under 5') + '%, hail ' + (d.hail || 'under 5') + '%<br>'; }
+    else h = '<strong>' + (sxUS(lat, lon) ? 'The risk here didn’t load' : 'Outside the outlook area') + '</strong>';
+    if (F && n < 3) { var t0 = d ? d.t : 0; F.forEach(function(f) { if (d && Math.floor((f.t - F[0].t) / 86400000 + 0.001) > 2) return; if (d) { var lt = new Date(t0), x = new Date(f.t); if (lt.getDate() !== x.getUTCDate()) return; } if (!pk || f.cape > pk.cape) pk = f; }); if (pk) h += 'Peak fuel ' + pk.cape.toLocaleString('en-US') + ' (' + sxFuelWord(pk.cape) + ') at ' + b2Hr(pk.t) + (pk.sh == null ? '' : ', wind change ' + pk.sh + ' mph') + '<br>Dew point ' + hxT(pk.dp) + ', cloud base ' + pk.cb.toLocaleString('en-US') + ' ft'; }
+    if (c && m > 8) { var hr = m * 1.25 / 58; h += '<br>' + sxCap(sxFar(c, lat, lon).replace(' mi ', ' miles ')) + ' of ' + b2Esc(c.name) + (m < 1200 ? ', roughly ' + (hr < 1 ? Math.round(hr * 12) * 5 + ' min' : (Math.round(hr * 2) / 2) + ' hours') + ' by road' : ''); }
+    sx.TA = A; A.slice(0, 3).forEach(function(f, i) { h += '<button type="button" class="sx-at" data-sxt="' + i + '">' + b2Esc(f.properties.event) + '</button>'; }); if (A.length > 3) h += '<br>And ' + (A.length - 3) + ' more alerts';
+    sxCard(h); sx.spot = sx.spot || null;
+  });
 }
 
-function downloadCSV(rows, filename) {
-  const csv = rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
-  const a = document.createElement('a');
-  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
-  a.download = filename;
-  a.click();
+// ── Wiring ──
+hxEl('sx-close').onclick = closeStorms;
+hxEl('sx-tabs').addEventListener('click', function(e) { var t = e.target.closest('[data-st]'); if (!t) return; sx.tab = t.getAttribute('data-st'); sxShell(); sxShow(); });
+hxEl('sx-cities').addEventListener('click', function(e) {
+  var t = e.target.closest('[data-sc]'); if (!t) return; var v = t.getAttribute('data-sc'), s = hxEl('sx-search');
+  if (v === 'find') { s.hidden = !s.hidden; if (!s.hidden) { hxEl('sx-in').value = ''; hxEl('sx-found').innerHTML = ''; hxEl('sx-in').focus(); } return; }
+  var c = sx.list[+v]; s.hidden = true; sx.city = { name: c.name, latitude: c.latitude, longitude: c.longitude, found: true }; sxUntap(); sxShell(); sxShow();
+});
+function sxFind() {
+  var q = hxEl('sx-in').value.trim(), r = hxEl('sx-found'); if (!q) return; r.innerHTML = '<div class="hcr-item">Searching</div>';
+  geocode(q).then(function(g) { sx.geo = g; r.innerHTML = g.length ? g.map(function(c, i) { return '<div class="hcr-item" role="button" tabindex="0" data-sg="' + i + '"><div class="hcr-name">' + b2Esc(c.name) + '</div><div class="hcr-sub">' + b2Esc([c.admin1, c.country].filter(Boolean).join(', ')) + '</div></div>'; }).join('') : '<div class="hcr-item">No city found. Check the spelling.</div>'; }).catch(function() { r.innerHTML = '<div class="hcr-item">Search failed. Check your connection.</div>'; });
 }
+hxEl('sx-go').onclick = sxFind;
+hxEl('sx-in').addEventListener('keydown', function(e) { if (e.key === 'Enter') sxFind(); });
+hxEl('sx-found').addEventListener('click', function(e) { var t = e.target.closest('[data-sg]'); if (!t) return; var c = sx.geo[+t.getAttribute('data-sg')]; sx.city = { name: c.name, latitude: c.latitude, longitude: c.longitude, found: true }; hxEl('sx-search').hidden = true; sxUntap(); sxShell(); sxShow(); });
+function sxToMap(ll) { sx.go = ll; sx.tab = 'map'; sxShell(); sxShow(); }
+hxEl('sx-body').addEventListener('click', function(e) {
+  var t = e.target.closest('button'); if (!t) return; var g = function(a) { return t.getAttribute(a); };
+  if (g('data-sxmap') != null) { sx.day = +g('data-sxmap'); sx.kind = 'cat'; sx.tab = 'map'; sxShell(); sxShow(); }
+  else if (g('data-sxh') != null) sxDetail(sx.N[1][+g('data-sxh')], sx.city.name);
+  else if (g('data-sxa') != null) { var f = sx.AL[+g('data-sxa')].f; sxDetail(f, (f.properties.areaDesc || '').split(';')[0]); }
+  else if (g('data-sxp')) { if (t.closest('.sx-row').querySelectorAll('[data-sxp]').length > 1) { sx.on.rep = true; sxTogs(); } sxToMap(g('data-sxp').split(',').map(Number)); }
+  else if (t.id === 'sx-all') { sx.all = true; sxNowDraw(); }
+  else if (t.parentNode.id === 'sx-ac') { sx.af = sx.af === g('data-v') ? '' : g('data-v'); sx.all = false; sxKeep(); }
+  else if (t.parentNode.id === 'sx-rc') { sx.rf = g('data-v'); sxKeep(); }
+});
+function sxKeep() { var b = hxEl('sx-body'), y = b.scrollTop; sxNowDraw(); b.scrollTop = y; }
+hxEl('sx-mdays').addEventListener('click', function(e) { var t = e.target.closest('[data-d]'); if (t) { sx.day = +t.getAttribute('data-d'); sxUntap(); sxDraw(); } });
+hxEl('sx-mkey').addEventListener('click', function(e) { var t = e.target.closest('#sx-kind [data-v]'); if (t) { sx.kind = t.getAttribute('data-v'); sxDraw(); } });
+hxEl('sx-card').addEventListener('click', function(e) { var t = e.target.closest('[data-sxt]'); if (t) sxDetail(sx.TA[+t.getAttribute('data-sxt')], 'This spot'); });
+function sxTogs() { document.querySelectorAll('[data-sxl]').forEach(function(b) { b.setAttribute('aria-pressed', sx.on[b.getAttribute('data-sxl')]); }); }
+document.querySelectorAll('[data-sxl]').forEach(function(b) { b.onclick = function() { var k = b.getAttribute('data-sxl'); sx.on[k] = !sx.on[k]; sxTogs(); if (sx.map) ({ radar: sxRadar, warn: sxWarn, rep: sxDots })[k](); }; });
+hxEl('sx-me').onclick = function() {
+  if (!navigator.geolocation) { sxCard('<strong>This device can’t share its location</strong>'); return; }
+  navigator.geolocation.getCurrentPosition(function(p) { var ll = [p.coords.latitude, p.coords.longitude]; sx.map.setView(ll, 7); sxTap(ll); }, function() { sxCard('<strong>Location is off</strong>Allow location for this site in your browser settings.'); }, { timeout: 10000 });
+};
 
 // ─────────────────── TRIP PLANNER ───────────────────
 let _tripFrom = null, _tripTo = null;
