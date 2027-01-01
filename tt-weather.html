@@ -2337,6 +2337,60 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 .hx-more { color: #fbbf24; }
 #history-overlay :focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 #history-overlay .hcr-item { font-size: 16px; padding: 10px 4px; cursor: pointer; }
+
+/* ═══════════ RADAR 2027 ═══════════ */
+#radar-overlay { position: fixed; inset: 0; z-index: 210; background: #0b0e14; color: #fff; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s, visibility 0s 0.2s; font-size: 15px; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+#radar-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.2s; }
+#alert-detail-overlay { z-index: 230; }
+#rx-map { position: absolute; inset: 0; background: #15181f; z-index: 0; }
+#rx-map .leaflet-control-container { display: none; }
+.b2-dark { filter: brightness(0.95) contrast(1.2); }
+#rx-map .rx-img { image-rendering: auto; transition: opacity 0.12s linear; }
+.rx-top, .rx-bottom { position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none; }
+.rx-top > *, .rx-bottom > * { pointer-events: auto; }
+.rx-top { top: 0; padding: env(safe-area-inset-top, 0px) 0 0; background: linear-gradient(180deg, rgba(8,11,18,0.94) 0%, rgba(8,11,18,0.86) 62%, rgba(8,11,18,0) 100%); padding-bottom: 18px; }
+#radar-overlay header { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; margin: 0; padding: 6px 6px 0 16px; border: 0; }
+#radar-overlay h2 { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 700; font-family: var(--sans); }
+#radar-overlay header p { margin: 0; font-size: 15px; line-height: 1.3; color: rgba(255,255,255,0.8); }
+.rx-modes { display: flex; gap: 0; margin: 8px 16px 0; overflow-x: auto; scrollbar-width: none; }
+.rx-modes::-webkit-scrollbar { display: none; }
+.rx-modes button { flex: 1 0 auto; height: 44px; border: 0; border-bottom: 3px solid rgba(255,255,255,0.2); background: none; color: rgba(255,255,255,0.75); font-family: var(--sans); font-size: 15.5px; font-weight: 600; padding: 0 10px 0 0; text-align: left; cursor: pointer; white-space: nowrap; }
+.rx-modes button.on { color: #fff; border-bottom-color: #68a7fa; }
+.rx-tools { display: flex; align-items: center; gap: 8px; margin: 10px 16px 0; }
+.rx-tools > span { flex: 1; }
+.rx-zoom { display: flex; border: 1px solid rgba(255,255,255,0.28); border-radius: 9px; overflow: hidden; background: rgba(10,14,22,0.85); }
+.rx-zoom button, .rx-tog, #rx-now { height: 40px; border: 0; background: none; color: #fff; font-family: var(--sans); font-size: 14.5px; font-weight: 600; padding: 0 12px; cursor: pointer; }
+.rx-zoom button + button { border-left: 1px solid rgba(255,255,255,0.2); }
+.rx-tog { border: 1px solid rgba(255,255,255,0.28); border-radius: 9px; background: rgba(10,14,22,0.85); color: rgba(255,255,255,0.75); }
+.rx-tog[aria-pressed="true"] { background: #fff; border-color: #fff; color: #0b0e14; }
+.rx-bottom { bottom: 0; padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px)); }
+.rx-panel, #rx-card { background: rgba(10,13,20,0.94); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 12px 14px; max-width: 560px; margin: 0 auto; }
+#rx-card { margin-bottom: 8px; position: relative; font-size: 15px; line-height: 1.4; }
+#rx-card strong { display: block; font-size: 19px; line-height: 1.25; padding-right: 36px; }
+#rx-card .x { position: absolute; right: 2px; top: 2px; }
+#rx-card .al { display: block; width: 100%; min-height: 44px; margin-top: 8px; padding: 6px 12px; border: 1px solid #fbbf24; border-radius: 8px; background: none; color: #ffd873; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.rx-time { display: flex; align-items: center; gap: 12px; }
+.rx-time > div { flex: 1; min-width: 0; }
+#rx-play { width: 48px; height: 48px; border: 0; border-radius: 50%; background: #68a7fa; color: #061020; display: grid; place-items: center; cursor: pointer; padding: 0; flex: none; }
+#rx-clock { display: block; font-size: 24px; line-height: 1.1; font-weight: 700; }
+#rx-ago { font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.78); }
+#rx-ago.fc { color: #fbbf24; }
+#rx-now { border: 1px solid rgba(255,255,255,0.28); border-radius: 9px; }
+#rx-line { display: block; width: 100%; height: auto; margin-top: 8px; touch-action: none; cursor: pointer; font-family: var(--sans); }
+#rx-key { margin-top: 8px; }
+.rx-ramp { height: 9px; border-radius: 5px; }
+.rx-lab { display: flex; justify-content: space-between; margin-top: 3px; font-size: 14px; color: rgba(255,255,255,0.8); }
+.rx-sw { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14.5px; color: rgba(255,255,255,0.88); }
+.rx-sw i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+.rx-src { margin: 8px 0 0; font-size: 12.5px; line-height: 1.35; color: rgba(255,255,255,0.62); }
+.rx-src.bad { font-size: 15px; color: #ffd873; }
+.rx-src button { border: 0; background: none; color: #fff; font: inherit; text-decoration: underline; padding: 6px 4px; cursor: pointer; }
+.rx-city { background: none !important; border: 0 !important; box-shadow: none !important; color: #fff !important; font: 700 15px var(--sans); text-shadow: 0 0 4px #000, 0 0 4px #000, 0 1px 2px #000; padding: 0 0 0 2px !important; }
+.rx-city::before { display: none !important; }
+#radar-overlay :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (min-width: 760px) { .rx-bottom { left: auto; width: 440px; } .rx-modes { max-width: 620px; } }
+@media (max-height: 560px) { .rx-src { display: none; } .rx-bottom { left: auto; width: 400px; } .rx-tools { max-width: 420px; } }
+#aqi-map, #smoke-map, #rx-map { background: #15181f !important; }
 </style>
 
 <!-- PWA -->
@@ -2692,53 +2746,24 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
   </div>
 </div>
 
-<!-- More Radar Modal -->
-<div class="overlay" id="radar-overlay">
-  <div class="modal modal-xl" style="display:flex;flex-direction:column;max-height:94vh;padding-bottom:0.75rem">
-    <div class="modal-head" style="flex-shrink:0;padding-bottom:0.5rem;border-bottom:1px solid var(--card-border);margin-bottom:0">
-      <div>
-        <h3>📡 Radar</h3>
-        <div id="radar-time-label" style="font-size:0.62rem;color:var(--muted);margin-top:0.1rem">Loading…</div>
+<!-- Radar -->
+<div id="radar-overlay" role="dialog" aria-label="Radar">
+  <div id="rx-map"></div>
+  <div class="rx-top">
+    <header><div><h2>Radar</h2><p id="rx-sub"></p></div><button class="b2-ib" id="radar-close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="rx-modes" id="rx-modes" role="tablist"></div>
+    <div class="rx-tools"><div class="rx-zoom" id="rx-zoom"><button type="button" data-z="8">City</button><button type="button" data-z="6">Region</button><button type="button" data-z="us">US</button></div>
+      <span></span><button type="button" class="rx-tog" id="rx-warn" aria-pressed="true">Warnings</button><button type="button" class="rx-tog" id="rx-rep" aria-pressed="false">Reports</button></div>
+  </div>
+  <div class="rx-bottom">
+    <div id="rx-card" hidden></div>
+    <div class="rx-panel">
+      <div id="rx-timebox" hidden>
+        <div class="rx-time"><button type="button" id="rx-play" aria-label="Play"></button><div><strong id="rx-clock"></strong><span id="rx-ago"></span></div><button type="button" id="rx-now">Now</button></div>
+        <svg id="rx-line" viewBox="0 0 416 46" role="slider" tabindex="0" aria-label="Radar time"></svg>
       </div>
-      <button class="modal-close" id="radar-close">✕</button>
-    </div>
-    <!-- Tab switcher -->
-    <div style="display:flex;gap:0.4rem;padding:0.45rem 0 0.3rem;flex-shrink:0;border-bottom:1px solid var(--card-border);margin-bottom:0.45rem">
-      <button class="radar-layer-btn on" id="radar-tab-rv" onclick="switchRadarTab('rv')">📡 NEXRAD</button>
-      <button class="radar-layer-btn" id="radar-tab-windy" onclick="switchRadarTab('windy')">🌀 Windy</button>
-    </div>
-    <!-- NEXRAD panel -->
-    <div id="radar-panel-rv" style="display:flex;flex-direction:column;flex:1;min-height:0">
-      <div style="display:flex;gap:0.4rem;flex-wrap:wrap;padding-bottom:0.45rem;flex-shrink:0">
-        <button class="radar-layer-btn on" id="rl-radar">🟢 Reflectivity</button>
-        <button class="radar-layer-btn" id="rl-velocity">🔴 Velocity</button>
-        <button class="radar-layer-btn" id="rl-composite">🔵 Composite</button>
-        <button class="radar-layer-btn on" id="rl-alerts">⚠️ Alerts</button>
-        <button class="radar-layer-btn on" id="rl-cities">📍 Cities</button>
-        <button class="radar-layer-btn on" id="rl-reports">📋 Reports</button>
-        <button class="radar-layer-btn" id="rl-hd" title="NOAA Ridge2 HD overlay — live single frame, no animation">🔬 HD</button>
-      </div>
-      <div id="radar-map" style="flex:1;min-height:280px;border-radius:0.75rem;overflow:hidden;border:1px solid var(--card-border)"></div>
-      <div style="flex-shrink:0;padding-top:0.55rem">
-        <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.35rem">
-          <button class="radar-ctrl-btn" id="radar-prev">⏮</button>
-          <button class="radar-ctrl-btn" id="radar-play">▶</button>
-          <button class="radar-ctrl-btn" id="radar-next">⏭</button>
-          <button class="radar-ctrl-btn" id="radar-live" style="font-size:0.62rem;padding:0.28rem 0.65rem;letter-spacing:0.05em">LIVE</button>
-          <div style="flex:1"><input type="range" id="radar-scrubber" min="0" value="0" style="width:100%;accent-color:var(--accent)"></div>
-          <select class="hist-sel" id="radar-speed" style="font-size:0.68rem;padding:0.25rem 0.5rem">
-            <option value="200">Fast</option>
-            <option value="400" selected>Normal</option>
-            <option value="700">Slow</option>
-          </select>
-        </div>
-        <div style="font-size:0.58rem;color:rgba(238,242,255,0.2);font-family:var(--mono)">Reflectivity: RainViewer animated · HD: NOAA Ridge2 WMS · Velocity/Composite: IEM NEXRAD · Alerts: NOAA WMS</div>
-      </div>
-    </div>
-    <!-- Windy panel -->
-    <div id="radar-panel-windy" style="display:none;flex:1;min-height:0">
-      <iframe id="windy-radar-iframe" src="" frameborder="0" allowfullscreen
-        style="width:100%;height:100%;min-height:400px;border-radius:0.75rem;border:1px solid var(--card-border);display:block"></iframe>
+      <div id="rx-key"></div>
+      <p class="rx-src" id="rx-src"></p>
     </div>
   </div>
 </div>
@@ -3538,178 +3563,20 @@ function drawPrecipTrend(daily) {
   el.innerHTML = html;
 }
 
-// ─────────────────── INLINE RADAR ───────────────────
-let _inlineRadarMap = null, _inlineRadarCity = null;
-let _inlineFrames = [], _inlineIdx = 0, _inlineTimer = null;
-
-let _irMap = null, _irFrames = [], _irIdx = 0, _irTimer = null, _irPlaying = true;
-let _irProduct = 'refl', _irAlertsOn = false;
-let _irRadarLayer = null, _irAlertLayer = null;
-let _irLayers = []; // pre-loaded tile layers for smooth animation
-let _irSpeed = 600;  // ms per frame
-
-async function initInlineRadar() {
-  if (!window.L) {
-    await new Promise(res=>{
-      const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);
-      const s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=res;document.head.appendChild(s);
-    });
-  }
-  const mapEl = document.getElementById('inline-radar-map');
-  if (!mapEl) return;
-
-  // Reset if city changed
-  if (_irMap) { _irMap.remove(); _irMap=null; _irRadarLayer=null; _irAlertLayer=null; clearInterval(_irTimer); }
-
-  const city = _inlineRadarCity||(cities.length?cities[active]:null);
-  const center = city?[city.latitude,city.longitude]:[39.5,-98.35];
-  _irMap = L.map('inline-radar-map',{zoomControl:false,attributionControl:false}).setView(center,6);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:18}).addTo(_irMap);
-  setTimeout(()=>_irMap.invalidateSize(),200);
-
-  // Wire scrubber
-  const scrubber = document.getElementById('ir-scrubber');
-  if (scrubber && !scrubber._wired) {
-    scrubber._wired = true;
-    scrubber.addEventListener('input', e => {
-      clearInterval(_irTimer); _irPlaying=false;
-      document.getElementById('ir-play').textContent='▶';
-      _irIdx=parseInt(e.target.value); showIRFrame(_irIdx);
-    });
-  }
-
-  // Load alerts overlay
-  _irAlertLayer = L.tileLayer.wms(
-    'https://mapservices.weather.noaa.gov/eventdriven/services/WWA/watch_warn_adv/MapServer/WMSServer',
-    {layers:'0',format:'image/png',transparent:true,opacity:0.3,version:'1.3.0',zIndex:20}
-  );
-  if (_irAlertsOn) _irAlertLayer.addTo(_irMap);
-
-  loadIRProduct();
+// ─────────────────── SHARED DARK MAP ───────────────────
+// CARTO's dark map began asking for a key in Aug 2026, which put "API KEY REQUIRED"
+// across every map. Esri's dark gray map needs no key. Labels are a separate layer.
+var ESRI_DARK = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_';
+function b2Base(map, labelPane) {
+  L.tileLayer(ESRI_DARK + 'Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, maxNativeZoom: 16, className: 'b2-dark' }).addTo(map);
+  L.tileLayer(ESRI_DARK + 'Reference/MapServer/tile/{z}/{y}/{x}', labelPane ? { maxZoom: 18, maxNativeZoom: 16, pane: labelPane } : { maxZoom: 18, maxNativeZoom: 16 }).addTo(map);
 }
-
-async function loadIRProduct() {
-  if (!_irMap) return;
-  clearInterval(_irTimer); _irPlaying=true;
-  const playBtn = document.getElementById('ir-play');
-  if (playBtn) playBtn.textContent='⏸';
-
-  // Tear down all pre-loaded layers from previous product
-  _irLayers.forEach(l => { try { _irMap.removeLayer(l); } catch(e){} });
-  _irLayers = [];
-  if (_irRadarLayer) { _irRadarLayer = null; }
-
-  if (_irProduct === 'vel') {
-    // Velocity: IEM WMS static live
-    _irRadarLayer = L.tileLayer.wms('https://mesonet.agron.iastate.edu/cgi-bin/wms/nexrad/n0v.cgi',{
-      layers:'nexrad_base_vel',format:'image/png',transparent:true,opacity:0.85,version:'1.1.1',zIndex:10
-    }).addTo(_irMap);
-    const timeEl = document.getElementById('ir-time');
-    if (timeEl) timeEl.textContent = 'Velocity · Live · IEM NEXRAD';
-    _irPlaying=false;
-    if (playBtn) playBtn.textContent='▶';
-    return;
-  }
-
-  if (_irProduct === 'comp') {
-    // Composite: IEM WMS static live
-    _irRadarLayer = L.tileLayer.wms('https://mesonet.agron.iastate.edu/cgi-bin/wms/nexrad/n0r.cgi',{
-      layers:'nexrad_base_reflect',format:'image/png',transparent:true,opacity:0.8,version:'1.1.1',zIndex:10
-    }).addTo(_irMap);
-    const timeEl = document.getElementById('ir-time');
-    if (timeEl) timeEl.textContent = 'Composite · Live · IEM NEXRAD';
-    _irPlaying=false;
-    if (playBtn) playBtn.textContent='▶';
-    return;
-  }
-
-  // Reflectivity: RainViewer animated — preload all frames for smooth playback
-  const timeEl = document.getElementById('ir-time');
-  if (timeEl) timeEl.textContent = 'Loading…';
-  try {
-    const rv = await fetch('https://api.rainviewer.com/public/weather-maps.json').then(r=>r.json());
-    _irFrames = [...(rv.radar?.past||[]).slice(-10), ...(rv.radar?.nowcast||[]).slice(0,2)];
-    if (!_irFrames.length) { if (timeEl) timeEl.textContent='No radar data'; return; }
-
-    // Pre-create all tile layers at opacity 0 so tiles cache before we need them
-    _irLayers = _irFrames.map((frame, i) => {
-      const layer = L.tileLayer(
-        `https://tilecache.rainviewer.com${frame.path}/256/{z}/{x}/{y}/4/1_1.png`,
-        {opacity: 0, maxZoom: 18, tileSize: 256, zIndex: 10}
-      ).addTo(_irMap);
-      return layer;
-    });
-
-    const scrubber = document.getElementById('ir-scrubber');
-    if (scrubber) scrubber.max = _irFrames.length - 1;
-
-    // Start on latest frame, wait a moment for initial tiles to arrive
-    _irIdx = _irFrames.length - 1;
-    setTimeout(() => {
-      showIRFrame(_irIdx);
-      _irTimer = setInterval(() => { _irIdx = (_irIdx + 1) % _irFrames.length; showIRFrame(_irIdx); }, _irSpeed);
-    }, 800);
-  } catch(e) { if (timeEl) timeEl.textContent='Radar unavailable'; }
-}
-
-// All pre-built layers — just swap opacity, no tile fetching at animation time
-function showIRFrame(idx) {
-  if (!_irFrames.length || !_irMap || !_irLayers || !_irLayers.length) return;
-  // Hide previous frame
-  if (_irRadarLayer) _irRadarLayer.setOpacity(0);
-  // Show new frame
-  const layer = _irLayers[idx];
-  if (layer) { layer.setOpacity(0.8); _irRadarLayer = layer; }
-  const frame = _irFrames[idx];
-  const ts = new Date(frame.time * 1000);
-  const isFc = idx >= _irFrames.length - 2 && _irFrames.length > 8;
-  const timeEl = document.getElementById('ir-time');
-  if (timeEl) timeEl.textContent = ts.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) + (isFc ? ' 🔮 Forecast' : '') + '  · RainViewer';
-  const scrubber = document.getElementById('ir-scrubber');
-  if (scrubber) scrubber.value = idx;
-}
-
-function toggleInlinePlay() {
-  if (_irProduct === 'vel' || _irProduct === 'comp') return;
-  if (_irPlaying) {
-    clearInterval(_irTimer); _irPlaying = false;
-    document.getElementById('ir-play').textContent = '▶';
-  } else {
-    _irPlaying = true;
-    document.getElementById('ir-play').textContent = '⏸';
-    _irTimer = setInterval(() => { _irIdx = (_irIdx + 1) % _irFrames.length; showIRFrame(_irIdx); }, _irSpeed);
-  }
-}
-
-function switchInlineProduct(prod) {
-  _irProduct=prod;
-  document.getElementById('ir-btn-refl').classList.toggle('on', prod==='refl');
-  document.getElementById('ir-btn-vel').classList.toggle('on', prod==='vel');
-  document.getElementById('ir-btn-comp').classList.toggle('on', prod==='comp');
-  loadIRProduct();
-}
-
-function toggleInlineAlerts() {
-  _irAlertsOn=!_irAlertsOn;
-  document.getElementById('ir-btn-alerts').classList.toggle('on',_irAlertsOn);
-  if (!_irMap||!_irAlertLayer) return;
-  if (_irAlertsOn) _irAlertLayer.addTo(_irMap);
-  else _irMap.removeLayer(_irAlertLayer);
-}
-
-// ─────────────────── RADAR TAB SWITCHER ───────────────────
-function switchRadarTab(tab) {
-  document.getElementById('radar-panel-rv').style.display    = tab==='rv'?'flex':'none';
-  document.getElementById('radar-panel-windy').style.display = tab==='windy'?'flex':'none';
-  document.getElementById('radar-tab-rv').classList.toggle('on', tab==='rv');
-  document.getElementById('radar-tab-windy').classList.toggle('on', tab==='windy');
-  if (tab==='windy') {
-    const city = _inlineRadarCity||(cities.length?cities[active]:null);
-    const iframe = document.getElementById('windy-radar-iframe');
-    if (iframe && city && !iframe.src.includes('windy')) {
-      iframe.src = `https://embed.windy.com/embed2.html?lat=${city.latitude.toFixed(4)}&lon=${city.longitude.toFixed(4)}&detailLat=${city.latitude.toFixed(4)}&detailLon=${city.longitude.toFixed(4)}&width=860&height=450&zoom=7&level=surface&overlay=wind&product=ecmwf&menu=&message=true&marker=true&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=mph&metricTemp=%C2%B0F&radarRange=-1`;
-    }
-  }
+function b2Leaflet() {
+  if (window.L) return Promise.resolve();
+  return new Promise(function(ok, no) {
+    var c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(c);
+    var s = document.createElement('script'); s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; s.onload = function() { ok(); }; s.onerror = no; document.head.appendChild(s);
+  });
 }
 
 // ─────────────────── NEAR ME ───────────────────
@@ -4389,7 +4256,7 @@ async function renderAqiMapTab() {
 
   if (!window._aqiMap) {
     window._aqiMap = L.map('aqi-map', { zoomControl: true, attributionControl: false }).setView(center, 8);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { subdomains:'abcd', maxZoom:18 }).addTo(window._aqiMap);
+    b2Base(window._aqiMap);
     window._aqiMonitorLayer = L.layerGroup().addTo(window._aqiMap);
     window._purpleLayer = L.layerGroup(); // added on toggle
     window._aqiSource = 'epa'; // 'epa' | 'purpleair'
@@ -4543,7 +4410,7 @@ async function renderSmokeMapTab() {
 
   if (!window._smokeMap) {
     window._smokeMap = L.map('smoke-map', { zoomControl: true, attributionControl: false }).setView(center, 6);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { subdomains:'abcd', maxZoom:18 }).addTo(window._smokeMap);
+    b2Base(window._smokeMap);
     // WMS density layer (FIRMS fire tiles, 24h) — proxied so the MAP_KEY stays server-side.
     // Added but NOT shown by default; the toggle controls visibility. Sits under the dots.
     window._smokeDensityLayer = L.tileLayer.wms('https://weather-proxy.tymckinney2222.workers.dev/firms/wms', {
@@ -5616,7 +5483,6 @@ function render(wx, aqi, city) {
   initBottomNavScroll();
   buildChangedBanner(wx, city);
   buildRecordsWatch(wx, city);
-  _inlineRadarCity = city;
   _lastUpdatedAt = Date.now();
   updateRelativeTimestamp();
 }
@@ -8838,284 +8704,307 @@ async function fetchTDIHForActive() {
   if (cities.length) fetchTDIH(cities[active]);
 }
 
-// ─────────────────── MORE RADAR ───────────────────
-let _radarMap = null, _radarFrames = [], _radarIdx = 0;
-let _radarTimer = null, _radarPlaying = false;
-let _radarLayers = { radar: null, velocity: null, composite: null, alerts: null, cities: null, reports: null };
-let _radarPreloaded = []; // pre-built tile layers for smooth animation
-let _radarHdLayer = null;  // NOAA Ridge2 HD overlay
-let _radarHdOn = false;
-let _radarProduct = 'n0q'; // active animated product: n0q | n0v | n0r
-const _NWS_WWA = 'https://mapservices.weather.noaa.gov/eventdriven/services/WWA/watch_warn_adv/MapServer/WMSServer';
-const _IEM_WMS = {
-  n0q: { url:'https://mesonet.agron.iastate.edu/cgi-bin/wms/nexrad/n0q.cgi', layer:'nexrad_base_reflect' },
-  n0v: { url:'https://mesonet.agron.iastate.edu/cgi-bin/wms/nexrad/n0v.cgi', layer:'nexrad_base_vel' },
-  n0r: { url:'https://mesonet.agron.iastate.edu/cgi-bin/wms/nexrad/n0r.cgi', layer:'nexrad_base_reflect' },
-};
-
-// Generate RainViewer frames for animation loop
-async function loadRainViewerFrames() {
-  try {
-    const d = await fetch('https://api.rainviewer.com/public/weather-maps.json').then(r=>r.json());
-    return [...(d.radar?.past||[]), ...(d.radar?.nowcast||[])];
-  } catch { return []; }
+// ─────────────────── RADAR 2027 ───────────────────
+// Past radar, rain or snow, and storm winds: NOAA (opengeo.ncep.noaa.gov), a new picture every 2 minutes.
+// Future radar: NOAA's HRRR model, drawn by Iowa State. Outside the US: RainViewer. None of them need a key.
+// Each time step is ONE picture of the whole screen, so stepping through time is smooth and light on data.
+var RX_NOAA = 'https://opengeo.ncep.noaa.gov/geoserver/', RX_IEM = 'https://iem.weather.im/';
+var RX_MODES = [['rain', 'Radar'], ['type', 'Rain or snow'], ['cloud', 'Clouds'], ['total', '24h rain'], ['wind', 'Winds']];
+var rx = { mode: 'rain', warn: true, rep: false, map: null, frames: [], i: 0, play: false, set: 0, at: 0 };
+var RX_REG = [['alaska', 51, 72, -180, -129], ['hawaii', 17, 24, -162, -153], ['carib', 15, 21, -70, -62], ['guam', 10, 17, 141, 148], ['conus', 20, 52, -130, -60]];
+function rxEl(id) { return document.getElementById(id); }
+function rxRegion() {
+  var c = rx.map.getCenter(), i, r;
+  for (i = 0; i < RX_REG.length; i++) { r = RX_REG[i]; if (c.lat > r[1] && c.lat < r[2] && c.lng > r[3] && c.lng < r[4]) return r[0]; }
+  return null;
+}
+function rxIso(ms) { return new Date(ms).toISOString().slice(0, 19) + 'Z'; }
+function rxBox() {
+  // The view plus a margin, so small drags don't show an edge
+  var b = rx.map.getBounds().pad(0.12), a = L.CRS.EPSG3857.project(b.getSouthWest()), z = L.CRS.EPSG3857.project(b.getNorthEast()), s = rx.map.getSize();
+  return { b: b, q: '&width=' + Math.round(s.x * 1.24) + '&height=' + Math.round(s.y * 1.24) + '&bbox=' + [a.x, a.y, z.x, z.y].map(function(v) { return v.toFixed(0); }).join(','), w: Math.round(s.x * 1.24), h: Math.round(s.y * 1.24), e: [a.x, a.y, z.x, z.y].map(Math.round).join(',') };
+}
+function rxWms(base, layer) { return base + '?service=WMS&version=1.1.1&request=GetMap&layers=' + layer + '&styles=&format=image/png&transparent=true&srs=EPSG:3857'; }
+function rxHrrr(valid, back) {
+  // Newest forecast run is normally ready about 2 hours after it starts
+  var run = Math.floor((Date.now() - 7200000) / 3600000) * 3600000 - back * 3600000, d = new Date(run), f = Math.round((valid - run) / 900000) * 15, p = function(n) { return (n < 10 ? '0' : '') + n; };
+  if (f > 1080) return null;
+  return rxWms(RX_IEM + 'cgi-bin/wms/hrrr/refd.cgi', 'refd-t') + '&year=' + d.getUTCFullYear() + '&month=' + p(d.getUTCMonth() + 1) + '&day=' + p(d.getUTCDate()) + '&hour=' + p(d.getUTCHours()) + '&f=' + ('000' + f).slice(-4);
 }
 
-document.getElementById('radar-close').onclick = closeRadar;
-document.getElementById('radar-overlay').addEventListener('click', e => { if (e.target === document.getElementById('radar-overlay')) closeRadar(); });
-function closeRadar() { stopRadarPlay(); document.getElementById('radar-overlay').classList.remove('open'); }
-
-async function openRadar() {
-  document.getElementById('radar-overlay').classList.add('open');
-  await initRadarMap();
+// ── Open and close ──
+function openRadar() {
+  rxEl('radar-overlay').classList.add('open');
+  rxShell();
+  rxSay('Loading the map.');
+  b2Leaflet().then(function() {
+    if (!rx.map) rxInit();
+    setTimeout(function() {
+      rx.map.invalidateSize();
+      var c = cities[active], k = c ? hxKey(c) : '';
+      if (rx.city !== k) { rx.city = k; rx.map.setView(c ? [c.latitude, c.longitude] : [39, -98], c ? 7 : 4, { animate: false }); rxPins(); }
+      rxBuild();
+    }, 60);
+  }).catch(function() { rxSay('The map could not load. Check your connection.', true); });
+  clearInterval(rx.tick);
+  rx.tick = setInterval(function() { if (!document.hidden && Date.now() - rx.at > 300000) rxBuild(); }, 30000);
 }
-
-async function initRadarMap() {
-  if (!window.L) {
-    await new Promise(res => {
-      const css = document.createElement('link');
-      css.rel='stylesheet'; css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-      document.head.appendChild(css);
-      const s = document.createElement('script');
-      s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-      s.onload=res; document.head.appendChild(s);
-    });
-  }
-  if (!_radarMap) {
-    const city = cities.length ? cities[active] : null;
-    const center = city ? [city.latitude, city.longitude] : [38, -97];
-    _radarMap = L.map('radar-map', { zoomControl:true, attributionControl:false }).setView(center, city?7:5);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { subdomains:'abcd', maxZoom:18 }).addTo(_radarMap);
-  }
-  setTimeout(() => _radarMap.invalidateSize(), 150);
-
-  if (!document.getElementById('radar-play')._wired) {
-    document.getElementById('radar-play').addEventListener('click', toggleRadarPlay);
-    document.getElementById('radar-prev').addEventListener('click', () => { stopRadarPlay(); stepRadar(-1); });
-    document.getElementById('radar-next').addEventListener('click', () => { stopRadarPlay(); stepRadar(1); });
-    document.getElementById('radar-live').addEventListener('click', goRadarLive);
-    document.getElementById('radar-scrubber').addEventListener('input', e => {
-      stopRadarPlay(); _radarIdx=parseInt(e.target.value); showRadarFrame(_radarIdx);
-    });
-
-    // Layer toggles
-    document.getElementById('rl-radar').addEventListener('click', function() {
-      this.classList.toggle('on');
-      // Reflectivity and velocity/composite are mutually exclusive for animation
-      if (this.classList.contains('on')) {
-        _radarProduct = 'n0q';
-        document.getElementById('rl-velocity').classList.remove('on');
-        document.getElementById('rl-composite').classList.remove('on');
-        loadNEXRAD();
-      } else {
-        if (_radarLayers.radar) { _radarMap.removeLayer(_radarLayers.radar); _radarLayers.radar=null; }
-      }
-    });
-    document.getElementById('rl-velocity').addEventListener('click', function() {
-      this.classList.toggle('on');
-      if (this.classList.contains('on')) {
-        _radarProduct = 'n0v';
-        document.getElementById('rl-radar').classList.remove('on');
-        document.getElementById('rl-composite').classList.remove('on');
-        if (_radarLayers.radar) { _radarMap.removeLayer(_radarLayers.radar); _radarLayers.radar=null; }
-        loadNEXRAD();
-      } else {
-        if (_radarLayers.radar) { _radarMap.removeLayer(_radarLayers.radar); _radarLayers.radar=null; }
-      }
-    });
-    document.getElementById('rl-composite').addEventListener('click', function() {
-      this.classList.toggle('on');
-      if (this.classList.contains('on')) {
-        _radarProduct = 'n0r';
-        document.getElementById('rl-radar').classList.remove('on');
-        document.getElementById('rl-velocity').classList.remove('on');
-        if (_radarLayers.radar) { _radarMap.removeLayer(_radarLayers.radar); _radarLayers.radar=null; }
-        loadNEXRAD();
-      } else {
-        if (_radarLayers.radar) { _radarMap.removeLayer(_radarLayers.radar); _radarLayers.radar=null; }
-      }
-    });
-    ['alerts','cities','reports'].forEach(id => {
-      document.getElementById(`rl-${id}`).addEventListener('click', function() {
-        this.classList.toggle('on');
-        updateRadarLayer(id, this.classList.contains('on'));
-      });
-    });
-    document.getElementById('rl-hd').addEventListener('click', function() {
-      toggleRadarHD();
-    });
-    document.getElementById('radar-play')._wired = true;
-  }
-
-  loadNEXRAD();
-  drawRadarCities();
-  if (!_radarLayers.alerts)  loadRadarAlerts();
-  if (!_radarLayers.reports) loadRadarReports();
+function closeRadar() { rxStop(); clearInterval(rx.tick); rxEl('radar-overlay').classList.remove('open'); rxEl('rx-card').hidden = true; }
+function rxShell() {
+  var n = _b2 ? b2Next(_b2).t : '';
+  rxEl('rx-sub').textContent = (cities[active] ? cities[active].name + (n ? ': ' + n.charAt(0).toLowerCase() + n.slice(1) : '') : 'United States');
+  rxEl('rx-modes').innerHTML = RX_MODES.map(function(m) { var on = m[0] === rx.mode; return '<button type="button" role="tab" data-m="' + m[0] + '" aria-selected="' + on + '" class="' + (on ? 'on' : '') + '">' + m[1] + '</button>'; }).join('');
 }
-
-function loadNEXRAD() {
-  stopRadarPlay();
-  const activeProduct = document.getElementById('rl-velocity').classList.contains('on') ? 'n0v'
-    : document.getElementById('rl-composite').classList.contains('on') ? 'n0r' : 'n0q';
-  const productLabels = { n0q:'Reflectivity (N0Q)', n0v:'Velocity (N0V)', n0r:'Composite (N0R)' };
-  document.getElementById('radar-time-label').textContent = `Loading ${productLabels[activeProduct]}…`;
-
-  // Remove old radar layer
-  if (_radarLayers.radar) { _radarMap.removeLayer(_radarLayers.radar); _radarLayers.radar = null; }
-
-  // Load IEM WMS layer for the selected product
-  const wmsConf = _IEM_WMS[activeProduct];
-  const wmsLayer = L.tileLayer.wms(wmsConf.url, {
-    layers: wmsConf.layer,
-    format: 'image/png',
-    transparent: true,
-    opacity: activeProduct==='n0v' ? 0.85 : 0.8,
-    version: '1.1.1',
-    zIndex: 10,
-    tileSize: 256,
+function rxInit() {
+  var m = rx.map = L.map('rx-map', { zoomControl: false, attributionControl: false, minZoom: 3, maxZoom: 11, zoomSnap: 0.5 }).setView([39, -98], 4);
+  [['rxw', 350], ['rxr', 360], ['rxl', 450], ['rxv', 460]].forEach(function(p) { m.createPane(p[0]); m.getPane(p[0]).style.zIndex = p[1]; m.getPane(p[0]).style.pointerEvents = p[0] === 'rxr' || p[0] === 'rxl' || p[0] === 'rxw' ? 'none' : ''; });
+  b2Base(m, 'rxl');
+  rx.pins = L.layerGroup().addTo(m); rx.polys = L.layerGroup().addTo(m); rx.dots = L.layerGroup().addTo(m);
+  m.on('moveend', function() { if (rx.quiet) return; clearTimeout(rx.mv); rx.mv = setTimeout(rxBuild, 350); });
+  m.on('click', function(e) { rxSpot(e.latlng); });
+}
+function rxPins() {
+  rx.pins.clearLayers();
+  cities.forEach(function(c, i) {
+    var on = i === active;
+    L.circleMarker([c.latitude, c.longitude], { radius: on ? 7 : 5, color: '#000', weight: 2, fillColor: on ? '#fff' : '#68a7fa', fillOpacity: 1, pane: 'rxv', interactive: false }).addTo(rx.pins)
+      .bindTooltip(b2Esc(c.name), { permanent: true, direction: 'right', offset: [8, 0], className: 'rx-city' });
   });
-  _radarLayers.radar = wmsLayer;
-  if (!_radarMap.hasLayer(wmsLayer)) wmsLayer.addTo(_radarMap);
-
-  document.getElementById('radar-time-label').textContent =
-    `${productLabels[activeProduct]} · Live · IEM NEXRAD`;
-
-  // Load RainViewer for animation scrubber (reflectivity only)
-  if (activeProduct === 'n0q') {
-    loadRainViewerFrames().then(frames => {
-      if (!frames.length) return;
-      _radarFrames = frames;
-      // Tear down any previous preloaded layers
-      _radarPreloaded.forEach(l => { try { _radarMap.removeLayer(l); } catch(e){} });
-      _radarPreloaded = [];
-      // Pre-build all tile layers at opacity 0 so tiles cache in background
-      _radarPreloaded = _radarFrames.map(frame =>
-        L.tileLayer(`https://tilecache.rainviewer.com${frame.path}/256/{z}/{x}/{y}/4/1_1.png`,
-          { opacity: 0, maxZoom: 18, tileSize: 256, zIndex: 10 }).addTo(_radarMap)
-      );
-      const scrubber = document.getElementById('radar-scrubber');
-      scrubber.max = _radarFrames.length - 1;
-      _radarIdx = _radarFrames.length - 1;
-      // Brief delay to let first tiles arrive before starting animation
-      setTimeout(() => startRadarPlay(), 800);
-    });
-  } else {
-    // For velocity/composite show static WMS, disable animation
-    _radarFrames = [];
-    _radarPreloaded.forEach(l => { try { _radarMap.removeLayer(l); } catch(e){} });
-    _radarPreloaded = [];
-    // Disable HD on non-reflectivity products
-    if (_radarHdLayer && _radarMap.hasLayer(_radarHdLayer)) _radarMap.removeLayer(_radarHdLayer);
-    _radarHdOn = false;
-    document.getElementById('rl-hd').classList.remove('on');
-    document.getElementById('radar-scrubber').max = 0;
-    document.getElementById('radar-time-label').textContent =
-      `${productLabels[activeProduct]} · Live (static) · IEM NEXRAD`;
-  }
 }
+function rxSay(t, bad) { var e = rxEl('rx-src'); e.className = 'rx-src' + (bad ? ' bad' : ''); e.innerHTML = b2Esc(t) + (bad ? ' <button type="button" onclick="openRadar()">Try again</button>' : ''); }
 
-function showRadarFrame(idx) {
-  if (!_radarFrames.length || !_radarMap || !_radarPreloaded.length) return;
-  const frame = _radarFrames[idx];
-  const ts = new Date(frame.time * 1000);
-  const isFc = idx >= _radarFrames.length - 2 && _radarFrames.length > 10;
-  document.getElementById('radar-time-label').textContent =
-    `Reflectivity · ${ts.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})} ${ts.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}${isFc?' · 🔮 Nowcast':''} · RainViewer`;
-  document.getElementById('radar-scrubber').value = idx;
-  document.getElementById('radar-live').classList.toggle('active', idx === _radarFrames.length - 1);
-  if (!document.getElementById('rl-radar').classList.contains('on')) return;
-  // Fade out previous, fade in new — no tile destruction
-  if (_radarLayers.radar && _radarLayers.radar !== _radarPreloaded[idx]) _radarLayers.radar.setOpacity(0);
-  const layer = _radarPreloaded[idx];
-  const targetOpacity = _radarHdOn ? 0.25 : 0.8;
-  if (layer) { layer.setOpacity(targetOpacity); _radarLayers.radar = layer; }
-}
-
-// ── HD: NOAA Ridge2 live WMS overlay ──
-const _RIDGE2_URL = 'https://opengeo.ncep.noaa.gov/geoserver/conus/conus_bref_qcd/ows';
-
-function toggleRadarHD() {
-  _radarHdOn = !_radarHdOn;
-  document.getElementById('rl-hd').classList.toggle('on', _radarHdOn);
-  updateRadarHD();
-}
-
-function updateRadarHD() {
-  if (!_radarMap) return;
-  // HD only makes sense on reflectivity
-  const isRefl = !document.getElementById('rl-velocity').classList.contains('on') &&
-                 !document.getElementById('rl-composite').classList.contains('on');
-  if (_radarHdOn && isRefl) {
-    if (!_radarHdLayer) {
-      _radarHdLayer = L.tileLayer.wms(_RIDGE2_URL, {
-        service: 'WMS', version: '1.3.0', request: 'GetMap',
-        layers: 'conus_bref_qcd',
-        format: 'image/png', transparent: true,
-        opacity: 0.85, zIndex: 15,
-        tileSize: 256,
+// ── Build the list of time steps for this mode and place ──
+function rxBuild() {
+  if (!rx.map || !rxEl('radar-overlay').classList.contains('open')) return;
+  var set = ++rx.set, reg = rxRegion(), now = Date.now(), keep = rx.frames[rx.i], F = [], i, t, wasNow = !keep || rx.i === rx.nowI, box = rxBox(), mode = rx.mode;
+  rx.at = now; rx.fell = false;
+  var old = rx.frames.map(function(f) { return f.layer; }).filter(Boolean).concat(rx.stale || []);
+  if (mode === 'rain' || mode === 'type' || mode === 'wind') {
+    if (!reg || rx.useRv) { rxRain(set, old, keep, wasNow); rxExtras(box, reg); return; }
+    var last = Math.floor((now - 180000) / 120000) * 120000, lay = mode === 'type' ? '_pcpn_typ' : '_bref_qcd', url = rxWms(RX_NOAA + reg + '/' + reg + lay + '/ows', reg + lay);
+    if (mode === 'wind') {
+      rxStation().then(function(s) {
+        if (set !== rx.set) return;
+        if (!s) { rxFrames([], old); rxSay('No storm wind radar close enough. Move the map over land in the US.'); return; }
+        var G = [], k = s.id.toLowerCase(), u = rxWms(RX_NOAA + k + '/' + k + '_sr_bvel/ows', k + '_sr_bvel');
+        for (i = 6; i >= 0; i--) { t = last - i * 600000; G.push({ t: t, url: u + box.q + '&time=' + rxIso(t), b: box.b }); }
+        rxFrames(G, old, keep, wasNow); rxSay('Bright green right beside bright red can mean a rotating storm. Radar: ' + s.name + ', NOAA. Map: Esri.');
       });
+      rxExtras(box, reg); rxKey(); return;
     }
-    if (!_radarMap.hasLayer(_radarHdLayer)) _radarHdLayer.addTo(_radarMap);
-    // Dim the RainViewer animation underneath so HD is clearly on top
-    _radarPreloaded.forEach(l => { if (l.options.opacity > 0) l.setOpacity(0.25); });
-    if (_radarLayers.radar) _radarLayers.radar.setOpacity(0.25);
-    document.getElementById('radar-time-label').textContent += ' · 🔬 HD overlay active';
+    for (i = 12; i >= 0; i--) { t = last - i * 600000; F.push({ t: t, url: url + box.q + '&time=' + rxIso(t), b: box.b }); }
+    if (mode === 'rain' && reg === 'conus') {
+      // Every 30 minutes for 6 hours, then hourly out to 12
+      for (t = Math.ceil((now + 600000) / 1800000) * 1800000; t <= now + 43200000; t += t < now + 21600000 || t % 3600000 ? 1800000 : 3600000) { F.push({ t: t, fc: true, url: rxHrrr(t, 0) + box.q, alt: rxHrrr(t, 1) ? rxHrrr(t, 1) + box.q : null, b: box.b }); }
+    }
+    rxFrames(F, old, keep, wasNow);
   } else {
-    if (_radarHdLayer && _radarMap.hasLayer(_radarHdLayer)) _radarMap.removeLayer(_radarHdLayer);
-    // Restore RainViewer opacity
-    if (_radarLayers.radar) _radarLayers.radar.setOpacity(0.8);
+    var one = { t: now, still: true, b: box.b }, c = rx.map.getCenter();
+    if (mode === 'total') { if (reg === 'conus') one.url = rxWms(RX_IEM + 'cgi-bin/wms/us/mrms_nn.cgi', 'mrms_p24h') + box.q; }
+    else if (reg === 'conus' || (c.lng > -175 && c.lng < -100)) {
+      var s = b2Day(c, now); one.op = s ? 0.8 : 0.7; rx.vis = s;
+      one.tiles = RX_IEM + 'cache/tile.py/1.0.0/goes_' + (reg !== 'conus' || c.lng < -122 ? 'west_fulldisk' : 'east_conus') + '_ch' + (s ? '02' : '13') + '/{z}/{x}/{y}.png?_=' + Math.floor(now / 300000);
+    }
+    rxFrames(one.url || one.tiles ? [one] : [], old);
+    if (!one.url && !one.tiles) { rxSay(mode === 'total' ? 'Rain totals cover the lower 48 states only.' : 'Satellite pictures cover the US and nearby only.'); rxKey(); rxExtras(box, reg); return; }
+  }
+  rxExtras(box, reg); rxKey();
+  rxSay(mode === 'rain' ? 'Radar: NOAA. Forecast: NOAA’s HRRR model by Iowa State. Map: Esri. Tap the map for details.' : mode === 'type' ? 'Radar: NOAA. Map: Esri. Tap the map for details.' : mode === 'cloud' ? (rx.vis ? 'Sunlit' : 'Infrared') + ' satellite: NOAA GOES by Iowa State. Map: Esri.' : 'Rain and melted snow: NOAA by Iowa State. Map: Esri. Tap the map for an estimate.');
+}
+// Is the sun up at this spot? Good enough to choose between daylight and infrared pictures.
+function b2Day(c, ms) {
+  var d = new Date(ms), r = Math.PI / 180, doy = Math.floor((ms - Date.UTC(d.getUTCFullYear(), 0, 0)) / 86400000), dec = -23.44 * Math.cos(2 * Math.PI / 365 * (doy + 10)) * r, ha = ((d.getUTCHours() + d.getUTCMinutes() / 60 + c.lng / 15) - 12) * 15 * r;
+  return Math.sin(c.lat * r) * Math.sin(dec) + Math.cos(c.lat * r) * Math.cos(dec) * Math.cos(ha) > 0.12;
+}
+function rxRain(set, old, keep, wasNow) {
+  fetch('https://api.rainviewer.com/public/weather-maps.json').then(function(r) { return r.json(); }).then(function(d) {
+    if (set !== rx.set) return;
+    rxFrames(d.radar.past.map(function(f) { return { t: f.time * 1000, tiles: d.host + f.path + '/512/{z}/{x}/{y}/2/1_1.png', rv: true, b: null }; }), old, keep, wasNow);
+    rx.rv = true; rxKey(); rxSay((rx.useRv ? 'NOAA’s radar is not answering, so this is a backup. ' : '') + 'Radar: RainViewer, past 2 hours. Map: Esri.');
+  }).catch(function() { if (set === rx.set) { rxFrames([], old); rxSay('The radar is not answering right now.', true); } });
+}
+function rxFrames(F, old, keep, wasNow) {
+  rx.rv = !!(F[0] && F[0].rv); rx.frames = F; rx.stale = old; rx.ok = 0; rx.bad = 0; rx.nowI = 0;
+  F.forEach(function(f, i) { if (!f.fc) rx.nowI = i; });
+  rx.i = rx.nowI;
+  if (keep && !wasNow) { var b = Infinity; F.forEach(function(f, i) { var d = Math.abs(f.t - keep.t); if (d < b) { b = d; rx.i = i; } }); }
+  rxEl('rx-timebox').hidden = F.length < 2;
+  if (!F.length) { rxClearOld(); return; }
+  rxShow(rx.i); rxPump();
+  if (F.length > 1 && !rx.started) { rx.started = true; if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) setTimeout(function() { if (rx.set && rxEl('radar-overlay').classList.contains('open')) rxPlay(); }, 1200); }
+}
+function rxClearOld() { (rx.stale || []).forEach(function(l) { rx.map.removeLayer(l); }); rx.stale = []; }
+// Load a few pictures at a time, starting with the one on screen and moving outward
+function rxLoad(f) {
+  if (f.layer || f.dead) return;
+  var set = rx.set, F = rx.frames, done = function(ok) {
+    if (f.done) return; f.done = true;
+    if (set !== rx.set) return;
+    if (ok) { f.ready = true; rx.ok++; if (F[rx.i] === f) rxShow(rx.i); } else { f.dead = true; rx.bad++; }
+    if (!rx.ok && rx.bad >= 4 && !f.fc && !f.rv && (rx.mode === 'rain' || rx.mode === 'type') && !rx.useRv) { rx.useRv = true; setTimeout(function() { rx.useRv = false; }, 600000); rxBuild(); return; }
+    if (f.dead && f.fc && F.every(function(g) { return !g.fc || g.dead; })) rxSay('The forecast half is not available right now. Radar: NOAA. Map: Esri.');
+    if (!rx.ok && rx.bad >= F.length) { rxClearOld(); rxSay('This picture is not available right now.', true); }
+    rxPump();
+  };
+  if (f.tiles) {
+    f.layer = L.tileLayer(f.tiles, f.rv ? { tileSize: 512, zoomOffset: -1, maxNativeZoom: 8, opacity: 0, pane: 'rxr' } : { opacity: 0, maxNativeZoom: 9, pane: 'rxr' });
+    f.layer.once('load', function() { done(true); }); f.layer.on('tileerror', function() { f.te = (f.te || 0) + 1; if (f.te > 3) done(false); }); setTimeout(function() { done(true); }, 6000);
+  } else {
+    f.layer = L.imageOverlay(f.url, f.b, { opacity: 0, pane: 'rxr', className: 'rx-img' });
+    f.layer.on('load', function() { done(true); });
+    f.layer.on('error', function() { if (f.alt && !f.tried) { f.tried = true; f.layer.setUrl(f.alt); } else done(false); });
+  }
+  f.layer.addTo(rx.map);
+}
+function rxPump() {
+  var F = rx.frames, busy = 0, i, o = [];
+  F.forEach(function(f) { if (f.layer && !f.done) busy++; });
+  for (i = 0; i < F.length; i++) o.push((rx.i + i) % F.length);
+  if (!rx.play) o.sort(function(a, b) { return Math.abs(a - rx.i) - Math.abs(b - rx.i); });
+  for (i = 0; i < o.length && busy < 4; i++) {
+    var f = F[o[i]];
+    if (!f.layer && !f.dead) { if (f.fc && !rx.play && rx.i <= rx.nowI) continue; rxLoad(f); busy++; }   // forecast waits until it is wanted
   }
 }
-
-function startRadarPlay() {
-  _radarPlaying = true;
-  document.getElementById('radar-play').textContent = '⏸';
-  const spd = parseInt(document.getElementById('radar-speed').value);
-  _radarTimer = setInterval(() => { _radarIdx = (_radarIdx+1) % _radarFrames.length; showRadarFrame(_radarIdx); }, spd);
-}
-function stopRadarPlay() {
-  _radarPlaying = false; clearInterval(_radarTimer);
-  const btn = document.getElementById('radar-play');
-  if (btn) btn.textContent = '▶';
-}
-function toggleRadarPlay() { _radarPlaying ? stopRadarPlay() : startRadarPlay(); }
-function stepRadar(dir) { _radarIdx = (_radarIdx+dir+_radarFrames.length)%_radarFrames.length; showRadarFrame(_radarIdx); }
-function goRadarLive() { stopRadarPlay(); _radarIdx = _radarFrames.length-1; showRadarFrame(_radarIdx); startRadarPlay(); }
-
-async function loadRadarAlerts() {
-  const wms = L.tileLayer.wms(_NWS_WWA, { layers:'0', format:'image/png', transparent:true, opacity:0.65, version:'1.3.0', zIndex:20 });
-  _radarLayers.alerts = wms;
-  if (document.getElementById('rl-alerts').classList.contains('on')) wms.addTo(_radarMap);
+function rxShow(i) {
+  var F = rx.frames, f = F[i]; if (!f) return;
+  rx.i = i;
+  if (!f.layer && !f.dead) rxLoad(f);
+  if (f.ready) {
+    F.forEach(function(g) { if (g.layer && g !== f) g.layer.setOpacity(0); });
+    f.layer.setOpacity(f.op || (rx.mode === 'total' ? 0.7 : 0.85)); rxClearOld();
+  }
+  if (F.length > 1) rxTime();
 }
 
-function drawRadarCities() {
-  if (_radarLayers.cities) { _radarMap.removeLayer(_radarLayers.cities); _radarLayers.cities = null; }
-  const group = L.layerGroup();
-  cities.forEach((city, i) => {
-    const isAct = i === active;
-    const icon = L.divIcon({
-      className:'',
-      html:`<div style="background:${isAct?'#60a5fa':'rgba(255,255,255,0.85)'};color:#0e1117;font-size:0.6rem;font-weight:800;padding:2px 7px;border-radius:2rem;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,0.5);border:1.5px solid ${isAct?'#3b82f6':'rgba(0,0,0,0.2)'}">${city.name}</div>`,
-      iconAnchor:[0,10]
+// ── Time readout and slider ──
+function rxTime() {
+  var f = rx.frames[rx.i], d = new Date(f.t), n = rx.frames[rx.nowI], m = Math.round((f.t - Date.now()) / 60000), a = Math.abs(m), h = d.getHours();
+  var span = a < 60 ? a + ' min' : Math.floor(a / 60) + 'h' + (a % 60 ? ' ' + (a % 60) + 'm' : ''), day = d.getDate() !== new Date().getDate() ? (f.fc ? 'tomorrow, ' : 'yesterday, ') : '';
+  rxEl('rx-clock').textContent = (h % 12 || 12) + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes() + (h < 12 ? 'am' : 'pm');
+  var ago = rxEl('rx-ago'); ago.className = f.fc ? 'fc' : ''; ago.textContent = f.dead ? 'This picture is missing' : f.fc ? 'Forecast, ' + day + 'in ' + span : f === n ? 'Latest radar' : day + span + ' ago';
+  rxEl('rx-play').innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + (rx.play ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4l13 8-13 8z') + '"/></svg>';
+  rxEl('rx-play').setAttribute('aria-label', rx.play ? 'Pause' : 'Play');
+  rxLine();
+}
+function rxX(i) { return 8 + 400 * i / Math.max(1, rx.frames.length - 1); }
+function rxLine() {
+  var F = rx.frames, N = rx.nowI, s = '', xn = rxX(N), prev = -99, i;
+  s += '<rect x="8" y="9" width="' + (xn - 8) + '" height="8" rx="4" fill="#68a7fa" fill-opacity="0.4"/>';
+  if (N < F.length - 1) s += '<rect x="' + xn + '" y="9" width="' + (408 - xn) + '" height="8" rx="4" fill="#fbbf24" fill-opacity="0.35"/>';
+  F.forEach(function(f, i) { if (f.ready) s += '<rect x="' + (rxX(i) - 3.5).toFixed(1) + '" y="11" width="7" height="4" rx="2" fill="' + (f.fc ? '#fbbf24' : '#68a7fa') + '"/>'; });
+  for (i = 0; i < F.length; i++) {
+    var d = new Date(F[i].t), x = rxX(i), lab = i === N ? 'Now' : d.getMinutes() === 0 || (i === 0) ? (d.getHours() % 12 || 12) + (d.getMinutes() ? ':' + ('0' + d.getMinutes()).slice(-2) : '') + (d.getHours() < 12 ? 'am' : 'pm') : '';
+    if (!lab || (i !== N && (Math.abs(x - xn) < 40 || x - prev < 52))) continue;
+    prev = i ? x : x + 26; s += '<text x="' + Math.max(i ? 16 : 6, Math.min(396, x)).toFixed(1) + '" y="41" text-anchor="' + (i ? 'middle' : 'start') + '" font-size="14" font-weight="' + (i === N ? 700 : 500) + '" fill="' + (i === N ? '#fff' : '#c4c7d8') + '">' + lab + '</text>';
+  }
+  s += '<line x1="' + xn + '" x2="' + xn + '" y1="3" y2="23" stroke="#fff" stroke-width="2"/><circle cx="' + rxX(rx.i).toFixed(1) + '" cy="13" r="9" fill="#fff" stroke="#0a0d14" stroke-width="3"/>';
+  var l = rxEl('rx-line'); l.innerHTML = s; l.setAttribute('aria-valuemin', 0); l.setAttribute('aria-valuemax', F.length - 1); l.setAttribute('aria-valuenow', rx.i); l.setAttribute('aria-valuetext', rxEl('rx-clock').textContent + ', ' + rxEl('rx-ago').textContent);
+}
+function rxPlay() {
+  if (rx.frames.length < 2) return;
+  rx.play = true; clearTimeout(rx.timer); rxPump(); rxTime();
+  var wait = 0;
+  (function go() {
+    if (!rx.play) return;
+    var F = rx.frames, n = (rx.i + 1) % F.length, k = 0;
+    while (F[n] && F[n].dead && k++ < F.length) n = (n + 1) % F.length;
+    if (F[n] && (F[n].ready || wait > 25)) { wait = 0; rxShow(n); rxPump(); rx.timer = setTimeout(go, n === F.length - 1 ? 1500 : n === rx.nowI ? 900 : 320); }
+    else { wait++; rxPump(); rx.timer = setTimeout(go, 160); }
+  })();
+}
+function rxStop() { rx.play = false; clearTimeout(rx.timer); if (rx.frames.length > 1) rxTime(); }
+
+// ── Color keys ──
+function rxKey() {
+  var ramp = function(c, l) { return '<div class="rx-ramp" style="background:linear-gradient(90deg,' + c + ')"></div><div class="rx-lab">' + l.map(function(t) { return '<span>' + t + '</span>'; }).join('') + '</div>'; }, sw = function(a) { return '<div class="rx-sw">' + a.map(function(s) { return '<span><i style="background:' + s[0] + '"></i>' + s[1] + '</span>'; }).join('') + '</div>'; }, k = '';
+  if (rx.rv) k = ramp('#88ddee,#0099cc,#005588,#ffee00,#ff4400,#ffaaff', ['Light', 'Moderate', 'Heavy', 'Hail']);
+  else if (rx.mode === 'rain') k = ramp('#4a62a8,#5ac8dc 18%,#1fd655 34%,#0a8a14 50%,#ffe000 62%,#ff8c00 74%,#e01010 86%,#ff4dff', ['Light', 'Moderate', 'Heavy', 'Hail']);
+  else if (rx.mode === 'type') k = sw([['#c8c8c8', 'Snow'], ['#6effff', 'Cold rain'], ['#0450a4', 'Rain'], ['#00e000', 'Tropical rain'], ['#ff3232', 'Thunderstorm'], ['#960096', 'Hail']]);
+  else if (rx.mode === 'total') k = ramp('#0000ff,#00a8ff,#00ff40,#d8ff00,#ff9000,#ff0000', ['Less', 'More']);
+  else if (rx.mode === 'cloud' && rx.vis === false) k = ramp('#555,#eee 30%,#2a2aff 45%,#00c040 65%,#e0ff00 85%,#ff3000', ['Low clouds', 'High storm clouds']);
+  else if (rx.mode === 'wind') k = sw([['#00c814', 'Toward the radar'], ['#b40000', 'Away from it']]);
+  rxEl('rx-key').innerHTML = k;
+}
+function rxStation() {
+  var near = function(L2) { var c = rx.map.getCenter(), b = null, bd = 5; L2.forEach(function(s) { var d = Math.hypot(s.lat - c.lat, (s.lon - c.lng) * Math.cos(c.lat * Math.PI / 180)); if (d < bd) { bd = d; b = s; } }); return b; };
+  if (rx.sites) return Promise.resolve(near(rx.sites));
+  return fetch('https://api.weather.gov/radar/stations?stationType=WSR-88D').then(function(r) { return r.json(); }).then(function(d) { rx.sites = d.features.map(function(f) { return { id: f.properties.id, name: f.properties.name, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }; }); return near(rx.sites); }).catch(function() { return null; });
+}
+
+// ── Warnings and storm reports ──
+var RX_WCOL = { 'Tornado Warning': '#ff2d2d', 'Severe Thunderstorm Warning': '#ffd400', 'Flash Flood Warning': '#39e600', 'Snow Squall Warning': '#ff7ae0' };
+function rxExtras(box, reg) {
+  if (rx.wl) { rx.wold = rx.wl; rx.wl = null; }
+  var drop = function() { if (rx.wold) { rx.map.removeLayer(rx.wold); rx.wold = null; } };
+  if (rx.warn && reg) {
+    rx.wl = L.imageOverlay('https://mapservices.weather.noaa.gov/eventdriven/rest/services/WWA/watch_warn_adv/MapServer/export?bbox=' + box.e + '&bboxSR=3857&imageSR=3857&size=' + box.w + ',' + box.h + '&format=png32&transparent=true&f=image', box.b, { opacity: rx.mode === 'cloud' ? 0.35 : 0.2, pane: 'rxw' });
+    rx.wl.on('load', drop); rx.wl.on('error', drop); rx.wl.addTo(rx.map);
+    if (!rx.wat || Date.now() - rx.wat > 120000) {
+      rx.wat = Date.now();
+      fetch('https://api.weather.gov/alerts/active?status=actual&event=' + encodeURIComponent(Object.keys(RX_WCOL).join(',')), { headers: { Accept: 'application/geo+json' } }).then(function(r) { return r.json(); }).then(function(d) {
+        rx.polys.clearLayers(); if (!rx.warn) return;
+        (d.features || []).forEach(function(f) { if (f.geometry) L.geoJSON(f, { pane: 'rxv', interactive: false, style: { color: RX_WCOL[f.properties.event] || '#fff', weight: 3, fill: false } }).addTo(rx.polys); });
+      }).catch(function() {});
+    }
+  } else { drop(); rx.polys.clearLayers(); rx.wat = 0; }
+}
+var RX_RCOL = { T: '#ff2d2d', H: '#39e600', G: '#ffd400', D: '#ffd400', N: '#ffd400', O: '#ffd400', S: '#dbe9ff', E: '#38bdf8', F: '#38bdf8', R: '#38bdf8' };
+function rxReports() {
+  rx.dots.clearLayers(); if (!rx.rep) return;
+  fetch(RX_IEM + 'geojson/lsr.php?hours=12').then(function(r) { return r.json(); }).then(function(d) {
+    if (!rx.rep) return;
+    d.features.forEach(function(f) {
+      var p = f.properties;
+      L.circleMarker([p.lat, p.lon], { radius: 6, color: '#000', weight: 1.5, fillColor: RX_RCOL[p.type] || '#c4b5fd', fillOpacity: 1, pane: 'rxv', bubblingMouseEvents: false }).on('click', function() { rxReport(p); }).addTo(rx.dots);
     });
-    L.marker([city.latitude,city.longitude],{icon}).addTo(group).bindPopup(`<b>${city.name}</b>${city.admin1?', '+city.admin1:''}`);
+    if (!d.features.length) rxCard('<strong>No storm reports in the last 12 hours</strong>');
+  }).catch(function() { rx.rep = false; rxEl('rx-rep').setAttribute('aria-pressed', false); rxCard('<strong>Storm reports are not available right now</strong>'); });
+}
+var RX_WORD = { 'TSTM WND GST': 'Thunderstorm wind gust', 'TSTM WND DMG': 'Thunderstorm wind damage', 'NON-TSTM WND GST': 'Wind gust', 'NON-TSTM WND DMG': 'Wind damage', 'MARINE TSTM WIND': 'Thunderstorm wind at sea' };
+function rxReport(p) {
+  var w = RX_WORD[p.typetext] || p.typetext.charAt(0) + p.typetext.slice(1).toLowerCase(), t = new Date(p.valid), h = t.getHours();
+  rxCard('<strong>' + b2Esc(w) + (p.magnitude ? ', ' + b2Esc(p.magnitude) + ' ' + b2Esc(p.unit === 'inch' ? 'in' : p.unit === 'mile' ? 'mi' : p.unit || '') : '') + '</strong>' + b2Esc(p.city) + ', ' + b2Esc(p.st) + ' at ' + (h % 12 || 12) + ':' + ('0' + t.getMinutes()).slice(-2) + (h < 12 ? 'am' : 'pm') + (p.remark ? '<br>' + b2Esc(p.remark) : ''));
+}
+
+// ── Tap anywhere: weather and alerts at that spot ──
+function rxCard(h) { var c = rxEl('rx-card'); c.hidden = false; c.innerHTML = h + '<button type="button" class="b2-ib x" aria-label="Close" onclick="rxUnspot()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'; }
+function rxUnspot() { rxEl('rx-card').hidden = true; if (rx.spot) { rx.map.removeLayer(rx.spot); rx.spot = null; } }
+function rxSpot(ll) {
+  var k = rx.spk = (rx.spk || 0) + 1, lon = L.latLng(ll).wrap().lng, q = ll.lat.toFixed(3) + '&longitude=' + lon.toFixed(3);
+  if (rx.spot) rx.map.removeLayer(rx.spot);
+  rx.spot = L.circleMarker(ll, { radius: 9, color: '#fff', weight: 3, fill: false, pane: 'rxv', interactive: false }).addTo(rx.map);
+  rxCard('<strong>Checking this spot</strong>');
+  var j = function(u) { return fetch(u).then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; }); };
+  Promise.all([j('https://api.open-meteo.com/v1/forecast?latitude=' + q + '&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m&hourly=precipitation&past_hours=24&forecast_hours=24&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto'), j('https://api.weather.gov/alerts/active?status=actual&point=' + ll.lat.toFixed(4) + ',' + lon.toFixed(4))]).then(function(r) {
+    if (k !== rx.spk || rxEl('rx-card').hidden) return;
+    var w = r[0], a = r[1] && r[1].features || [], h = '';
+    if (w && w.current) {
+      var P = w.hourly.precipitation, s = function(x) { return x.reduce(function(m, v) { return m + (v || 0); }, 0); }, b = s(P.slice(0, 24)), n = s(P.slice(24));
+      var A = function(v, w) { return (v >= 0.01 ? v.toFixed(2) + ' in' : 'none') + ' ' + w; };
+      h = '<strong>' + hxT(w.current.temperature_2m) + ', ' + WMO_DESC(w.current.weather_code).toLowerCase() + '</strong>Wind ' + Math.round(w.current.wind_speed_10m) + ' mph, gusts ' + Math.round(w.current.wind_gusts_10m) + '<br>Rain and melted snow: ' + A(b, 'past 24 hours, ') + A(n, 'next 24 hours');
+    } else h = '<strong>No weather for this spot right now</strong>';
+    a.slice(0, 4).forEach(function(f, i) { _alertDetailMap['rx' + i] = { f: f, city: { name: 'This spot' } }; h += '<button type="button" class="al" onclick="openAlertDetail(\'rx' + i + '\')">' + b2Esc(f.properties.event) + '</button>'; });
+    rxCard(h);
   });
-  _radarLayers.cities = group;
-  if (document.getElementById('rl-cities').classList.contains('on')) group.addTo(_radarMap);
 }
 
-function loadRadarReports() {
-  const layer = L.imageOverlay(`https://www.spc.noaa.gov/climo/reports/today.gif?_=${Math.floor(Date.now()/3600000)}`, [[20,-125.5],[50.5,-64.5]], { opacity:0.75, zIndex:25 });
-  _radarLayers.reports = layer;
-  if (document.getElementById('rl-reports').classList.contains('on')) layer.addTo(_radarMap);
-}
-
-function updateRadarLayer(id, on) {
-  const layer = _radarLayers[id];
-  if (!layer || !_radarMap) return;
-  if (on) { if (!_radarMap.hasLayer(layer)) layer.addTo(_radarMap); }
-  else    { if (_radarMap.hasLayer(layer))  _radarMap.removeLayer(layer); }
-}
+// ── Wiring ──
+rxEl('radar-close').onclick = closeRadar;
+rxEl('rx-modes').addEventListener('click', function(e) { var b = e.target.closest('[data-m]'); if (!b) return; rxStop(); rx.mode = b.getAttribute('data-m'); rx.frames.forEach(function(f) { if (f.layer) rx.map.removeLayer(f.layer); }); rxClearOld(); rx.frames = []; rxShell(); if (rx.map) rxBuild(); });
+rxEl('rx-zoom').addEventListener('click', function(e) { var b = e.target.closest('[data-z]'), c = cities[active]; if (!b || !rx.map) return; var z = b.getAttribute('data-z'); if (z === 'us') rx.map.fitBounds([[25, -124], [49, -67]], { animate: false }); else rx.map.setView(c ? [c.latitude, c.longitude] : rx.map.getCenter(), +z, { animate: false }); });
+rxEl('rx-warn').onclick = function() { rx.warn = !rx.warn; this.setAttribute('aria-pressed', rx.warn); rx.wat = 0; if (rx.map) rxExtras(rxBox(), rxRegion()); };
+rxEl('rx-rep').onclick = function() { rx.rep = !rx.rep; this.setAttribute('aria-pressed', rx.rep); if (rx.map) rxReports(); };
+rxEl('rx-play').onclick = function() { if (rx.play) rxStop(); else rxPlay(); };
+rxEl('rx-now').onclick = function() { rxStop(); rxShow(rx.nowI); };
+(function() {
+  var l = rxEl('rx-line'), down = false, at = function(e) { var r = l.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 416; rxShow(Math.max(0, Math.min(rx.frames.length - 1, Math.round((x - 8) / 400 * (rx.frames.length - 1))))); rxPump(); };
+  l.addEventListener('pointerdown', function(e) { down = true; rxStop(); try { l.setPointerCapture(e.pointerId); } catch (x) {} at(e); });
+  l.addEventListener('mousedown', function(e) { e.preventDefault(); });
+  l.addEventListener('pointermove', function(e) { if (down) at(e); });
+  ['pointerup', 'pointercancel'].forEach(function(n) { l.addEventListener(n, function() { down = false; }); });
+  l.addEventListener('keydown', function(e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); rxStop(); rxShow(Math.max(0, Math.min(rx.frames.length - 1, rx.i + d))); rxPump(); } });
+})();
 
 // ─────────────────── MAIN ALERT BANNER ───────────────────
 let _dismissedAlerts = new Set();
@@ -9614,9 +9503,7 @@ async function buildAstroPanel(city) {
       minZoom: 1, maxZoom: 5
     }).setView([issData.latitude, issData.longitude], 2);
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      subdomains: 'abcd', maxZoom: 6
-    }).addTo(map);
+    b2Base(map);
 
     // Must call after container is painted
     setTimeout(() => {
