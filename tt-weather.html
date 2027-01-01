@@ -237,97 +237,11 @@ html, body {
 
 
 
-.outlook-btn {
-  background: rgba(var(--accent-rgb),0.1);
-  border: 1px solid rgba(var(--accent-rgb),0.35);
-  color: #93c5fd;
-  font-family: var(--sans); font-size: 0.74rem; font-weight: 600;
-  padding: 0.3rem 0.85rem;
-  border-radius: 2rem; cursor: pointer;
-  transition: all 0.18s; white-space: nowrap;
-}
-.outlook-btn:hover { background: rgba(var(--accent-rgb),0.18); border-color: var(--accent); color: var(--accent); }
-.outlook-btn:disabled { opacity: 0.5; cursor: wait; }
-
 /* Refresh pill — spins the ↻ icon while data is loading */
 #refresh-btn .refresh-icon { display: inline-block; transition: transform 0.2s; }
 #refresh-btn.refreshing .refresh-icon { animation: refreshSpin 0.8s linear infinite; }
 @keyframes refreshSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-/* Outlook content */
-.outlook-section { margin-bottom: 1.1rem; }
-.outlook-section-hd {
-  font-size: 0.6rem; text-transform: uppercase;
-  letter-spacing: 0.13em; color: var(--muted);
-  font-weight: 700; margin-bottom: 0.5rem;
-  display: flex; align-items: center; gap: 0.4rem;
-}
-.outlook-body {
-  font-size: 0.82rem; line-height: 1.7;
-  color: var(--text);
-}
-.outlook-body p { margin: 0 0 0.65rem; }
-.outlook-body p:last-child { margin-bottom: 0; }
-.outlook-highlight {
-  background: rgba(var(--accent-rgb),0.08);
-  border-left: 3px solid var(--accent);
-  border-radius: 0 0.5rem 0.5rem 0;
-  padding: 0.55rem 0.85rem;
-  font-size: 0.78rem; line-height: 1.6;
-  margin-bottom: 0.85rem;
-}
-.outlook-stat-row {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(100px,1fr));
-  gap: 0.45rem; margin-bottom: 0.85rem;
-}
-.outlook-stat {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid var(--card-border);
-  border-radius: 0.65rem; padding: 0.5rem 0.65rem;
-}
-.outlook-stat-lbl { font-size: 0.57rem; text-transform:uppercase; letter-spacing:0.09em; color:var(--muted); font-weight:700; }
-.outlook-stat-val { font-family:var(--mono); font-size:0.88rem; font-weight:700; margin-top:0.15rem; }
-.outlook-generated { font-size:0.58rem; color:rgba(238,242,255,0.2); font-family:var(--mono); margin-top:0.85rem; padding-top:0.65rem; border-top:1px solid var(--card-border); }
-
-/* ── OUTLOOK: section heading ── */
-.ol-sec-hd { font-size:0.6rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); font-weight:700; margin:1rem 0 0.55rem; display:flex; align-items:center; gap:0.35rem; }
-
-/* ── OUTLOOK: 48h timeline ribbon ── */
-.ol-ribbon { display:flex; gap:2px; overflow-x:auto; padding:0.3rem 0 0.5rem; scrollbar-width:thin; -webkit-overflow-scrolling:touch; }
-.ol-rib-col { flex:0 0 auto; width:30px; display:flex; flex-direction:column; align-items:center; gap:0.15rem; padding:0.25rem 0; border-radius:0.45rem; }
-.ol-rib-col.daybreak { border-left:1px dashed rgba(255,255,255,0.14); }
-.ol-rib-hr { font-family:var(--mono); font-size:0.46rem; color:var(--muted); }
-.ol-rib-ico { font-size:0.78rem; line-height:1; }
-.ol-rib-temp { font-family:var(--mono); font-size:0.54rem; font-weight:700; }
-.ol-rib-bar { width:100%; height:3px; border-radius:2px; margin-top:0.1rem; }
-
-/* ── OUTLOOK: precip timeline ── */
-.ol-precip-wrap { margin:0.2rem 0 0.3rem; }
-.ol-precip-bar { display:flex; gap:1px; height:18px; border-radius:0.4rem; overflow:hidden; }
-.ol-precip-seg { flex:1; }
-.ol-precip-axis { display:flex; justify-content:space-between; font-family:var(--mono); font-size:0.5rem; color:var(--muted); margin-top:0.2rem; }
-
-/* ── OUTLOOK: best/worst windows ── */
-.ol-window { display:flex; align-items:flex-start; gap:0.55rem; padding:0.6rem 0.75rem; border-radius:0.7rem; margin-bottom:0.5rem; }
-.ol-window.best  { background:rgba(74,222,128,0.08);  border:1px solid rgba(74,222,128,0.25); }
-.ol-window.worst { background:rgba(248,113,113,0.08); border:1px solid rgba(248,113,113,0.25); }
-.ol-window-ico { font-size:1.1rem; line-height:1.2; flex-shrink:0; }
-.ol-window-ttl { font-size:0.7rem; font-weight:700; margin-bottom:0.12rem; }
-.ol-window-sub { font-size:0.62rem; color:var(--muted); line-height:1.45; }
-
-/* ── OUTLOOK: activity scores ── */
-.ol-activity-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:0.45rem; }
-.ol-activity { background:rgba(255,255,255,0.04); border:1px solid var(--card-border); border-radius:0.65rem; padding:0.55rem 0.4rem; text-align:center; }
-.ol-activity-ico { font-size:1.25rem; line-height:1; }
-.ol-activity-name { font-size:0.54rem; color:var(--muted); margin-top:0.2rem; font-weight:600; }
-.ol-activity-rating { font-size:0.6rem; font-weight:700; margin-top:0.18rem; font-family:var(--mono); }
-
-/* ── OUTLOOK: sun + pressure rows ── */
-.ol-info-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; }
-.ol-info-card { background:rgba(255,255,255,0.04); border:1px solid var(--card-border); border-radius:0.7rem; padding:0.6rem 0.75rem; }
-.ol-info-lbl { font-size:0.54rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); font-weight:700; margin-bottom:0.3rem; }
-.ol-info-row { display:flex; justify-content:space-between; font-family:var(--mono); font-size:0.66rem; margin-bottom:0.15rem; }
-.ol-info-row span:first-child { color:var(--muted); }
 header {
   display: flex; flex-direction: column; gap: 0.55rem;
   padding: 1rem 0 0.85rem;
@@ -2393,18 +2307,18 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 #aqi-map, #smoke-map, #rx-map { background: #15181f !important; }
 
 /* ═══════════ STORMS 2027 ═══════════ */
-:is(#storm-page, #air-page) { position: fixed; inset: 0; z-index: 210; display: flex; flex-direction: column; background: var(--bg); color: var(--text); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(14px); transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; font-family: var(--sans); font-variant-numeric: tabular-nums; }
-:is(#storm-page, #air-page).open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity 0.2s, transform 0.2s; }
-@media (prefers-reduced-motion: reduce) { :is(#storm-page, #air-page), :is(#storm-page, #air-page).open { transition: none; transform: none; } }
+:is(#storm-page, #air-page, #outlook-page) { position: fixed; inset: 0; z-index: 210; display: flex; flex-direction: column; background: var(--bg); color: var(--text); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(14px); transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+:is(#storm-page, #air-page, #outlook-page).open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity 0.2s, transform 0.2s; }
+@media (prefers-reduced-motion: reduce) { :is(#storm-page, #air-page, #outlook-page), :is(#storm-page, #air-page, #outlook-page).open { transition: none; transform: none; } }
 .sx-head { flex: none; width: 100%; max-width: 560px; margin: 0 auto; box-sizing: border-box; padding: env(safe-area-inset-top, 0px) 16px 0; }
-:is(#storm-page, #air-page) .hx-head { display: flex; flex-direction: row; align-items: center; justify-content: space-between; height: 52px; margin: 0 -10px 0 0; padding: 0; border: 0; }
-:is(#storm-page, #air-page) .hx-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-:is(#sx-search, #ax-search) { padding-top: 12px; }
-:is(#sx-search, #ax-search) .search-in { font-family: var(--sans); font-size: 16px; }
-:is(#sx-found, #ax-found) .hcr-item { font-size: 16px; padding: 10px 4px; cursor: pointer; }
-:is(#sx-body, #ax-body) { flex: 1; min-height: 0; overflow-y: auto; }
+:is(#storm-page, #air-page, #outlook-page) .hx-head { display: flex; flex-direction: row; align-items: center; justify-content: space-between; height: 52px; margin: 0 -10px 0 0; padding: 0; border: 0; }
+:is(#storm-page, #air-page, #outlook-page) .hx-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:is(#sx-search, #ax-search, #ox-search) { padding-top: 12px; }
+:is(#sx-search, #ax-search, #ox-search) .search-in { font-family: var(--sans); font-size: 16px; }
+:is(#sx-found, #ax-found, #ox-found) .hcr-item { font-size: 16px; padding: 10px 4px; cursor: pointer; }
+:is(#sx-body, #ax-body, #ox-body) { flex: 1; min-height: 0; overflow-y: auto; }
 .sx-in { max-width: 560px; margin: 0 auto; padding: 4px 16px calc(40px + env(safe-area-inset-bottom, 0px)); }
-:is(#sx-body, #ax-body) .b2-btn { width: 100%; margin-top: 16px; }
+:is(#sx-body, #ax-body, #ox-body) .b2-btn { width: 100%; margin-top: 16px; }
 .sx-odds { display: grid; grid-template-columns: 74px minmax(0, 1fr) 76px; align-items: center; gap: 0 10px; margin-top: 8px; font-size: 16px; font-weight: 600; min-height: 30px; }
 .sx-odds i { display: block; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.1); overflow: hidden; }
 .sx-odds u { display: block; height: 12px; border-radius: 6px; text-decoration: none; }
@@ -2428,7 +2342,7 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 .sx-at { display: block; width: 100%; min-height: 48px; margin-top: 10px; padding: 8px 14px; border: 1px solid #fbbf24; border-radius: 10px; background: none; color: #ffd873; font-family: var(--sans); font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; }
 .sx-at span { display: block; font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.8); }
 :is(#sx-mapbox, #ax-mapbox) { flex: 1; min-height: 0; position: relative; margin-top: 12px; }
-:is(#sx-mapbox, #ax-mapbox)[hidden], :is(#sx-body, #ax-body)[hidden] { display: none; }
+:is(#sx-mapbox, #ax-mapbox)[hidden], :is(#sx-body, #ax-body, #ox-body)[hidden] { display: none; }
 :is(#sx-map, #ax-map) { position: absolute; inset: 0; z-index: 0; background: #15181f !important; }
 :is(#sx-map, #ax-map) .leaflet-control-container { display: none; }
 .sx-mtop, .sx-mbot { position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none; }
@@ -2448,8 +2362,8 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 :is(#sx-card, #ax-card) strong { display: block; font-size: 19px; line-height: 1.25; padding-right: 36px; color: #fff; }
 :is(#sx-card, #ax-card) .x { position: absolute; right: 2px; top: 2px; }
 :is(#sx-card, #ax-card) .sx-at { min-height: 44px; margin-top: 8px; font-size: 15px; }
-:is(#storm-page, #air-page) :focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
-@media (max-height: 620px) { :is(#storm-page, #air-page) .hx-head { height: 46px; } :is(#storm-page, #air-page) .hx-tabs { margin-top: 8px; } #sx-mkey .rx-src { display: none; } }
+:is(#storm-page, #air-page, #outlook-page) :focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+@media (max-height: 620px) { :is(#storm-page, #air-page, #outlook-page) .hx-head { height: 46px; } :is(#storm-page, #air-page, #outlook-page) .hx-tabs { margin-top: 8px; } #sx-mkey .rx-src { display: none; } }
 @media (min-width: 760px) { .sx-mbot { left: auto; width: 460px; } }
 @media (max-height: 520px) and (min-width: 700px) { .sx-mbot { left: auto; right: 0; width: 380px; } .sx-mtop { right: 380px; } .sx-days { border-radius: 0 0 10px 0; } }
 
@@ -2481,6 +2395,51 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 #ax-range { display: block; width: 100%; height: 36px; margin: 4px 0 0; accent-color: #68a7fa; touch-action: none; }
 #ax-key { margin-top: 10px; }
 #ax-key p:not(.rx-src) { margin: 0 0 8px; font-size: 15.5px; line-height: 1.35; font-weight: 600; color: #fff; }
+
+/* ═══════════ NEXT 48 HOURS 2027 ═══════════ (shares the Storms page layout) */
+#ox-head { transition: background 0.25s; position: relative; z-index: 2; }
+#outlook-page.sky .hx-cities button { color: #fff; border-bottom-color: rgba(255,255,255,0.3); }
+#outlook-page.sky .hx-cities button.on { border-bottom-color: #fff; }
+#outlook-page .b2-note { display: block; }
+.ox-al { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; margin-top: 10px; padding: 7px 12px; border: 1px solid #fbbf24; border-radius: 10px; background: rgba(10,13,20,0.72); color: #ffd873; font-family: var(--sans); font-size: 15px; line-height: 1.25; font-weight: 600; text-align: left; cursor: pointer; }
+.ox-al span { color: #fff; font-weight: 500; white-space: nowrap; }
+#ox-sky { position: relative; max-width: 560px; margin: 0 auto; }
+#ox-sky > svg { display: block; width: 100%; font-family: var(--sans); -webkit-user-select: none; user-select: none; }
+#ox-lab { transition: opacity 0.18s; }
+#ox-sky.scrub #ox-lab { opacity: 0.16; }
+#ox-rule { position: absolute; left: 0; right: 0; top: 0; height: 0; pointer-events: none; display: none; }
+#ox-sky.scrub #ox-rule { display: block; }
+#ox-rule::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: rgba(255,255,255,0.75); }
+#ox-rule i { position: absolute; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%; background: #fff; border: 3px solid #0b1020; box-sizing: border-box; }
+#ox-rule div { position: absolute; left: 12px; max-width: calc(100% - 92px); padding: 8px 12px; border-radius: 10px; background: rgba(8,11,20,0.9); font-size: 15px; line-height: 1.3; font-weight: 500; color: rgba(255,255,255,0.88); }
+#ox-rule strong { display: block; font-size: 18px; color: #fff; }
+#ox-grip { position: absolute; right: 2px; top: 0; width: 48px; height: 48px; margin-top: -24px; border: 0; background: none; padding: 0; display: grid; place-items: center; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
+#ox-grip span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #0b1020; box-shadow: 0 1px 6px rgba(0,0,0,0.4); }
+.ox-in { max-width: 560px; margin: 0 auto; padding: 16px 16px calc(40px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; }
+.ox-in .hx-big { margin-top: 0; }
+.ox-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.78); }
+.ox-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.ox-acts { position: relative; margin-top: 12px; padding-top: 24px; }
+.ox-bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.ox-dn { position: absolute; top: 2px; font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.78); padding-left: 5px; white-space: nowrap; }
+.ox-dn.n { padding: 0; color: #fff; }
+.ox-a { position: relative; }
+.ox-a > button { display: block; width: 100%; border: 0; background: none; color: #fff; font-family: var(--sans); text-align: left; padding: 11px 0 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ox-a .r { display: flex; align-items: center; gap: 8px; }
+.ox-a .r svg { flex: none; }
+.ox-a .r b { flex: none; font-size: 17px; font-weight: 700; }
+.ox-a .r span { flex: 1; text-align: right; font-size: 15px; line-height: 1.2; font-weight: 500; color: rgba(255,255,255,0.84); }
+.ox-bar { display: block; width: 100%; height: 18px; margin-top: 8px; }
+.ox-a.on { margin: 2px -10px; padding: 0 10px; border-radius: 10px; background: #1b1d24; }
+.ox-more { padding: 0 0 12px; }
+.ox-more .hx-read { min-height: 24px; margin: 0; font-size: 15px; }
+.ox-more .hx-read strong { font-size: 16px; }
+.ox-more .hx-svg { margin-top: 2px; }
+.ox-more p { margin: 6px 0 0; font-size: 15px; line-height: 1.42; font-weight: 500; color: rgba(255,255,255,0.84); }
+.ox-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ox-pick button { min-height: 44px; display: flex; align-items: center; gap: 7px; padding: 0 13px 0 10px; border: 1px solid rgba(255,255,255,0.28); border-radius: 10px; background: none; color: rgba(255,255,255,0.84); font-family: var(--sans); font-size: 15px; font-weight: 600; cursor: pointer; }
+.ox-pick button[aria-pressed="true"] { background: #68a7fa; border-color: #68a7fa; color: #061020; }
+@media (prefers-reduced-motion: reduce) { #ox-head, #ox-lab { transition: none; } }
 </style>
 
 <!-- PWA -->
@@ -2536,7 +2495,7 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
     <div class="sheet-head"><h3>More</h3><button class="modal-close" data-b2close aria-label="Close">✕</button></div>
     <div class="sheet-body b2-rows">
       <h4>Forecast</h4>
-      <button class="b2-row" id="outlook-btn"><span><b>24 to 48 hour outlook</b><span>Best and worst windows, activities</span></span></button>
+      <button class="b2-row" id="outlook-btn"><span><b>Next 48 hours</b><span>The sky hour by hour, and when to do things</span></span></button>
       <button class="b2-row" data-b2go="compare"><span><b>Compare cities</b><span>Side by side, with a comfort score</span></span></button>
       <button class="b2-row" data-b2go="share"><span><b>Share this forecast</b><span id="share-btn">Send a link to the city you have open</span></span></button>
       <h4>Look back</h4>
@@ -2675,20 +2634,6 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
     <div class="sheet-body" id="astro-panel">
       <div style="font-size:0.78rem;color:var(--muted);text-align:center;padding:2rem 0">Loading sky data…</div>
     </div>
-  </div>
-</div>
-
-<!-- 24-48hr Outlook Modal -->
-<div class="overlay" id="outlook-overlay">
-  <div class="modal modal-lg" style="max-height:88vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.08) transparent">
-    <div class="modal-head" style="position:sticky;top:0;background:var(--modal-bg);z-index:10;padding-bottom:0.65rem;border-bottom:1px solid var(--card-border);margin-bottom:0.85rem">
-      <div>
-        <h3 id="outlook-title">☁️ 24–48 Hour Outlook</h3>
-        <div id="outlook-city" style="font-size:0.68rem;color:var(--muted);margin-top:0.1rem"></div>
-      </div>
-      <button class="modal-close" id="outlook-close">✕</button>
-    </div>
-    <div id="outlook-content"><div style="font-size:0.78rem;color:var(--muted)">Loading your outlook…</div></div>
   </div>
 </div>
 
@@ -2833,6 +2778,17 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 <div id="dm-tooltip" class="dm-tooltip"></div>
 
 <!-- Storms -->
+<!-- Next 48 hours -->
+<div id="outlook-page" role="dialog" aria-label="Next 48 hours">
+  <div class="sx-head" id="ox-head">
+    <header class="hx-head"><h2>Next 48 hours</h2><button class="b2-ib" id="ox-close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="hx-cities" id="ox-cities"></div>
+    <div id="ox-search" hidden><div class="search-row"><input class="search-in" id="ox-in" placeholder="Any city" autocomplete="off" aria-label="Search any city"><button class="search-go" id="ox-go">Search</button></div><div id="ox-found"></div></div>
+    <div id="ox-alert"></div>
+  </div>
+  <div id="ox-body"></div>
+</div>
+
 <div id="storm-page" role="dialog" aria-label="Storms">
   <div class="sx-head">
     <header class="hx-head"><h2>Storms</h2><button class="b2-ib" id="sx-close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
@@ -6585,6 +6541,32 @@ hxEl('ax-me').onclick = function() {
 };
 
 // ─────────────────── TRIP PLANNER ───────────────────
+// Storm risk at a stop, from its alerts and storm fuel
+function slRiskScore(alerts, capeNow) {
+  let score = 0, reasons = [];
+  for (const a of alerts) {
+    const ev = (a.properties?.event||'').toLowerCase();
+    if (ev.includes('tornado warning'))             { score += 45; reasons.push('Tornado Warning'); break; }
+    if (ev.includes('tornado watch'))               { score += 30; reasons.push('Tornado Watch'); break; }
+    if (ev.includes('severe thunderstorm warning')) { score = Math.max(score,25); reasons.push('SVR T-Storm Warning'); }
+    if (ev.includes('severe thunderstorm watch'))   { score = Math.max(score,15); reasons.push('SVR T-Storm Watch'); }
+  }
+  if (capeNow != null) {
+    if (capeNow >= 3000)      { score += 35; reasons.push(`Extreme CAPE ${capeNow} J/kg`); }
+    else if (capeNow >= 2000) { score += 25; reasons.push(`High CAPE ${capeNow} J/kg`); }
+    else if (capeNow >= 1000) { score += 15; reasons.push(`Moderate CAPE ${capeNow} J/kg`); }
+    else if (capeNow >= 500)  { score += 7;  reasons.push(`Low CAPE ${capeNow} J/kg`); }
+  }
+  score = Math.min(100, score + 5);
+  const label = score>=75?'Significant':score>=55?'Elevated':score>=35?'Marginal':score>=15?'Low':'Minimal';
+  const color = score>=75?'#ef4444':score>=55?'#f97316':score>=35?'#eab308':score>=15?'#a3e635':'#22c55e';
+  const msg   = score>=75?'Significant tornado potential. Monitor warnings closely.'
+               :score>=55?'Environment favorable for tornado development.'
+               :score>=35?'Conditions may support isolated rotating storms.'
+               :'No significant severe weather signals at this time.';
+  return { score, label, color, msg, reasons };
+}
+
 let _tripFrom = null, _tripTo = null;
 let _tripGeoFrom = [], _tripGeoTo = [];
 
@@ -6973,507 +6955,304 @@ document.addEventListener('DOMContentLoaded', () => {
 // Also init immediately since DOMContentLoaded may have already fired
 setTimeout(() => { initTripSearch('from'); initTripSearch('to'); }, 100);
 
-// ─────────────────── 24-48HR OUTLOOK ───────────────────
-document.getElementById('outlook-btn').addEventListener('click', function() { b2CloseSheets(); openOutlook(); });
-document.getElementById('outlook-close').addEventListener('click', closeOutlook);
-document.getElementById('outlook-overlay').addEventListener('click', e => { if (e.target === document.getElementById('outlook-overlay')) closeOutlook(); });
-function closeOutlook() { document.getElementById('outlook-overlay').classList.remove('open'); }
+// ─────────────────── NEXT 48 HOURS 2027 ───────────────────
+// Top: one tall sky, now at the top and 48 hours from now at the bottom, with the temperature drawn down it.
+// Below: the best hours for each activity. Forecast: Open-Meteo. Alerts: National Weather Service.
+var ox = { city: null, tok: 0, sel: 'grill', d: null };
+var OX_IC = {
+  dog: 'M4 13l2-6 3 2h5l4-4 1 3 2 1v3h-4v8M8 20v-6h7M4 13v3', run: 'M14 4.5v.01M8 21l3-5-3-3 2-5 4 1 2 3h3M11 8L7 9l-1 3M8 13l4 3-1 5', grill: 'M4 9h16a8 8 0 0 1-16 0M9 16l-3 5M15 16l3 5M9 3v2M12 2v3M15 3v2',
+  yard: 'M12 3v11M6 21v-4a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4M10 21v-7M14 21v-7', car: 'M4 16v-4l2-5h12l2 5v4H4zM7 16v2M17 16v2M4 12h16', photo: 'M4 8h4l2-3h4l2 3h4v11H4zM12 16.5a3 3 0 1 0 0-6a3 3 0 0 0 0 6',
+  star: 'M12 3l2.6 5.7 6.2.7-4.6 4.2 1.3 6.1L12 16.6 6.5 19.7l1.3-6.1L3.2 9.4l6.2-.7z', bike: 'M6 20a3.5 3.5 0 1 0 0-7a3.5 3.5 0 1 0 0 7M18 20a3.5 3.5 0 1 0 0-7a3.5 3.5 0 1 0 0 7M6 16.5L9.5 9H16l2 7.5M9.5 9l3.5 7.5H6M16 9l-1-3h2.5M8 7h3',
+  mow: 'M3 15h12v3H3zM6 21v.01M13 21v.01M15 15l5-11h2M5 15v-4h6l1 4', golf: 'M9 20V3l8 4-8 4M5 20c2-1.5 10-1.5 13 0', patio: 'M12 3v18M3 10a9 7 0 0 1 18 0zM8 21h8', pool: 'M3 17c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M3 21c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M8 14V6a2 2 0 0 1 4 0M16 14V6a2 2 0 0 1 4 0M8 10h8',
+  fish: 'M3 12c4-6 10-6 14 0-4 6-10 6-14 0M17 12l4-4v8zM7.5 11v.01', park: 'M5 21L9 4h6l4 17M7 13h10M12 4v9M10 17h4v-4h-4z'
+};
+// when: light (sun up, or close to it), dark, gold (an hour after sunrise and before sunset) or [first hour, last hour].
+// t: okay from, best from, best to, okay to. g: best and okay gusts.
+var OX_ACT = {
+  dog: { n: 'Walk the dog', w: [6, 22], t: [20, 42, 78, 88], g: [25, 40] }, run: { n: 'Run', w: 'light', t: [25, 42, 70, 84], g: [20, 32] }, grill: { n: 'Grill', w: [11, 20], t: [40, 50, 95, 103], g: [20, 30] },
+  yard: { n: 'Yard work', w: 'light', t: [38, 48, 82, 92], g: [22, 35] }, car: { n: 'Wash the car', w: 'light', t: [40, 45, 95, 105], g: [20, 32], dry: 1, c: 'pop' }, photo: { n: 'Photos', w: 'gold', t: [-40, -10, 100, 120], g: [30, 45], sky: 'mix', c: 'cl' },
+  star: { n: 'Stargaze', w: 'dark', t: [-20, 10, 100, 120], g: [25, 40], sky: 'clear', c: 'cl' }, bike: { n: 'Bike', w: 'light', t: [40, 52, 84, 94], g: [16, 26] }, mow: { n: 'Mow', w: 'light', t: [45, 52, 86, 95], g: [22, 35], wet: 1 },
+  golf: { n: 'Golf', w: 'light', t: [44, 55, 88, 97], g: [16, 26] }, patio: { n: 'Eat outside', w: [11, 21], t: [55, 64, 85, 93], g: [16, 24] }, pool: { n: 'Pool or lake', w: 'light', t: [76, 83, 104, 112], g: [18, 28] },
+  fish: { n: 'Fish', w: 'light', t: [34, 48, 86, 96], g: [15, 25] }, park: { n: 'Playground', w: 'light', t: [42, 56, 84, 93], g: [20, 32] }
+};
+var OX_COL = ['rgba(255,255,255,0.1)', '#94751f', '#4ade80'];
+function oxActs() { try { var a = JSON.parse(localStorage.getItem('ttwx_acts')); if (Array.isArray(a)) return a.filter(function(k) { return OX_ACT[k]; }); } catch (e) {} return ['dog', 'run', 'grill', 'yard', 'car', 'photo', 'star']; }
 
-// ═══════════════ OUTLOOK FEATURE BUILDERS ═══════════════
-function _olWmoIcon(code, isDay) {
-  if (code === 0) return isDay ? '☀️' : '🌙';
-  if (code <= 2)  return isDay ? '🌤️' : '🌙';
-  if (code === 3) return '☁️';
-  if (code <= 48) return '🌫️';
-  if (code <= 67) return '🌧️';
-  if (code <= 77) return '❄️';
-  if (code <= 82) return '🌧️';
-  if (code <= 86) return '🌨️';
-  return '⛈️';
+// ── Data ──
+function oxGet(c) {
+  return sxMemo('OX' + hxKey(c), 15, function() {
+    return sxJ('https://api.open-meteo.com/v1/forecast?latitude=' + c.latitude + '&longitude=' + c.longitude + '&current=temperature_2m,apparent_temperature,weather_code&hourly=temperature_2m,apparent_temperature,precipitation_probability,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m,snowfall&daily=sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto&forecast_days=4').then(function(d) { if (!d || !d.hourly || !d.hourly.time || !d.current) throw new Error('forecast'); return d; });
+  }).catch(function(e) { var a = cities[active]; if (_lastWx && a && hxKey(a) === hxKey(c)) return _lastWx; throw e; });   // the main screen's forecast covers this city if the download fails
 }
-function _olTempColor(t) {
-  return t<=25?'#bfdbfe':t<=40?'#93c5fd':t<=55?'#60a5fa':t<=68?'#4ade80':t<=80?'#fbbf24':t<=92?'#fb923c':'#ef4444';
+function oxBuild(w) {
+  var now = b2Now(w), q = w.hourly, D = { now: now, h: [], sun: [] }, i, num = function(a, i, z) { return a && a[i] != null ? a[i] : z; };
+  for (i = 0; i < w.daily.time.length; i++) if (w.daily.sunrise && w.daily.sunrise[i] && w.daily.sunset[i] && b2Ms(w.daily.sunset[i]) > b2Ms(w.daily.sunrise[i])) D.sun.push([b2Ms(w.daily.sunrise[i]), b2Ms(w.daily.sunset[i])]);
+  for (i = 0; i < q.time.length && D.h.length < 48; i++) {
+    var ms = b2Ms(q.time[i]); if (ms <= now - 3600000 || q.temperature_2m[i] == null) continue;
+    var code = num(q.weather_code, i, 0), wi = num(q.wind_speed_10m, i, 0);
+    D.h.push({ ms: ms, hr: new Date(ms).getUTCHours(), t: q.temperature_2m[i], f: num(q.apparent_temperature, i, q.temperature_2m[i]), pop: num(q.precipitation_probability, i, 0), code: code, cl: num(q.cloud_cover, i, { sun: 10, part: 50 }[b2Kind(code)] || 95), w: wi, g: Math.max(wi, num(q.wind_gusts_10m, i, wi)), sn: num(q.snowfall, i, 0) });
+  }
+  if (D.h.length < 24) throw new Error('short');
+  // The first point is right now, not the top of the hour
+  var z = D.h[0]; if (w.current.temperature_2m != null) { z.t = w.current.temperature_2m; z.f = w.current.apparent_temperature == null ? z.t : w.current.apparent_temperature; z.code = w.current.weather_code == null ? z.code : w.current.weather_code; }
+  z.at = now; D.h.forEach(function(h) { h.at = h.at || h.ms; h.T = Math.round(h.t); h.li = oxLight(D, h.ms + 1800000); });
+  return D;
 }
-function _olPopColor(p) {
-  return p>=70?'#3b82f6':p>=50?'#60a5fa':p>=25?'#93c5fd':p>=10?'rgba(147,197,253,0.45)':'rgba(255,255,255,0.06)';
+// 2 sun up, 1 close to sunrise or sunset, 0 dark
+function oxLight(D, ms) { var s = D.sun, i; for (i = 0; i < s.length; i++) { if (ms >= s[i][0] && ms <= s[i][1]) return 2; if (ms > s[i][0] - 2700000 && ms < s[i][1] + 2700000) return 1; } if (!s.length) { var h = new Date(ms).getUTCHours(); return h >= 7 && h < 18 ? 2 : 0; } return 0; }
+function oxDay(D, ms, cap) { var k = b2DayOf(ms) - b2DayOf(D.now), d = new Date(ms); return k === 0 ? (cap && d.getUTCHours() >= 17 ? 'Tonight' : cap ? 'Today' : d.getUTCHours() >= 17 ? 'tonight' : 'today') : k === 1 ? (cap ? 'Tomorrow' : 'tomorrow') : B2_DAYS[d.getUTCDay()]; }
+function oxHr(ms) { var h = new Date(ms).getUTCHours(); return h === 0 ? 'midnight' : h === 12 ? 'noon' : b2Hr(ms); }
+function oxTo(a, b) { var x = oxHr(a), y = oxHr(b); return (b - a < 43200000 && x.slice(-2) === y.slice(-2) && /\d/.test(x) && /\d/.test(y) ? x.slice(0, -2) : x) + ' to ' + y; }
+function oxDeg(t) { return String(Math.round(t)).replace('-', '−') + '°'; }
+function oxRuns(h, f) { var o = [], r = null; h.forEach(function(x, i) { if (f(x, i)) { if (r && r.b === i - 1) r.b = i; else o.push(r = { a: i, b: i }); } }); return o; }
+
+// ── Page ──
+function openOutlook(c) { c = c && c.latitude != null ? c : cities[active]; if (c) ox.city = { name: c.name, latitude: c.latitude, longitude: c.longitude }; hxEl('outlook-page').classList.add('open'); oxShow(); }
+function closeOutlook() { if (!hxEl('outlook-page').classList.contains('open')) return; hxEl('outlook-page').classList.remove('open'); hxEl('ox-search').hidden = true; clearTimeout(ox.back); ox.tok++; oxTheme(''); }
+function oxTheme(col) { if (col) { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', col); } else updateThemeColor(); }
+function oxShell() {
+  var list = cities.slice(), same = function(c) { return ox.city && hxKey(c) === hxKey(ox.city); }; if (ox.city && !list.some(same)) list.push(ox.city); ox.list = list;
+  hxEl('ox-cities').innerHTML = list.map(function(c, i) { return '<button type="button" data-oc="' + i + '" class="' + (same(c) ? 'on' : '') + '" aria-pressed="' + !!same(c) + '">' + b2Esc(c.name) + '</button>'; }).join('') + '<button type="button" class="hx-find" data-oc="find" aria-label="Search any city"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5L20 20"/></svg></button>';
 }
-function _olHourLabel(h) {
-  const hr = h % 24;
-  if (hr === 0) return '12a';
-  if (hr === 12) return '12p';
-  return hr < 12 ? hr + 'a' : (hr - 12) + 'p';
+function oxPlain() { ox.d = null; ox.top = ''; oxHead(); }
+function oxShow() {
+  var tok = ++ox.tok, el = hxEl('ox-body'), c = ox.city; oxShell(); hxEl('ox-alert').innerHTML = ''; clearTimeout(ox.back);
+  if (!c) { oxPlain(); el.innerHTML = '<div class="ox-in"><p class="hx-wait">Search for a city to see its next 48 hours.</p></div>'; hxEl('ox-search').hidden = false; return; }
+  oxPlain(); el.innerHTML = '<div class="ox-in"><div class="hx-wait"><div class="spin"></div>Loading the next 48 hours</div></div>'; el.scrollTop = 0;
+  oxGet(c).then(function(w) {
+    if (tok !== ox.tok) return; ox.d = oxBuild(w);
+    el.innerHTML = '<div id="ox-sky"></div><div class="ox-in" id="ox-plan"></div>'; oxSky(); oxPlan(); el.scrollTop = 0;
+    if (sxUS(c.latitude, c.longitude)) sxHere(c.latitude, c.longitude).then(function(a) {
+      if (tok !== ox.tok || !a.length) return; var p = a[0].properties, n = a.length - 1, e = Date.parse(p.ends || p.expires), off = b2Now(w) - Date.now();
+      hxEl('ox-alert').innerHTML = '<button type="button" class="ox-al">' + b2Esc(p.event) + (e ? ' until ' + oxHr(e + off) + (b2DayOf(e + off) !== b2DayOf(ox.d.now) ? ' ' + oxDay(ox.d, e + off).replace(' tonight', '') : '') : '') + (n ? ', and ' + n + ' more' : '') + '<span>Details</span></button>'; oxSky();
+    }).catch(function() {});
+  }).catch(function() { if (tok === ox.tok) { oxPlain(); el.innerHTML = '<div class="ox-in"><div class="hx-wait">The forecast didn’t load. Check your connection, or try again in a minute.<br><button class="b2-btn" type="button" onclick="oxShow()">Try again</button></div></div>'; } });
+}
+// The header takes the sky's color until the sky scrolls away
+function oxHead() {
+  var s = hxEl('ox-sky'), sky = !!(s && ox.top && hxEl('ox-body').scrollTop < s.offsetHeight - 30), p = hxEl('outlook-page');
+  p.classList.toggle('sky', sky); hxEl('ox-head').style.background = sky ? ox.top : '';
+  if (p.classList.contains('open')) oxTheme(sky ? ox.top : getComputedStyle(p).backgroundColor);
 }
 
-// 1. 48-hour timeline ribbon — temp + icon per hour, with min/max temp scaling for a bar
-function buildOutlookRibbon(next48) {
-  if (!next48.length) return '';
-  const temps = next48.map(h => h.temp);
-  const tMin = Math.min(...temps), tMax = Math.max(...temps);
-  const range = Math.max(tMax - tMin, 1);
-  let html = '<div class="ol-sec-hd">📈 48-Hour Timeline</div>';
-  html += '<div class="ol-ribbon">';
-  let lastDay = next48[0].dt.getDate();
-  // Sample every hour but cap to ~48
-  next48.slice(0, 48).forEach(h => {
-    const isNewDay = h.dt.getDate() !== lastDay;
-    if (isNewDay) lastDay = h.dt.getDate();
-    const isDay = h.hr >= 6 && h.hr < 20;
-    const barH = 3 + Math.round(((h.temp - tMin) / range) * 9);
-    html += '<div class="ol-rib-col' + (isNewDay ? ' daybreak' : '') + '">';
-    html += '<div class="ol-rib-hr">' + _olHourLabel(h.hr) + '</div>';
-    html += '<div class="ol-rib-ico">' + _olWmoIcon(h.code, isDay) + '</div>';
-    html += '<div class="ol-rib-temp" style="color:' + _olTempColor(h.temp) + '">' + h.temp + '°</div>';
-    html += '<div class="ol-rib-bar" style="height:' + barH + 'px;background:' + _olTempColor(h.temp) + '"></div>';
-    html += '</div>';
+// ── The tall sky ──
+function oxTint(D, h, ms) {
+  var c = b2SkyColors(ms, 1), k = h.cl / 100, kind = b2Kind(h.code), col = b2Mix(c.top, c.low, c.d > 0.95 ? 0.22 : 0.55);
+  col = b2Mix(col, b2Mix('#12172a', kind === 'storm' ? '#333c50' : kind === 'snow' ? '#5f7388' : kind === 'rain' ? '#3b4d61' : '#4a6076', c.d), Math.min(0.9, Math.max(0, (k - 0.3) * 1.15))); return { col: col, d: c.d };
+}
+var _oxCtx = null;
+function oxWide(t, s, w) { if (!_oxCtx) _oxCtx = document.createElement('canvas').getContext('2d'); _oxCtx.font = (w || 600) + ' ' + s + 'px ' + getComputedStyle(hxEl('outlook-page')).fontFamily; return _oxCtx.measureText(t).width; }
+function oxEvents(D) {
+  var H = D.h, n = H.length, E = [], hi = 0, lo = 0, i, by = {}, wd = function(ms) { return B2_DAYS[new Date(ms).getUTCDay()]; };
+  H.forEach(function(h, i) { if (h.t > H[hi].t) hi = i; if (h.t < H[lo].t) lo = i; (by[b2DayOf(h.ms)] = by[b2DayOf(h.ms)] || []).push(i); });
+  var flat = H[hi].T === H[lo].T, sky = WMO_DESC(H[0].code).toLowerCase();
+  E.push({ i: 0, n: 1, t: 'Now, ' + (hi === 0 && !flat ? 'the warmest it gets' : lo === 0 && !flat ? 'the coldest it gets' : sky) });
+  if (hi && !flat) E.push({ i: hi, n: 1, t: (H[hi].T >= 90 ? 'Hottest' : 'Warmest') + ', at ' + oxHr(H[hi].ms) });
+  if (lo && !flat) E.push({ i: lo, n: 1, t: 'Coldest, at ' + oxHr(H[lo].ms) });
+  // Rain, snow and storms
+  var wet = oxRuns(H, function(h) { return h.pop >= 15 && b2Kind(h.code) !== 'sun' && (h.code >= 51 || h.pop >= 25) || h.code >= 51 && h.pop >= 15; }), W = [];
+  wet.forEach(function(r) { var p = W[W.length - 1]; if (p && r.a - p.b <= 3) p.b = r.b; else W.push(r); });
+  W.forEach(function(r) {
+    var s = H.slice(r.a, r.b + 1), pk = r.a, sn = 0, k = '', c = { storm: 0, snow: 0, rain: 0 }; s.forEach(function(h, j) { if (h.pop > H[pk].pop) pk = r.a + j; sn += h.sn; var q = b2Kind(h.code); if (c[q] != null) c[q]++; });
+    k = c.storm ? 'storms' : c.snow && c.rain ? 'rain and snow' : c.snow ? 'snow' : c.rain ? 'rain' : H[pk].t <= 33 ? 'snow' : 'rain'; r.k = k; r.p = H[pk].pop;
+    var p = Math.round(r.p), tx = (p >= 60 ? sxCap(k) + ' likely' : p >= 30 ? sxCap(k) + ' possible, ' + p + '%' : 'Small chance of ' + k + ', ' + p + '%');
+    E.push({ i: pk, n: 1, w: p + 20, t: tx, t2: p >= 30 ? sxCap(k) + ', ' + p + '%' : sxCap(k) + ' ' + p + '%', sub: (r.a === 0 && r.b === n - 1 ? 'on and off' : r.a === 0 ? 'until ' + oxHr(H[r.b].ms + 3600000) : r.b === n - 1 ? 'from ' + oxHr(H[r.a].ms) + ' on' : oxTo(H[r.a].ms, H[r.b].ms + 3600000)) + (sn >= 0.3 ? ', about ' + (sn < 1 ? 'half an inch' : Math.round(sn) + ' in') : '') });
   });
-  html += '</div>';
-  return html;
+  D.wet = W;
+  // Freezing
+  var fz = oxRuns(H, function(h) { return h.T <= 32; }); D.fz = fz;
+  if (fz.length === 1 && fz[0].a === 0 && fz[0].b === n - 1) E.push({ i: Math.round(n * 0.4), q: 1, t: 'Below freezing the whole time' });
+  else fz.filter(function(r) { return r.b > r.a; }).sort(function(a, b) { return (b.b - b.a) - (a.b - a.a); }).slice(0, 2).forEach(function(r) { E.push({ i: r.a === 0 ? Math.min(2, r.b) : r.a, q: 1, t: r.a === 0 ? 'Freezing until ' + oxHr(H[r.b + 1].ms) : r.b === n - 1 ? 'Freezing from ' + oxHr(H[r.a].ms) + ' on' : 'Freezing, ' + oxTo(H[r.a].ms, H[r.b + 1].ms) }); });
+  // Strongest wind, when it matters
+  var g = 0; H.forEach(function(h, i) { if (h.g > H[g].g) g = i; }); if (H[g].g >= 30) E.push({ i: g, q: 1, t: 'Gusts to ' + Math.round(H[g].g) + ' mph', t2: Math.round(H[g].g) + ' mph gusts' });
+  // Each day's high and each night's low that isn't already marked
+  var day = oxRuns(H, function(h) { return h.hr >= 9 && h.hr < 19; }), nt = oxRuns(H, function(h) { return h.hr >= 19 || h.hr < 9; });
+  day.forEach(function(r) { if (r.b - r.a < 4) return; var m = r.a; for (i = r.a; i <= r.b; i++) if (H[i].t > H[m].t) m = i; if (m === n - 1 || m === 0) return; if (Math.abs(m - hi) > 4) E.push({ i: m, n: 1, t: wd(H[m].ms) + '’s high' }); });
+  nt.forEach(function(r) { if (r.b - r.a < 5) return; var m = r.a; for (i = r.a; i <= r.b; i++) if (H[i].t < H[m].t) m = i; if (m === n - 1 || m === 0) return; if (Math.abs(m - lo) > 4) E.push({ i: m, n: 1, t: (H[m].hr >= 19 ? wd(H[m].ms) + ' night’s low' : wd(H[m].ms) + '’s low') }); });
+  E.push({ i: n - 1, n: 1, t: '' });
+  // Clouds arriving or clearing in daylight
+  for (i = 2; i < n - 3; i++) if (H[i].li === 2) { var a = (H[i - 1].cl + H[i - 2].cl) / 2, b = (H[i + 1].cl + H[i + 2].cl) / 2; if (a < 55 && b >= 70 && H[i].cl >= 60) { E.push({ i: i, q: 1, t: 'Clouds move in' }); i += 12; } else if (a >= 75 && b < 45) { E.push({ i: i, q: 1, t: 'Sky clears' }); i += 12; } }
+  return E;
 }
-
-// 2. Hourly precip timeline bar — 48 segments colored by precip probability
-function buildOutlookPrecipBar(next48) {
-  if (!next48.length) return '';
-  const anyPrecip = next48.some(h => h.pop >= 10);
-  let html = '<div class="ol-sec-hd">🌧 Precip Probability · Next 48h</div>';
-  html += '<div class="ol-precip-wrap">';
-  if (!anyPrecip) {
-    html += '<div style="font-size:0.66rem;color:var(--muted);font-family:var(--mono);padding:0.3rem 0">☀️ Dry through the entire period — no measurable precip chance.</div>';
-  } else {
-    html += '<div class="ol-precip-bar">';
-    next48.slice(0, 48).forEach(h => {
-      html += '<div class="ol-precip-seg" style="background:' + _olPopColor(h.pop) + '" title="' + _olHourLabel(h.hr) + ': ' + h.pop + '%"></div>';
-    });
-    html += '</div>';
-    // Axis labels: now, +12, +24, +36, +48
-    const lbl = (n) => next48[n] ? _olHourLabel(next48[n].hr) : '';
-    html += '<div class="ol-precip-axis"><span>Now</span><span>' + lbl(12) + '</span><span>' + lbl(24) + '</span><span>' + lbl(36) + '</span><span>' + lbl(Math.min(47,next48.length-1)) + '</span></div>';
-  }
-  html += '</div>';
-  return html;
-}
-
-// 3. Best / worst windows — score each daylight hour, find contiguous good/bad stretches
-function buildOutlookWindows(next48) {
-  if (next48.length < 4) return '';
-  // Score each hour 0-100 for general outdoor pleasantness
-  const score = (h) => {
-    let s = 100;
-    s -= h.pop * 0.7;                          // precip chance hurts most
-    if (h.temp < 32) s -= (32 - h.temp) * 1.5; // cold penalty
-    else if (h.temp > 90) s -= (h.temp - 90) * 1.8; // heat penalty
-    else if (h.temp >= 60 && h.temp <= 78) s += 6;  // ideal band bonus
-    s -= Math.max(0, h.gust - 15) * 1.2;       // wind penalty above 15
-    if (h.code >= 95) s -= 40;                 // thunderstorm
-    else if (h.code >= 71 && h.code <= 77) s -= 20; // snow
-    if (h.hr < 6 || h.hr >= 21) s -= 30;       // overnight less useful
-    return Math.max(0, Math.min(100, s));
-  };
-  const scored = next48.slice(0, 48).map(h => ({ ...h, s: score(h) }));
-
-  // Find best contiguous run (length >=2) and worst run among daytime-ish hours
-  function findRun(arr, mode) {
-    let best = null, cur = null;
-    arr.forEach((h, i) => {
-      const good = mode === 'best' ? h.s >= 65 : h.s <= 40;
-      if (good) {
-        if (!cur) cur = { start: i, end: i, sum: h.s };
-        else { cur.end = i; cur.sum += h.s; }
-      } else {
-        if (cur && (cur.end - cur.start) >= 1) {
-          const len = cur.end - cur.start + 1;
-          const avg = cur.sum / len;
-          if (!best || (mode==='best' ? avg*len > best.score : avg*len < best.score)) {
-            best = { ...cur, score: avg*len, avg };
-          }
-        }
-        cur = null;
-      }
-    });
-    if (cur && (cur.end - cur.start) >= 1) {
-      const len = cur.end - cur.start + 1; const avg = cur.sum/len;
-      if (!best || (mode==='best' ? avg*len > best.score : avg*len < best.score)) best = { ...cur, score: avg*len, avg };
-    }
-    return best;
-  }
-
-  const fmtRange = (a, b) => {
-    const da = scored[a].dt, db = scored[b].dt;
-    const dayLbl = (d) => {
-      const today = new Date(); today.setHours(0,0,0,0);
-      const diff = Math.round((new Date(d).setHours(0,0,0,0) - today)/86400000);
-      return diff === 0 ? '' : diff === 1 ? (d.toLocaleDateString([], {weekday:'short'}) + ' ') : (d.toLocaleDateString([], {weekday:'short'}) + ' ');
-    };
-    return dayLbl(da) + _olHourLabel(da.getHours()) + '–' + _olHourLabel(db.getHours() + 1);
-  };
-  const describe = (run) => {
-    const hrs = scored.slice(run.start, run.end + 1);
-    const avgTemp = Math.round(hrs.reduce((a,h)=>a+h.temp,0)/hrs.length);
-    const maxPop = Math.max(...hrs.map(h=>h.pop));
-    const maxGust = Math.max(...hrs.map(h=>h.gust));
-    const stormy = hrs.some(h=>h.code>=95);
-    const parts = [avgTemp + '°'];
-    if (maxPop >= 30) parts.push(maxPop + '% rain');
-    if (stormy) parts.push('storms');
-    if (maxGust >= 25) parts.push(maxGust + ' mph gusts');
-    else if (maxPop < 20 && !stormy) parts.push('calm & dry');
-    return parts.join(' · ');
-  };
-
-  const best = findRun(scored, 'best');
-  const worst = findRun(scored, 'worst');
-  if (!best && !worst) return '';
-
-  let html = '<div class="ol-sec-hd">🎯 Best & Worst Windows</div>';
-  if (best) {
-    html += '<div class="ol-window best"><span class="ol-window-ico">✅</span><div><div class="ol-window-ttl" style="color:#4ade80">Best: ' + fmtRange(best.start, best.end) + '</div><div class="ol-window-sub">' + describe(best) + '</div></div></div>';
-  }
-  if (worst && !(best && worst.start === best.start)) {
-    html += '<div class="ol-window worst"><span class="ol-window-ico">⚠️</span><div><div class="ol-window-ttl" style="color:#f87171">Avoid: ' + fmtRange(worst.start, worst.end) + '</div><div class="ol-window-sub">' + describe(worst) + '</div></div></div>';
-  }
-  return html;
-}
-
-// 4. Activity suitability scores
-function buildOutlookActivities(next48, days) {
-  // Use the daytime hours of the next 48 for activity assessment
-  const dayHrs = next48.slice(0, 48).filter(h => h.hr >= 7 && h.hr <= 19);
-  if (!dayHrs.length) return '';
-  const maxPop = Math.max(...dayHrs.map(h=>h.pop));
-  const maxGust = Math.max(...dayHrs.map(h=>h.gust));
-  const maxUv = Math.max(...dayHrs.map(h=>h.uv || 0));
-  const avgTemp = Math.round(dayHrs.reduce((a,h)=>a+h.temp,0)/dayHrs.length);
-  const stormy = dayHrs.some(h=>h.code>=95);
-  const snowy  = dayHrs.some(h=>h.code>=71 && h.code<=77);
-
-  const rate = (good, fair) => good ? {t:'Good',c:'#4ade80'} : fair ? {t:'Fair',c:'#fbbf24'} : {t:'Poor',c:'#f87171'};
-
-  // Running: comfortable temp, low rain, moderate wind
-  const running = rate(
-    maxPop < 30 && avgTemp >= 35 && avgTemp <= 78 && maxGust < 25 && !stormy,
-    maxPop < 50 && avgTemp >= 25 && avgTemp <= 88 && !stormy
-  );
-  // Grilling: dry, not too windy
-  const grilling = rate(
-    maxPop < 25 && maxGust < 20 && !stormy,
-    maxPop < 45 && maxGust < 30 && !stormy
-  );
-  // Driving: clear visibility, no storms/snow/high wind
-  const driving = rate(
-    maxPop < 40 && maxGust < 35 && !stormy && !snowy,
-    maxPop < 70 && maxGust < 50 && !snowy
-  );
-  // Photography (golden hour): clear-ish skies, low rain
-  const photo = rate(
-    maxPop < 25 && avgTemp >= 20 && !stormy,
-    maxPop < 50 && !stormy
-  );
-  // Outdoor work: comfortable, dry, low UV danger, manageable wind
-  const work = rate(
-    maxPop < 30 && avgTemp >= 35 && avgTemp <= 88 && maxGust < 30 && maxUv < 8 && !stormy,
-    maxPop < 55 && avgTemp >= 25 && avgTemp <= 95 && maxGust < 40 && !stormy
-  );
-
-  const acts = [
-    {ico:'🏃', name:'Running', r:running},
-    {ico:'🍖', name:'Grilling', r:grilling},
-    {ico:'🚗', name:'Driving', r:driving},
-    {ico:'📸', name:'Photo', r:photo},
-    {ico:'🛠️', name:'Outdoor Work', r:work}
-  ];
-  let html = '<div class="ol-sec-hd">🎽 Activity Outlook · Daytime</div>';
-  html += '<div class="ol-activity-grid">';
-  acts.forEach(a => {
-    html += '<div class="ol-activity"><div class="ol-activity-ico">' + a.ico + '</div><div class="ol-activity-name">' + a.name + '</div><div class="ol-activity-rating" style="color:' + a.r.c + '">' + a.r.t + '</div></div>';
+function oxSky() {
+  var el = hxEl('ox-sky'), D = ox.d; if (!el || !D) return;
+  var H = D.h, n = H.length, W = Math.max(280, Math.min(560, el.clientWidth || 448)), room = hxEl('ox-body').clientHeight, top = 32, ph = Math.max(15.5, Math.min(21, (room - 46 - top - 34) / (n - 1))), span = (H[n - 1].ms - D.now) / 3600000, Y = function(ms) { return top + (ms - D.now) / 3600000 * ph; }, tall = Math.round(top + span * ph + 34);
+  var mn = Infinity, mx = -Infinity; H.forEach(function(h) { mn = Math.min(mn, h.t); mx = Math.max(mx, h.t); }); if (mx - mn < 14) { var pad = (14 - mx + mn) / 2; mn -= pad; mx += pad; }
+  var xl = W * 0.235, xr = W - 82, X = function(t) { return xl + (t - mn) / (mx - mn) * (xr - xl); }, o = '', i, st = '', y, back = _b2Sun;
+  _b2Sun = D.sun.length ? D.sun : null;
+  try {
+    for (y = 0; y <= tall + 7; y += 8) { var ms = D.now + (Math.min(y, tall) - top) / ph * 3600000, f = Math.max(0, Math.min(n - 1, (ms - H[0].ms) / 3600000)), a = Math.floor(f), b = Math.min(n - 1, a + 1), h = { cl: H[a].cl + (H[b].cl - H[a].cl) * (f - a), code: H[Math.round(f)].code }, c = oxTint(D, h, Math.max(D.now, ms)); if (!y) ox.top = c.col; st += '<stop offset="' + Math.min(1, y / tall).toFixed(4) + '" stop-color="' + c.col + '"/>'; }
+    o = '<defs><linearGradient id="oxg" x1="0" y1="0" x2="0" y2="1">' + st + '</linearGradient><radialGradient id="oxs"><stop offset="0" stop-color="#fff6dc" stop-opacity="0.95"/><stop offset="0.22" stop-color="#ffe3a0" stop-opacity="0.5"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient><radialGradient id="oxw"><stop offset="0" stop-color="#ff9a56" stop-opacity="0.75"/><stop offset="0.5" stop-color="#ff9a56" stop-opacity="0.3"/><stop offset="1" stop-color="#ff9a56" stop-opacity="0"/></radialGradient><radialGradient id="oxc"><stop offset="0" stop-color="#e6edf3"/><stop offset="0.55" stop-color="#e6edf3" stop-opacity="0.5"/><stop offset="1" stop-color="#e6edf3" stop-opacity="0"/></radialGradient></defs><rect width="' + W + '" height="' + tall + '" fill="url(#oxg)"/>';
+    for (i = 0; i < n; i += 2) { var q = H[i].cl; if (q < 45) continue; var dd = b2SkyColors(H[i].at, 1).d; o += '<ellipse cx="' + (b2Rnd(i + 33) * W).toFixed(0) + '" cy="' + (Y(H[i].at) + 8).toFixed(0) + '" rx="' + (W * 0.42).toFixed(0) + '" ry="17" fill="url(#oxc)" opacity="' + ((q - 30) / 70 * (0.12 + 0.34 * dd)).toFixed(2) + '"/>'; }
+  } finally { _b2Sun = back; }
+  // Sunrise and sunset
+  var boxes = [], lab = '', hit = function(r) { return boxes.some(function(b) { return r[0] < b[2] && r[2] > b[0] && r[1] < b[3] && r[3] > b[1]; }); }, suns = [];
+  D.sun.forEach(function(s) { [0, 1].forEach(function(k) { var y = Y(s[k]); if (y < top + 4 || y > tall - 26) return; var j = Math.max(0, Math.min(n - 1, Math.round((y - top) / ph))), v = 1 - Math.max(0, H[j].cl - 40) / 100; boxes.push([W - 24, y - 10, W, y + 10]); suns.push([y, (k ? 'Sunset ' : 'Sunrise ') + b2Clock(s[k])]); o += '<ellipse cx="' + W + '" cy="' + y.toFixed(1) + '" rx="' + (W * 0.95).toFixed(0) + '" ry="40" fill="url(#oxw)" opacity="' + v.toFixed(2) + '"/><circle cx="' + (W - 12) + '" cy="' + y.toFixed(1) + '" r="30" fill="url(#oxs)" opacity="' + v.toFixed(2) + '"/><circle cx="' + (W - 12) + '" cy="' + y.toFixed(1) + '" r="8" fill="#fff3cf" opacity="' + Math.max(0.6, v).toFixed(2) + '"/>'; }); });
+  // Rain and snow where they're in the forecast
+  var E = oxEvents(D), dr = '', fl = '';
+  var mark = o.length;
+  // Days down the left edge
+  var days = [], x32 = mn < 32 && mx > 32 && D.fz.length ? X(32) : 0;
+  H.forEach(function(h, i) { if (i && h.hr === 0) { var y = Y(h.ms); days.push(y); var nm = B2_DAYS[new Date(h.ms).getUTCDay()]; o += hxLine(16, y - 9, W - 16, y - 9, '#fff', 1, 'stroke-opacity="0.32"'); lab += hxTx(16, y + 8, nm, { c: '#fff', s: 15, w: 700 }); boxes.push([14, y - 8, 20 + oxWide(nm, 15, 700), y + 13]); } });
+  H.forEach(function(h, i) { if (!i || h.hr % 3 || h.hr === 0) return; var y = Y(h.ms); if (y < top + 14 || days.some(function(d) { return Math.abs(d - y) < 24; })) return; lab += hxTx(16, y + 5, b2Hr(h.ms), { s: 14, c: 'rgba(255,255,255,0.86)' }); boxes.push([14, y - 7, 48, y + 7]); });
+  // The temperature line
+  var P = H.map(function(h) { return [X(h.t), Y(h.at)]; }), d = 'M' + P[0][0].toFixed(1) + ' ' + P[0][1].toFixed(1);
+  for (i = 0; i < n - 1; i++) { var p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(n - 1, i + 2)], dy = (p2[1] - p1[1]) / 3, tg = function(a, b, c) { return (b[0] - a[0]) * (c[0] - b[0]) <= 0 ? 0 : (c[0] - a[0]) / Math.max(1, c[1] - a[1]); }; d += 'C' + (p1[0] + tg(p0, p1, p2) * dy).toFixed(1) + ' ' + (p1[1] + dy).toFixed(1) + ' ' + (p2[0] - tg(p1, p2, p3) * dy).toFixed(1) + ' ' + (p2[1] - dy).toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1); }
+  if (x32) { var za = Y(H[D.fz[0].a].at) - ph, zb = Y(H[D.fz[D.fz.length - 1].b].at) + ph; o += hxLine(x32, Math.max(top, za), x32, Math.min(tall - 30, zb), '#bcd9ff', 1, 'stroke-opacity="0.55" stroke-dasharray="3 5"'); }
+  o += '<path d="' + d + '" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';
+  P.forEach(function(p, i) { if (i < n - 1) { var q = P[i + 1]; [0, 0.5].forEach(function(f) { var x = p[0] + (q[0] - p[0]) * f, y = p[1] + (q[1] - p[1]) * f; boxes.push([x - 4, y - 3, x + 4, y + 3]); }); } });
+  // Labels, most important first. One that won't fit anywhere is left out.
+  var rim = W - 54;
+  E.forEach(function(e) {
+    var p = P[e.i], num = e.n ? oxDeg(H[e.i].t) : '', nw = num ? oxWide(num, 23, 700) + 7 : 0, done = false, tries = [e.t].concat(e.t2 ? [e.t2] : []), all = num;
+    if (e.n && E.some(function(x) { return x.ok && x.n && Math.abs(x.i - e.i) < 2; })) { num = all = ''; nw = 0; if (!e.w) return; }
+    (e.w && all ? [all, ''] : [all]).forEach(function(u) { num = u; nw = u ? oxWide(u, 23, 700) + 7 : 0; tries.forEach(function(t) {
+      if (done) return; var tw = t ? Math.max(oxWide(t, 15), e.sub ? oxWide(e.sub, 14, 500) : 0) : 0, w = nw + tw, side = p[0] > W * 0.55 ? [-1, 1] : [1, -1], y0 = e.sub ? 10 : 11, y1 = e.sub ? 24 : 11;
+      (num ? [[0, 14], [0, 20], [8, 20], [-8, 20], [0, 32], [14, 28], [-14, 28], [20, 40], [-20, 40]] : [[0, 14], [14, 14], [-14, 14], [0, 26], [28, 14], [-28, 14], [28, 40], [-28, 40]]).forEach(function(og) { side.forEach(function(s) { var off = og[0], gap = og[1];
+        if (done) return; var x = s > 0 ? p[0] + gap : p[0] - gap - w, y = p[1] + off, r = [x - 2, y - y0, x + w + 2, y + y1]; if (x < 50 || x + w > (e.i < 2 ? rim : W - 10) || y + y1 > tall - 6 || hit(r)) return;
+        done = e.ok = true; boxes.push(r); if (num) { lab += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5.5" fill="#fff" stroke="#0b1020" stroke-width="2"/>'; }
+        var xn = s > 0 ? x : x + w - nw + 7, xt = s > 0 ? x + nw : x + tw;
+        if (num) lab += hxTx(xn, y + 8, num, { s: 23, w: 700, c: '#fff' }); if (t) lab += hxTx(xt, y + 5, t, { s: 15, c: '#fff', a: s > 0 ? '' : 'end' }); if (e.sub) lab += hxTx(xt, y + 20, e.sub, { s: 14, w: 500, c: 'rgba(255,255,255,0.9)', a: s > 0 ? '' : 'end' });
+      }); });
+    }); });
   });
-  html += '</div>';
-  return html;
+  suns.forEach(function(s) { var w = oxWide(s[1], 14), y = s[0]; [[W - 31 - w, 0], [W - 30 - w, 17], [W - 30 - w, -17], [56, 0], [56, 16], [56, -16]].some(function(a) { var r = [a[0] - 2, y + a[1] - 8, a[0] + w + 2, y + a[1] + 8]; if (hit(r)) return false; boxes.push(r); lab += hxTx(a[0], y + a[1] + 5, s[1], { s: 14, c: '#ffe2c2' }); return true; }); });
+  // Stars, rain and snow go in last, around the labels
+  var fx = ''; _b2Sun = D.sun.length ? D.sun : null;
+  try { for (i = 0; i < 260; i++) { y = b2Rnd(i + 90) * tall; var hi = Math.max(0, Math.min(n - 1, Math.round((y - top) / ph))), s = b2SkyColors(D.now + (y - top) / ph * 3600000, 1), op = Math.max(0, 1 - s.d * 2.2) * Math.max(0, 1 - H[hi].cl / 75) * (0.35 + b2Rnd(i + 300) * 0.65); if (op > 0.06 && !hit([b2Rnd(i) * W - 1, y - 1, b2Rnd(i) * W + 1, y + 1])) fx += '<circle cx="' + (b2Rnd(i) * W).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (0.6 + b2Rnd(i + 200) * 0.9).toFixed(2) + '" fill="#fff" opacity="' + op.toFixed(2) + '"/>'; } } finally { _b2Sun = back; }
+  D.wet.forEach(function(r, k) { var y0 = Y(H[r.a].at), y1 = Y(H[r.b].ms + 3600000), m = Math.round((y1 - y0) / 100 * (10 + r.p * 0.9) * W / 448); for (var i = 0; i < Math.min(260, m); i++) { var x = b2Rnd(i + k * 50 + 5) * W, y = y0 + b2Rnd(i + k * 50 + 455) * (y1 - y0), sn = r.k === 'snow' || (r.k === 'rain and snow' && i % 2); if (y > tall - 12 || hit([x - 5, y - 2, x + 2, y + 11])) continue; if (sn) fl += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (1 + b2Rnd(i + 800) * 1.4).toFixed(1) + '"/>'; else dr += 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'l-3 10'; } });
+  if (dr) fx += '<path d="' + dr + '" stroke="#a9d0ff" stroke-width="1.7" stroke-linecap="round" opacity="0.6"/>'; if (fl) fx += '<g fill="#fff" opacity="0.75">' + fl + '</g>';
+  o = o.slice(0, mark) + fx + o.slice(mark);
+  el.style.height = tall + 'px';
+  el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + tall + '" height="' + tall + '" role="img" aria-label="' + b2Esc('The next 48 hours. ' + E.filter(function(e) { return e.ok && e.t; }).map(function(e) { return (e.n ? oxDeg(H[e.i].t) + ' ' : '') + e.t; }).join('. ')) + '">' + o + '<g id="ox-lab">' + lab + '</g></svg><div id="ox-rule" aria-hidden="true"><i></i><div></div></div><button type="button" id="ox-grip" role="slider" aria-label="Hour" aria-valuemin="0" aria-valuemax="' + (n - 1) + '" aria-valuenow="0"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg></span></button>';
+  ox.g = { P: P, Y: Y, W: W, tall: tall, w: W }; ox.i = 0; oxAt(0, true); oxHead(); oxGrip(el);
+}
+function oxAt(i, rest) {
+  var D = ox.d, g = ox.g, h = D.h[i = Math.max(0, Math.min(D.h.length - 1, i))], p = g.P[i], el = hxEl('ox-sky'), r = hxEl('ox-rule'), gr = hxEl('ox-grip'); ox.i = i;
+  gr.style.top = p[1] + 'px'; r.style.top = p[1] + 'px'; r.firstChild.style.left = p[0] + 'px'; el.classList.toggle('scrub', !rest);
+  var say = (i ? oxDay(D, h.ms, 1).replace('Tonight', 'Today') + ' ' + b2Hr(h.ms) : 'Now') + ', ' + oxDeg(h.t); gr.setAttribute('aria-valuenow', i); gr.setAttribute('aria-valuetext', say);
+  var f = Math.round(h.f) !== h.T ? 'feels ' + oxDeg(h.f) + ', ' : ''; r.lastChild.innerHTML = '<strong>' + say + '</strong>' + sxCap(f + WMO_DESC(h.code).toLowerCase()) + '<br>' + Math.round(h.pop) + '% rain or snow, wind ' + Math.round(h.w) + (h.g >= h.w + 5 ? ', gusts ' + Math.round(h.g) : '') + ' mph';
+  var b = r.lastChild, hh = b.offsetHeight || 76, up = p[1] - hh - 12; b.style.top = (up > 4 ? -hh - 12 : 12) + 'px';
+}
+function oxGrip(el) {
+  var gr = hxEl('ox-grip'), down = false, off = 0, near = function(y) { var b = 0, bd = Infinity; ox.g.P.forEach(function(p, i) { var d = Math.abs(p[1] - y); if (d < bd) { bd = d; b = i; } }); return b; }, yOf = function(e) { return (e.clientY - el.getBoundingClientRect().top) * ox.g.tall / el.offsetHeight; }, rest = function(ms) { clearTimeout(ox.back); ox.back = setTimeout(function() { if (hxEl('ox-grip') === gr) oxAt(0, true); }, ms); };
+  gr.addEventListener('pointerdown', function(e) { down = true; clearTimeout(ox.back); off = yOf(e) - ox.g.P[ox.i][1]; try { gr.setPointerCapture(e.pointerId); } catch (x) {} oxAt(ox.i); e.preventDefault(); gr.focus({ preventScroll: true }); });
+  gr.addEventListener('pointermove', function(e) { if (!down) return; oxAt(near(yOf(e) - off)); var b = hxEl('ox-body'), q = b.getBoundingClientRect(); if (e.clientY > q.bottom - 50) b.scrollTop += 8; else if (e.clientY < q.top + 40) b.scrollTop -= 8; });
+  ['pointerup', 'pointercancel'].forEach(function(t) { gr.addEventListener(t, function() { if (down) { down = false; rest(5000); } }); });
+  gr.addEventListener('keydown', function(e) { var k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1, PageDown: 6, PageUp: -6 }[e.key]; if (e.key === 'Home') k = -99; if (e.key === 'End') k = 99; if (!k) return; e.preventDefault(); oxAt(ox.i + k); rest(8000); var b = hxEl('ox-body'), y = ox.g.P[ox.i][1]; if (y < b.scrollTop + 60 || y > b.scrollTop + b.clientHeight - 60) b.scrollTop = y - b.clientHeight / 2; });
+  el.querySelector('svg').addEventListener('click', function(e) { oxAt(near(yOf(e))); rest(6000); });   // a tap works too, and scrolling stays free
 }
 
-// 5. Sun times (today + tomorrow) + 6. Pressure trend
-function buildOutlookSunPressure(daily, next48) {
-  let html = '<div class="ol-sec-hd">🌅 Sun & Pressure</div>';
-  html += '<div class="ol-info-grid">';
-
-  // Sun times
-  const fmtT = (iso) => iso ? new Date(iso).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) : '—';
-  const ghEnd = (iso) => iso ? new Date(new Date(iso).getTime() + 3600000).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) : '—';
-  const ghStart = (iso) => iso ? new Date(new Date(iso).getTime() - 3600000).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) : '—';
-  html += '<div class="ol-info-card">';
-  html += '<div class="ol-info-lbl">☀️ Sun Times</div>';
-  if (daily.sunrise && daily.sunrise[0]) {
-    html += '<div class="ol-info-row"><span>Today rise</span><span style="color:#fb923c">' + fmtT(daily.sunrise[0]) + '</span></div>';
-    html += '<div class="ol-info-row"><span>Today set</span><span style="color:#f97316">' + fmtT(daily.sunset[0]) + '</span></div>';
-    if (daily.sunrise[1]) {
-      html += '<div class="ol-info-row"><span>Tmrw rise</span><span style="color:#fb923c">' + fmtT(daily.sunrise[1]) + '</span></div>';
-      html += '<div class="ol-info-row"><span>Tmrw set</span><span style="color:#f97316">' + fmtT(daily.sunset[1]) + '</span></div>';
-    }
-    html += '<div class="ol-info-row" style="margin-top:0.25rem;padding-top:0.25rem;border-top:1px solid rgba(255,255,255,0.06)"><span>🌇 PM golden</span><span style="color:#fbbf24">' + ghStart(daily.sunset[0]) + '</span></div>';
-  } else {
-    html += '<div style="font-size:0.62rem;color:var(--muted)">Unavailable</div>';
-  }
-  html += '</div>';
-
-  // Pressure trend — compare first available pressure to ~12h out and end
-  html += '<div class="ol-info-card">';
-  html += '<div class="ol-info-lbl">🧭 Pressure Trend</div>';
-  const press = next48.map(h => h.press).filter(p => p != null);
-  if (press.length >= 6) {
-    const start = press[0];
-    const mid = press[Math.min(11, press.length - 1)];
-    const delta = mid - start;
-    let trend, tcol, note;
-    if (delta <= -2) { trend = 'Falling ↓'; tcol = '#f87171'; note = 'Unsettled weather often follows.'; }
-    else if (delta >= 2) { trend = 'Rising ↑'; tcol = '#4ade80'; note = 'Clearing & fair weather likely.'; }
-    else { trend = 'Steady →'; tcol = '#93c5fd'; note = 'Stable conditions expected.'; }
-    html += '<div class="ol-info-row"><span>Now</span><span>' + Math.round(start) + ' hPa</span></div>';
-    html += '<div class="ol-info-row"><span>+12h</span><span>' + Math.round(mid) + ' hPa</span></div>';
-    html += '<div class="ol-info-row"><span>Trend</span><span style="color:' + tcol + ';font-weight:700">' + trend + '</span></div>';
-    html += '<div style="font-size:0.56rem;color:var(--muted);margin-top:0.3rem;line-height:1.4">' + note + '</div>';
-  } else {
-    html += '<div style="font-size:0.62rem;color:var(--muted)">Pressure data unavailable</div>';
-  }
-  html += '</div>';
-
-  html += '</div>';
-  return html;
+// ── When to do things ──
+function oxFeel(h) { return h.t >= 75 ? Math.max(h.t, h.f) : h.t; }
+function oxIn(D, a, h) { var w = a.w; if (w === 'light') return h.li > 0; if (w === 'dark') return !h.li; if (w === 'gold') return D.sun.some(function(s) { var m = h.ms + 1800000; return (m >= s[0] - 600000 && m <= s[0] + 4500000) || (m >= s[1] - 4500000 && m <= s[1] + 600000); }); return h.hr >= w[0] && h.hr < w[1]; }
+// 0 to 2, and what holds it back
+function oxRate(D, a, h, i) {
+  if (!oxIn(D, a, h)) return [0, 'time']; var v = 2, why = '', low = function(x, w) { if (x < v) { v = x; why = w; } }, t = oxFeel(h), c = a.t, H = D.h, j, m = 0;
+  if (h.code >= 95 && h.pop >= 20) low(0, 'storm');
+  low(h.pop < 20 ? 2 : h.pop < 45 ? 1 : 0, 'wet'); low(t < c[0] || t > c[3] ? 0 : t < c[1] || t > c[2] ? 1 : 2, t < c[1] ? 'cold' : 'hot'); low(h.g <= a.g[0] ? 2 : h.g <= a.g[1] ? 1 : 0, 'wind');
+  if (a.sky === 'clear') low(h.cl <= 25 ? 2 : h.cl <= 55 ? 1 : 0, 'cloud'); if (a.sky === 'mix') low(h.cl <= 70 ? 2 : h.cl <= 92 ? 1 : 0, 'cloud');
+  if (a.dry) { for (j = i; j < Math.min(H.length, i + 24); j++) m = Math.max(m, H[j].pop); low(m < 20 ? 2 : m < 50 ? 1 : 0, 'later'); }
+  if (a.wet) { for (j = Math.max(0, i - 4); j < i; j++) m = Math.max(m, H[j].code >= 51 ? H[j].pop : 0); low(m < 40 ? 2 : m < 65 ? 1 : 0, 'grass'); }
+  return [v, why];
+}
+function oxNice(a, h) { var c = a.t, t = oxFeel(h), mid = (c[1] + c[2]) / 2; return 100 - Math.abs(t - mid) / (c[2] - c[1]) * 50 - h.pop * 0.5 - Math.max(0, h.g - 12) * 1.2 - (a.sky ? h.cl * 0.6 : 0); }
+// The nicest stretch, not the longest one
+function oxBest(D, a) {
+  var H = D.h, R = H.map(function(h, i) { return oxRate(D, a, h, i); }), o = { R: R, v: 0 }, v;
+  for (v = 2; v; v--) { var best = null; oxRuns(H, function(h, i) { return R[i][0] === v || (v === 1 && R[i][0] > 0); }).forEach(function(r) { var q = H.slice(r.a, r.b + 1).map(function(h) { return oxNice(a, h); }).sort(function(x, y) { return y - x; }).slice(0, 3), s = q.reduce(function(x, y) { return x + y; }, 0) / q.length + Math.min(3, r.b - r.a) * 1.5 - r.a * 0.08; if (!best || s > best.s) best = { a: r.a, b: r.b, s: s }; }); if (best) { o.a = best.a; o.b = best.b; o.v = v; break; } }
+  return o;
+}
+function oxSpan(D, r, cap) { var H = D.h, e = H[r.b].ms + 3600000; if (r.a === 0) return r.b >= 23 ? (cap ? 'Any time' : 'any time') : (cap ? 'Now' : 'now') + ' until ' + oxHr(e) + (b2DayOf(e - 1) !== b2DayOf(D.now) ? ' ' + oxDay(D, e - 1).replace('tonight', 'tomorrow') : ''); return oxDay(D, H[r.a].ms, cap) + (r.b === H.length - 1 ? ' from ' + oxHr(H[r.a].ms) : ' ' + oxTo(H[r.a].ms, e)); }
+function oxHeadline(D) {
+  var H = D.h, a = { t: [30, 58, 80, 95], g: [20, 32], w: 'light' }, q = H.map(function(h) { return oxLight(D, h.ms + 1800000) ? 100 - Math.abs(oxFeel(h) - 69) * 1.15 - h.pop * 0.7 - Math.max(0, h.g - 15) * 1.3 - (h.code >= 95 ? 30 : 0) : -999; }), i, b = null;
+  for (i = 0; i < H.length; i++) [3, 2, 1].some(function(k) { if (q[i + k - 1] == null || q[i + k - 1] < -900 || q[i] < -900) return false; for (var s = 0, j = i; j < i + k; j++) s += q[j]; s = s / k - i * 0.05 - (3 - k) * 2; if (!b || s > b.s) b = { s: s, a: i, b: i + k - 1 }; return true; });
+  if (!b) return ['The next 48 hours are dark', 'The sun doesn’t come up.']; var m = b.s; while (b.a > 0 && q[b.a - 1] > m - 9) b.a--; while (b.b < H.length - 1 && q[b.b + 1] > m - 9) b.b++;
+  var S = H.slice(b.a, b.b + 1), mx = -999, mn = 999, p = 0, g = 0; S.forEach(function(h) { mx = Math.max(mx, h.T); mn = Math.min(mn, h.T); p = Math.max(p, h.pop); g = Math.max(g, h.g); });
+  var e = H[b.b].ms + 3600000, t = b.s < 45 ? 'Rough stretch. Best try is ' + oxSpan(D, b) : b.a === 0 ? 'Get outside before ' + oxHr(e) + (b2DayOf(e - 1) === b2DayOf(D.now) ? ' today' : '') : 'Best time outside: ' + oxSpan(D, b);
+  var s = (mx - mn < 3 ? oxDeg(mx) : oxDeg(mn) + ' to ' + oxDeg(mx)) + ', ' + (p < 20 ? 'dry' : Math.round(p) + '% chance of ' + (S.some(function(h) { return b2Kind(h.code) === 'snow'; }) || mx <= 33 ? 'snow' : 'rain')) + (g >= 25 ? ', with gusts to ' + Math.round(g) + ' mph.' : g < 15 ? ' and calm.' : ' with a breeze.');
+  var hd = [0, 1].map(function(k) { var v = H.filter(function(h) { return b2DayOf(h.ms) - b2DayOf(D.now) === k && h.li; }); return v.length > 2 ? Math.max.apply(null, v.map(function(h) { return h.T; })) : null; });
+  if (hd[0] != null && hd[1] != null && Math.abs(hd[1] - hd[0]) >= 4) s += ' Tomorrow is ' + Math.abs(hd[1] - hd[0]) + '° ' + (hd[1] > hd[0] ? 'warmer.' : 'cooler.');
+  return [t, s];
+}
+function oxPlan() {
+  var D = ox.d, el = hxEl('ox-plan'), H = D.h, n = H.length, A = oxActs(), hd = oxHeadline(D), bg = '', dn = '<span class="ox-dn n" style="left:0">Now</span>', i; if (A.length && A.indexOf(ox.sel) < 0 && ox.sel) ox.sel = A[0];
+  oxRuns(H, function(h) { return !h.li; }).forEach(function(r) { bg += '<rect x="' + r.a + '" y="0" width="' + (r.b - r.a + 1) + '" height="1" fill="#6a70ff" fill-opacity="0.15"/>'; });
+  H.forEach(function(h, i) { if (!i || h.hr) return; bg += '<path d="M' + i + ' 0V1" stroke="#fff" stroke-opacity="0.24" vector-effect="non-scaling-stroke"/>'; if (i > 4 && i < n - 7) dn += '<span class="ox-dn" style="left:' + (i / n * 100).toFixed(2) + '%">' + B2_DAYS[new Date(h.ms).getUTCDay()] + '</span>'; });
+  el.innerHTML = '<h3 class="hx-big">' + hd[0] + '</h3><p class="hx-sub">' + hd[1] + '</p>' + (A.length ? '<div class="ox-key"><span><i style="background:' + OX_COL[2] + '"></i>Best</span><span><i style="background:' + OX_COL[1] + '"></i>Okay</span><span><i style="background:rgba(255,255,255,0.16)"></i>Not great</span></div><div class="ox-acts"><svg class="ox-bg" viewBox="0 0 ' + n + ' 1" preserveAspectRatio="none" aria-hidden="true">' + bg + '</svg>' + dn + A.map(function(k) {
+    var a = OX_ACT[k], b = oxBest(D, a), on = k === ox.sel, bar = ''; b.R.forEach(function(r, i) { bar += '<rect x="' + (i + 0.07) + '" y="0" width="0.86" height="1" fill="' + OX_COL[r[0]] + '"/>'; });
+    return '<div class="ox-a' + (on ? ' on' : '') + '"><button type="button" data-oa="' + k + '" aria-expanded="' + on + '"><span class="r" style="text-align:left">' + oxIco(k, '#fff') + '<b>' + a.n + '</b><span>' + (b.v === 2 ? oxSpan(D, b, 1) : b.v ? 'Okay ' + oxSpan(D, b) : 'Not in the next 48 hours') + '</span></span><svg class="ox-bar" viewBox="0 0 ' + n + ' 1" preserveAspectRatio="none" aria-hidden="true">' + bar + '</svg></button>' + (on ? oxMore(D, a, b) : '') + '</div>'; }).join('') + '</div>' : '<p class="hx-sub">Pick an activity below to see its best hours.</p>') +
+    '<button class="b2-btn" type="button" id="ox-choose" aria-expanded="' + !!ox.pick + '">' + (ox.pick ? 'Done' : 'Choose activities') + '</button>' + (ox.pick ? '<div class="ox-pick">' + Object.keys(OX_ACT).map(function(k) { var on = A.indexOf(k) >= 0; return '<button type="button" data-op="' + k + '" aria-pressed="' + on + '">' + oxIco(k, 'currentColor') + OX_ACT[k].n + '</button>'; }).join('') + '</div>' : '') +
+    '<p class="hx-note">Forecast: Open-Meteo. The ratings are the app’s own guide, based on temperature, wind, rain, clouds and daylight.</p>';
+  if (A.indexOf(ox.sel) >= 0) oxWireMore(D, OX_ACT[ox.sel]);
+}
+function oxIco(k, c) { return '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + OX_IC[k] + '"/></svg>'; }
+function oxVal(a, h) { return a.c === 'cl' ? h.cl : a.c === 'pop' ? h.pop : h.t; }
+function oxMore(D, a, b) {
+  var H = D.h, n = H.length, X = function(i) { return (i + 0.5) * 416 / n; }, v = H.map(function(h) { return oxVal(a, h); }), pct = !!a.c, mn = pct ? 0 : Math.min.apply(null, v) - 2, mx = pct ? 100 : Math.max.apply(null, v) + 2; if (mx - mn < 14) { mn -= 5; mx += 5; }
+  var Y = function(x) { return 74 - (x - mn) / (mx - mn) * 62; }, s = '', ln = function(x, t, below) { if (x <= mn || x >= mx) return; s += hxLine(0, Y(x), 416, Y(x), '#4ade80', 1, 'stroke-opacity="0.6" stroke-dasharray="3 5"'); s += hxTx(below ? 0 : 414, Y(x) + (Y(x) < 24 ? 15 : -5), t, { s: 13, c: '#86efac', a: below ? '' : 'end' }); };
+  if (a.c === 'pop') ln(20, 'Best under 20%'); else if (a.sky) ln(a.sky === 'clear' ? 25 : 70, 'Best under ' + (a.sky === 'clear' ? 25 : 70) + '%'); else { ln(a.t[1], 'Best above ' + a.t[1] + '°'); ln(a.t[2], 'Best below ' + a.t[2] + '°', 1); }
+  s += '<path d="' + hxPath(v.map(function(x, i) { return [X(i), Y(x)]; })) + '" fill="none" stroke="#68a7fa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' + '<g id="ox-c" opacity="0">' + hxLine(0, 0, 0, 80, '#fff', 1.5) + '<circle r="5" fill="#fff"/></g>';
+  return '<div class="ox-more"><div class="hx-read" id="ox-r"></div>' + hxSvg('ox-chart', 80, s, (a.c === 'cl' ? 'Cloud cover' : a.c === 'pop' ? 'Rain or snow chance' : 'Temperature') + ' for the next 48 hours') + '<p>' + oxWhy(D, a, b) + '</p></div>';
+}
+function oxRest(a) { return '<strong>' + (a.c === 'cl' ? 'Clouds' : a.c === 'pop' ? 'Rain or snow chance' : 'Temperature') + '</strong><span>Slide across the chart</span>'; }
+var OX_WHY = { time: 'outside its usual hours', storm: 'storms', wet: 'rain or snow chance', cold: 'on the cool side', hot: 'on the hot side', wind: 'windy', cloud: 'too cloudy', later: 'rain or snow follows', grass: 'wet grass' };
+function oxWireMore(D, a) {
+  var n = D.h.length, ro = hxEl('ox-r'), g = hxEl('ox-c'); ro.innerHTML = oxRest(a);
+  var v = D.h.map(function(h) { return oxVal(a, h); }), mn = a.c ? 0 : Math.min.apply(null, v) - 2, mx = a.c ? 100 : Math.max.apply(null, v) + 2; if (mx - mn < 14) { mn -= 5; mx += 5; }
+  b2Wire(hxEl('ox-chart'), 416, function(x) {
+    var i = Math.max(0, Math.min(n - 1, Math.floor(x / 416 * n))), h = D.h[i], r = oxRate(D, a, h, i), y = 74 - (v[i] - mn) / (mx - mn) * 62; g.setAttribute('opacity', 1); g.setAttribute('transform', 'translate(' + ((i + 0.5) * 416 / n).toFixed(1) + ' 0)'); g.lastChild.setAttribute('cy', y.toFixed(1));
+    ro.innerHTML = '<strong>' + (i ? B2_DAYS[new Date(h.ms).getUTCDay()].slice(0, 3) + ' ' + b2Hr(h.ms) : 'Now') + ', ' + (a.c === 'cl' ? Math.round(h.cl) + '% cloudy' : a.c === 'pop' ? Math.round(h.pop) + '%' : oxDeg(h.t)) + '</strong><span style="color:' + ['rgba(255,255,255,0.84)', '#fcd34d', '#4ade80'][r[0]] + '">' + ['Not great', 'Okay', 'Best'][r[0]] + (r[0] < 2 && OX_WHY[r[1]] ? ', ' + OX_WHY[r[1]] : '') + '</span>';
+  }, function() { g.setAttribute('opacity', 0); ro.innerHTML = oxRest(a); });
+}
+function oxWhy(D, a, b) {
+  var H = D.h, s = '', rng = function(l) { var t = l.map(function(h) { return h.T; }), x = Math.min.apply(null, t), y = Math.max.apply(null, t); return y - x < 2 ? oxDeg(y) : oxDeg(x) + ' to ' + oxDeg(y); }, top = function(l, k) { return Math.round(Math.max.apply(null, l.map(function(h) { return h[k]; }))); };
+  if (b.v) { var S = H.slice(b.a, b.b + 1), p = top(S, 'pop'); s = oxSpan(D, b, 1) + ': ' + rng(S) + ', ' + (a.sky ? Math.round(S.reduce(function(x, h) { return x + h.cl; }, 0) / S.length) + '% cloud cover' : 'gusts to ' + top(S, 'g') + ' mph') + ', ' + (p < 15 ? 'dry' : p + '% chance of rain or snow') + '.'; if (b.v === 1) { var c = {}; for (var j = b.a; j <= b.b; j++) { var w = b.R[j][1]; if (w) c[w] = (c[w] || 0) + 1; } var k = Object.keys(c).sort(function(x, y) { return c[y] - c[x]; })[0]; if (k) s += ' Only okay: ' + OX_WHY[k] + '.'; } }
+  if (a.dry && b.v === 2) s += ' It stays dry for the next day after that.';
+  // What's different on the other day
+  var by = {}; H.forEach(function(h, i) { if (oxIn(D, a, h)) (by[b2DayOf(h.ms - (a.w === 'dark' ? 43200000 : 0))] = by[b2DayOf(h.ms - (a.w === 'dark' ? 43200000 : 0))] || []).push(i); });
+  var mine = b.v ? b2DayOf(H[b.a].ms - (a.w === 'dark' ? 43200000 : 0)) : -1;
+  Object.keys(by).some(function(k) {
+    var l = by[k]; if (+k === mine || (l.length < 3 && a.w !== 'gold')) return false; var v = Math.max.apply(null, l.map(function(i) { return b.R[i][0]; })); if (v === 2) return false; var c = {}; l.forEach(function(i) { c[b.R[i][1]] = (c[b.R[i][1]] || 0) + 1; }); var w = Object.keys(c).sort(function(x, y) { return c[y] - c[x]; })[0], L = l.map(function(i) { return H[i]; }), T = L.map(function(h) { return h.T; });
+    var ms = H[l[0]].ms, d = a.w === 'dark' ? sxCap(+k === b2DayOf(D.now) ? 'tonight' : B2_DAYS[((+k + 4) % 7 + 7) % 7] + ' night') : sxCap(oxDay(D, ms).replace('tonight', 'today'));
+    var t = { cold: ' tops out at ' + oxDeg(Math.max.apply(null, T)) + ', cooler than ideal.', hot: ' stays ' + oxDeg(Math.min.apply(null, T)) + ' or warmer, hotter than ideal.', wind: ' is windier, with gusts to ' + top(L, 'g') + ' mph.', wet: ' has up to a ' + top(L, 'pop') + '% chance of rain or snow.', storm: ' has a chance of storms.', cloud: ' is cloudier, ' + Math.round(L.reduce(function(x, h) { return x + h.cl; }, 0) / L.length) + '% on average.', later: ' has rain or snow coming after it.', grass: ' has wet grass.' }[w]; if (t) s += ' ' + d + t; return !!t;
+  });
+  return s || 'Nothing lines up in the next 48 hours.';
 }
 
+// ── Wiring ──
+hxEl('outlook-btn').addEventListener('click', function() { b2CloseSheets(); openOutlook(); });
+hxEl('ox-close').onclick = closeOutlook;
+function oxPickCity(c) { ox.city = { name: c.name, latitude: c.latitude, longitude: c.longitude }; hxEl('ox-search').hidden = true; oxShow(); }
+hxEl('ox-cities').addEventListener('click', function(e) {
+  var t = e.target.closest('[data-oc]'); if (!t) return; var v = t.getAttribute('data-oc'), s = hxEl('ox-search');
+  if (v === 'find') { s.hidden = !s.hidden; if (!s.hidden) { hxEl('ox-in').value = ''; hxEl('ox-found').innerHTML = ''; hxEl('ox-in').focus(); } return; } oxPickCity(ox.list[+v]);
+});
+function oxFind() {
+  var q = hxEl('ox-in').value.trim(), r = hxEl('ox-found'); if (!q) return; r.innerHTML = '<div class="hcr-item">Searching</div>';
+  geocode(q).then(function(g) { ox.geo = g; r.innerHTML = g.length ? g.map(function(c, i) { return '<div class="hcr-item" role="button" tabindex="0" data-og="' + i + '"><div class="hcr-name">' + b2Esc(c.name) + '</div><div class="hcr-sub">' + b2Esc([c.admin1, c.country].filter(Boolean).join(', ')) + '</div></div>'; }).join('') : '<div class="hcr-item">No city found. Check the spelling.</div>'; }).catch(function() { r.innerHTML = '<div class="hcr-item">Search failed. Check your connection.</div>'; });
+}
+hxEl('ox-go').onclick = oxFind;
+hxEl('ox-in').addEventListener('keydown', function(e) { if (e.key === 'Enter') oxFind(); });
+hxEl('ox-found').addEventListener('click', function(e) { var t = e.target.closest('[data-og]'); if (t) oxPickCity(ox.geo[+t.getAttribute('data-og')]); });
+hxEl('ox-alert').addEventListener('click', function(e) { if (!e.target.closest('button') || !ox.city) return; sx.city = { name: ox.city.name, latitude: ox.city.latitude, longitude: ox.city.longitude, found: true }; openStorms('now'); if (cities.some(function(c) { return hxKey(c) === hxKey(ox.city); })) delete sx.city.found; });
+hxEl('ox-body').addEventListener('scroll', oxHead, { passive: true });
+hxEl('ox-body').addEventListener('click', function(e) {
+  var t = e.target.closest('button'); if (!t || !ox.d) return; var b = hxEl('ox-body'), k = t.getAttribute('data-oa'), p = t.getAttribute('data-op'), y;
+  if (k) { y = t.getBoundingClientRect().top; ox.sel = ox.sel === k ? '' : k; oxPlan(); t = b.querySelector('[data-oa="' + k + '"]'); b.scrollTop += t.getBoundingClientRect().top - y; t.focus({ preventScroll: true }); }   // keep the row you tapped where it was
+  else if (t.id === 'ox-choose') { ox.pick = !ox.pick; oxPlan(); hxEl('ox-choose').focus({ preventScroll: true }); }
+  else if (p) { var A = oxActs(), i = A.indexOf(p); if (i >= 0) A.splice(i, 1); else { A.push(p); ox.sel = p; } try { localStorage.setItem('ttwx_acts', JSON.stringify(A)); } catch (x) {} y = t.getBoundingClientRect().top; oxPlan(); t = b.querySelector('[data-op="' + p + '"]'); b.scrollTop += t.getBoundingClientRect().top - y; t.focus({ preventScroll: true }); }
+});
+window.addEventListener('resize', function() { clearTimeout(ox.rz); ox.rz = setTimeout(function() { if (ox.d && hxEl('outlook-page').classList.contains('open')) oxSky(); }, 150); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function() { if (ox.d && hxEl('ox-sky')) oxSky(); });
 
-function openOutlook() {
-  if (!cities.length || !_lastWx) {
-    document.getElementById('outlook-content').innerHTML = '<div class="r-note">Add a city and load weather first.</div>';
-    document.getElementById('outlook-overlay').classList.add('open');
-    return;
-  }
-
-  const city = cities[active];
-  document.getElementById('outlook-city').textContent = `📍 ${city.name}${city.admin1 ? ', '+city.admin1 : ''}`;
-  document.getElementById('outlook-overlay').classList.add('open');
-
-  const wx   = _lastWx;
-  const now  = _cityNow(wx);
-  const hrly = wx.hourly;
-  const daily= wx.daily;
-  const c    = wx.current;
-
-  // ── Collect next 48hrs hourly ──
-  const next48 = [];
-  for (let i = 0; i < hrly.time.length && next48.length < 49; i++) {
-    if (new Date(hrly.time[i]) >= now) {
-      const dt = new Date(hrly.time[i]);
-      next48.push({
-        dt,
-        hr:    dt.getHours(),
-        temp:  Math.round(hrly.temperature_2m[i]),
-        feels: Math.round(hrly.apparent_temperature[i]),
-        pop:   hrly.precipitation_probability[i] ?? 0,
-        wind:  Math.round(hrly.wind_speed_10m[i]),
-        gust:  Math.round(hrly.wind_gusts_10m?.[i] ?? hrly.wind_speed_10m[i]),
-        code:  hrly.weather_code[i],
-        cape:  hrly.cape?.[i] ?? 0,
-        dp:    Math.round(hrly.dewpoint_2m?.[i] ?? 0),
-        press: hrly.surface_pressure?.[i] ?? null,
-        uv:    hrly.uv_index?.[i] ?? 0,
-        rh:    hrly.relative_humidity_2m?.[i] ?? null
-      });
-    }
-  }
-
-  // Partition into today, tonight, tomorrow-day, tomorrow-night
-  const todayHrs    = next48.filter(h => h.dt.toDateString()===now.toDateString() && h.hr>=6  && h.hr<20);
-  const tonightHrs  = next48.filter(h => h.dt.toDateString()===now.toDateString() && h.hr>=20);
-  const tmrwDayHrs  = next48.filter(h => {const d=new Date(now); d.setDate(d.getDate()+1); return h.dt.toDateString()===d.toDateString() && h.hr>=6 && h.hr<20;});
-  const tmrwNightHrs= next48.filter(h => {const d=new Date(now); d.setDate(d.getDate()+1); return h.dt.toDateString()===d.toDateString() && h.hr>=20;});
-
-  const avg  = arr => arr.length ? Math.round(arr.reduce((a,b)=>a+b,0)/arr.length) : null;
-  const maxV = arr => arr.length ? Math.max(...arr) : null;
-  const minV = arr => arr.length ? Math.min(...arr) : null;
-
-  const days = [0,1,2].map(i => ({
-    date:    daily.time[i],
-    hi:      Math.round(daily.temperature_2m_max[i]),
-    lo:      Math.round(daily.temperature_2m_min[i]),
-    code:    daily.weather_code[i],
-    popMax:  daily.precipitation_probability_max[i] ?? 0,
-    windMax: Math.round(daily.wind_speed_10m_max[i]),
-    desc:    WMO_DESC(daily.weather_code[i])
-  }));
-
-  // Active alerts
-  const alertItems = [...document.getElementById('alert-banner').querySelectorAll('.ab-event')].map(e=>e.textContent.trim()).filter(Boolean);
-  const hasAlert   = alertItems.length > 0;
-  const hasTornado = alertItems.some(a=>a.toLowerCase().includes('tornado'));
-  const hasFire    = alertItems.some(a=>a.toLowerCase().includes('fire')||a.toLowerCase().includes('red flag'));
-  const hasSvr     = alertItems.some(a=>a.toLowerCase().includes('severe thunderstorm'));
-
-  // Key metrics
-  const maxWind48 = maxV(next48.map(h=>h.wind));
-  const maxPop48  = maxV(next48.map(h=>h.pop));
-  const maxCape48 = maxV(next48.map(h=>h.cape));
-  const minTemp48 = minV(next48.map(h=>h.temp));
-  const maxTemp48 = maxV(next48.map(h=>h.temp));
-  const avgDp48   = avg(next48.map(h=>h.dp));
-  const gusty     = maxWind48 >= 35;
-  const windy     = maxWind48 >= 20;
-  const rainyToday= maxV((todayHrs).map(h=>h.pop)) >= 50;
-  const rainyTmrw = maxV((tmrwDayHrs).map(h=>h.pop)) >= 50;
-  const warmToday = days[0].hi >= 85;
-  const coldToday = days[0].hi <= 35;
-  const hotToday  = days[0].hi >= 95;
-  const bigTempSwing = Math.abs(days[1].hi - days[0].hi) >= 15;
-  const warming   = days[1].hi > days[0].hi + 10;
-  const cooling   = days[0].hi > days[1].hi + 10;
-
-  // WMO code helpers
-  const isStormy  = code => code >= 95;
-  const isPrecip  = code => code >= 51;
-  const isCloudy  = code => code >= 2 && code <= 3;
-  const isClear   = code => code <= 1;
-  const isFog     = code => code >= 45 && code <= 48;
-  const isSnow    = code => (code >= 71 && code <= 77) || (code >= 85 && code <= 86);
-
-  const stormyNow   = isStormy(c.weather_code);
-  const stormyToday = todayHrs.some(h=>isStormy(h.code));
-  const snowToday   = todayHrs.some(h=>isSnow(h.code)) || isSnow(days[0].code);
-  const snowTmrw    = tmrwDayHrs.some(h=>isSnow(h.code)) || isSnow(days[1].code);
-
-  // Peak CAPE timing
-  const peakCapeHr = next48.reduce((best, h) => h.cape > (best?.cape||0) ? h : best, null);
-  const highInstab  = maxCape48 >= 1000;
-  const modInstab   = maxCape48 >= 500;
-
-  // Hour of day context
-  const nowHr = now.getHours();
-  const isEvening  = nowHr >= 17;
-  const isMorning  = nowHr < 10;
-  const isAfternoon= nowHr >= 10 && nowHr < 17;
-
-  // Day names
-  const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-  const todayName = DAYS[now.getDay()];
-  const tmrwName  = DAYS[(now.getDay()+1)%7];
-  const day3Name  = DAYS[(now.getDay()+2)%7];
-
-  // ── Build narrative paragraphs ──
-  const paras = [];
-
-  // P1: Opening — the headline story
-  const headline = (() => {
-    if (hasTornado) return `A tornado watch is in effect for ${city.name} — severe weather is the primary concern over the next 24 hours.`;
-    if (hasFire)    return `Red flag conditions are in place around ${city.name}, with critical fire weather remaining a concern through the period.`;
-    if (hasSvr)     return `Severe thunderstorm activity is possible for ${city.name} during this forecast period.`;
-    if (snowToday && snowTmrw) return `Winter weather dominates the next 48 hours for ${city.name}, with snow expected through much of the period.`;
-    if (snowToday)  return `Snow is in the forecast for ${city.name} today, with conditions improving heading into ${tmrwName}.`;
-    if (hotToday)   return `Heat is the story for ${city.name} over the next 24–48 hours, with temperatures pushing into dangerous territory.`;
-    if (stormyToday && highInstab) return `An active severe weather pattern sets up for ${city.name}, with high atmospheric instability fueling storm potential through the period.`;
-    if (stormyToday) return `Unsettled weather moves through ${city.name} today before conditions begin to improve.`;
-    if (gusty && !rainyToday) return `Breezy to windy conditions define the next 24–48 hours for ${city.name}, with gusts potentially reaching ${maxWind48} mph.`;
-    if (cooling)    return `A notable cool-down is on the way for ${city.name}, with temperatures dropping significantly by ${tmrwName}.`;
-    if (warming)    return `Temperatures climb through the period for ${city.name}, with ${tmrwName} coming in noticeably warmer.`;
-    if (rainyToday && rainyTmrw) return `A prolonged wet stretch settles over ${city.name} through the next 48 hours.`;
-    if (rainyToday) return `Wet weather moves through ${city.name} today, with drier conditions expected by ${tmrwName}.`;
-    if (isClear(days[0].code) && isClear(days[1].code)) return `High pressure keeps things quiet and pleasant for ${city.name} through the next 48 hours.`;
-    return `${city.name} sees a ${days[0].desc.toLowerCase()} pattern through much of the next 24–48 hours.`;
-  })();
-  paras.push(headline);
-
-  // P2: Today's details
-  const todayPop  = days[0].popMax;
-  const todayDesc = days[0].desc.toLowerCase();
-  let todayPara = '';
-
-  if (isMorning || isAfternoon) {
-    todayPara = `Today in ${city.name} expect ${todayDesc} skies, with a high of ${days[0].hi}°F and an overnight low near ${days[0].lo}°F. `;
-    if (rainyToday && todayPop > 0) todayPara += `Precipitation chances reach ${todayPop}% through the day${stormyToday?' with thunderstorms possible':''}. `;
-    if (gusty) todayPara += `Winds will be a notable factor, with gusts potentially reaching ${days[0].windMax} mph. `;
-    else if (windy) todayPara += `Expect breezy conditions with winds near ${days[0].windMax} mph. `;
-    if (snowToday) todayPara += `Snow accumulation is possible — check local NWS forecasts for totals. `;
-    if (highInstab && peakCapeHr) {
-      const ph = peakCapeHr.hr;
-      const pLabel = ph<12?`${ph}a`:ph===12?'noon':`${ph-12}p`;
-      todayPara += `Atmospheric instability peaks around ${pLabel} with CAPE values near ${Math.round(maxCape48)} J/kg, supporting the storm potential. `;
-    }
-    if (days[0].hi - Math.round(c.temperature_2m) > 15) todayPara += `Temperatures will climb through midday before leveling off toward the afternoon peak. `;
-  } else {
-    todayPara = `Overnight lows will fall to ${days[0].lo}°F tonight under ${todayDesc} skies. `;
-    if (tonightHrs.some(h=>h.pop>40)) todayPara += `There's still a chance of precipitation tonight — keep that in mind if you have outdoor plans. `;
-  }
-  if (todayPara) paras.push(todayPara.trim());
-
-  // P3: Tomorrow
-  let tmrwPara = `Looking ahead to ${tmrwName}, `;
-  if (bigTempSwing) {
-    if (cooling) tmrwPara += `temperatures take a significant step back, with a high of only ${days[1].hi}°F — a drop of around ${days[0].hi - days[1].hi} degrees from today. `;
-    else          tmrwPara += `temperatures surge with a high of ${days[1].hi}°F — a jump of about ${days[1].hi - days[0].hi} degrees. `;
-  } else {
-    tmrwPara += `conditions are similar to today — a high of ${days[1].hi}°F and lows near ${days[1].lo}°F. `;
-  }
-  const tmrwPop = days[1].popMax;
-  if (rainyTmrw)        tmrwPara += `Precipitation chances rise to ${tmrwPop}%, so plan accordingly. `;
-  else if (!rainyToday) tmrwPara += `${days[1].desc} conditions are expected to continue. `;
-  else                  tmrwPara += `Drier conditions return for ${tmrwName} as the system moves out. `;
-  if (days[1].windMax >= 30) tmrwPara += `Winds remain elevated on ${tmrwName}, gusting near ${days[1].windMax} mph. `;
-  if (snowTmrw && !snowToday) tmrwPara += `A shift to wintry precipitation arrives overnight into ${tmrwName}. `;
-  paras.push(tmrwPara.trim());
-
-  // P4: Severe/notable concerns
-  const concerns = [];
-  if (hasTornado) concerns.push(`The tornado watch in effect is the most pressing concern — stay weather aware, have a shelter plan ready, and monitor NWS alerts for any warnings in your county.`);
-  if (hasFire)    concerns.push(`The fire weather watch signals critically low humidity and strong winds — avoid outdoor burning and stay ready for any rapid fire spread reports.`);
-  if (hasSvr)     concerns.push(`Severe thunderstorm potential warrants attention — large hail and damaging wind gusts are possible with any storms that develop.`);
-  if (!hasAlert && highInstab && days[0].popMax >= 40) concerns.push(`While no watches are currently active, elevated CAPE values of ${Math.round(maxCape48)} J/kg and dewpoints near ${avgDp48}°F create a supportive environment for strong-to-severe storms if forcing increases.`);
-  if (!hasAlert && gusty) concerns.push(`The strongest wind gusts of the period — potentially ${maxWind48} mph — could create hazardous driving conditions for high-profile vehicles and cause isolated power outages.`);
-  if (!hasAlert && hotToday) concerns.push(`Heat is the primary hazard — limit outdoor exertion during peak afternoon hours, stay hydrated, and check on vulnerable individuals.`);
-  if (concerns.length) paras.push(concerns[0]);
-
-  // P5: Day 3 close
-  const day3Desc = days[2].desc.toLowerCase();
-  const day3Better = !isPrecip(days[2].code) && isPrecip(days[1].code);
-  const day3Worse  = isPrecip(days[2].code) && !isPrecip(days[1].code);
-  let closePara = `Heading into ${day3Name}, `;
-  if (day3Better)     closePara += `skies improve with ${day3Desc} conditions and a high of ${days[2].hi}°F — a more settled pattern takes hold.`;
-  else if (day3Worse) closePara += `another round of ${day3Desc} weather moves in with a high of ${days[2].hi}°F, so the quiet window may be brief.`;
-  else                closePara += `${day3Desc} weather continues with temperatures near ${days[2].hi}°F — much of the same pattern persisting through the end of the week.`;
-  paras.push(closePara);
-
-  // ── Stats bar ──
-  const statsHtml = `
-    <div class="outlook-stat-row">
-      <div class="outlook-stat">
-        <div class="outlook-stat-lbl">48hr Hi</div>
-        <div class="outlook-stat-val" style="color:#f87171">${maxTemp48}°</div>
-      </div>
-      <div class="outlook-stat">
-        <div class="outlook-stat-lbl">48hr Lo</div>
-        <div class="outlook-stat-val" style="color:#93c5fd">${minTemp48}°</div>
-      </div>
-      <div class="outlook-stat">
-        <div class="outlook-stat-lbl">Max Wind</div>
-        <div class="outlook-stat-val" style="color:#4ade80">${maxWind48} mph</div>
-      </div>
-      <div class="outlook-stat">
-        <div class="outlook-stat-lbl">Max Precip%</div>
-        <div class="outlook-stat-val" style="color:#60a5fa">${maxPop48}%</div>
-      </div>
-      ${maxCape48 >= 500 ? `<div class="outlook-stat"><div class="outlook-stat-lbl">Peak CAPE</div><div class="outlook-stat-val" style="color:${maxCape48>=2000?'#ef4444':maxCape48>=1000?'#f97316':'#eab308'}">${Math.round(maxCape48)}</div></div>` : ''}
-      ${hasAlert ? `<div class="outlook-stat" style="border-color:rgba(249,115,22,0.4)"><div class="outlook-stat-lbl">Alerts</div><div class="outlook-stat-val" style="color:#fb923c;font-size:0.7rem">Active</div></div>` : ''}
-    </div>`;
-
-  const bodyHtml = paras.map(p=>`<p>${p}</p>`).join('');
-
-  document.getElementById('outlook-content').innerHTML = `
-    ${hasAlert ? `<div class="outlook-highlight">⚠️ <b>Active Alert${alertItems.length>1?'s':''}:</b> ${alertItems.join(' · ')}</div>` : ''}
-    ${statsHtml}
-    ${buildOutlookWindows(next48)}
-    ${buildOutlookRibbon(next48)}
-    ${buildOutlookPrecipBar(next48)}
-    ${buildOutlookActivities(next48, days)}
-    ${buildOutlookSunPressure(daily, next48)}
-    <div class="outlook-section">
-      <div class="outlook-section-hd">🌤 Forecast Briefing</div>
-      <div class="outlook-body">${bodyHtml}</div>
-    </div>
-    <div class="outlook-generated">Based on Open-Meteo + NWS data · ${now.toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</div>`;
+// Save a table as a file
+function downloadCSV(rows, filename) {
+  const csv = rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = filename;
+  a.click();
 }
 
 // ─────────────────── THIS DAY IN HISTORY ───────────────────
