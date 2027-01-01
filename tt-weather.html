@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>TT Weather</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;800&family=Exo+2:wght@400;600;800&family=Rajdhani:wght@400;500;600;700&family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;800&family=Exo+2:wght@400;600;800&family=Rajdhani:wght@400;500;600;700&family=Chakra+Petch:wght@400;600;700&family=Overpass:wght@400;500;600;700&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -20,6 +20,7 @@
   --accent: #60a5fa;
   --accent-rgb: 96,165,250;
   --modal-bg: #101318;
+  --ac: #68a7fa;
   --nav-bg: rgba(10,14,25,0.94);
   --mono: 'Space Mono', monospace;
   --sans: 'Aptos', 'Aptos Display', system-ui, sans-serif;
@@ -51,6 +52,7 @@ html[data-theme="sunrise"] {
   --accent: #fb923c;
   --accent-rgb: 251,146,60;
   --modal-bg: #160800;
+  --ac: #fb923c;
   --nav-bg: rgba(20,8,0,0.95);
 }
 
@@ -65,6 +67,7 @@ html[data-theme="storm"] {
   --accent: #f87171;
   --accent-rgb: 248,113,113;
   --modal-bg: #120202;
+  --ac: #f87171;
   --nav-bg: rgba(18,2,2,0.95);
 }
 
@@ -79,8 +82,42 @@ html[data-theme="purple"] {
   --accent: #a855f7;
   --accent-rgb: 168,85,247;
   --modal-bg: #120820;
+  --ac: #c084fc;
   --nav-bg: rgba(14,6,28,0.95);
 }
+
+/* ── Front Range dusk ── */
+html[data-theme="dusk"] {
+  --bg: #1d0f22;
+  --bg1: #2b1732; --bg2: #231229; --bg3: #1d0f22;
+  --card: rgba(255,154,118,0.07);
+  --card-border: rgba(255,176,150,0.17);
+  --text: #fff3ee;
+  --muted: rgba(255,243,238,0.55);
+  --accent: #ff9a76;
+  --accent-rgb: 255,154,118;
+  --modal-bg: #27152d;
+  --ac: #ff9a76;
+  --nav-bg: rgba(29,15,34,0.96);
+}
+
+/* ── Evergreen ── */
+html[data-theme="evergreen"] {
+  --bg: #07190f;
+  --bg1: #0d2617; --bg2: #0a1f13; --bg3: #07190f;
+  --card: rgba(110,231,168,0.07);
+  --card-border: rgba(140,235,185,0.16);
+  --text: #effcf4;
+  --muted: rgba(239,252,244,0.55);
+  --accent: #6ee7a8;
+  --accent-rgb: 110,231,168;
+  --modal-bg: #0d2316;
+  --ac: #6ee7a8;
+  --nav-bg: rgba(7,25,15,0.96);
+}
+
+/* ── Sky match ── colors come from the sky, see skyTheme() */
+html[data-theme="sky"] { --card: rgba(255,255,255,0.06); --card-border: rgba(255,255,255,0.14); --muted: rgba(238,242,255,0.58); }
 
 html { font-size: 13px; }
 html, body {
@@ -1957,7 +1994,7 @@ header {
 
 /* ═══════════ MAIN SCREEN 2027: SKY + CHART DECK ═══════════ */
 #bg-canvas, #bg-grad { display: none; }
-#bg-fill { background: var(--bg); }
+#bg-fill { background: var(--bg); transition: none; }
 .app { max-width: 520px; padding-left: 0; padding-right: 0; --b2-soft: rgba(255,255,255,0.68); font-size: 15px; font-variant-numeric: tabular-nums; }
 .b2-hero { position: relative; height: calc(298px + env(safe-area-inset-top, 0px)); overflow: hidden; color: #fff; background: #2b3a4c; }
 .b2-hero > svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 298px; display: block; }
@@ -1975,6 +2012,9 @@ header {
 .b2-tab.b2-save { flex: 0 0 auto; min-width: 0; font-size: 14px; padding: 0 12px; text-decoration: underline; text-underline-offset: 3px; }
 .b2-read { position: relative; height: 92px; margin: 8px 16px 0; display: flex; align-items: flex-end; gap: 16px; text-shadow: 0 1px 10px rgba(8,16,30,0.35); }
 .b2-temp { min-width: 138px; font-size: 104px; line-height: 88px; font-weight: 600; letter-spacing: -3px; white-space: nowrap; }
+html[data-font="overpass"] .b2-temp { line-height: 104px; margin-bottom: -16px; }
+@media (max-width: 425px) { html[data-font="overpass"] .b2-temp { font-size: 78px; line-height: 92px; margin-bottom: -10px; min-width: 0; } html[data-font="overpass"] .b2-title { font-size: 17px; } html[data-font="overpass"] .b2-stats { font-size: 13px; column-gap: 8px; } html[data-font="overpass"] .b2-stats b { font-size: 16px; } html[data-font="overpass"] .b2-stats > * { white-space: nowrap; } }
+@media (max-width: 345px) { html[data-font="overpass"] .b2-temp { font-size: 70px; } html[data-font="overpass"] .b2-title { font-size: 17px; } html[data-font="overpass"] .b2-stats { font-size: 12.5px; column-gap: 6px; } html[data-font="overpass"] .b2-stats b { font-size: 14.5px; } html[data-font="overpass"] .b2-stats > * { white-space: nowrap; } html:is([data-font="overpass"], [data-font="saira"]) .rx-modes button { font-size: 14px !important; padding-right: 7px; } }
 .b2-temp.long { font-size: 84px; }
 .b2-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .b2-title { font-size: 19px; line-height: 1.1; font-weight: 700; }
@@ -2067,7 +2107,7 @@ header {
 .hx-cities { display: flex; overflow-x: auto; scrollbar-width: none; }
 .hx-cities::-webkit-scrollbar { display: none; }
 .hx-cities button { flex: 1 0 auto; height: 44px; border: 0; border-bottom: 3px solid rgba(255,255,255,0.18); background: none; color: var(--b2-soft); font-family: var(--sans); font-size: 16px; font-weight: 600; text-align: left; padding: 0 14px 0 0; cursor: pointer; white-space: nowrap; }
-.hx-cities button.on { color: #fff; border-bottom-color: #68a7fa; }
+.hx-cities button.on { color: #fff; border-bottom-color: var(--ac); }
 .hx-cities .hx-find { flex: 0 0 auto; padding: 0 6px 0 10px; }
 .hx-cities .hx-find svg { display: block; }
 #hx-search { padding-top: 12px; }
@@ -2075,7 +2115,7 @@ header {
 .hx-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 14px 0 0; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; overflow: hidden; }
 .hx-tabs button { height: 44px; border: 0; background: none; color: var(--b2-soft); font-family: var(--sans); font-size: 15px; font-weight: 600; cursor: pointer; padding: 0; }
 .hx-tabs button:nth-child(n+5) { border-top: 1px solid rgba(255,255,255,0.14); }
-.hx-tabs button.on { background: #68a7fa; color: #061020; font-weight: 700; }
+.hx-tabs button.on { background: var(--ac); color: #061020; font-weight: 700; }
 .hx-pick { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; margin: 14px -10px 0; }
 .hx-pick button { width: 44px; height: 44px; border: 0; background: none; color: #fff; display: grid; place-items: center; cursor: pointer; padding: 0; }
 .hx-pick button:disabled { opacity: 0.25; }
@@ -2145,7 +2185,7 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 .rx-modes { display: flex; gap: 0; margin: 8px 16px 0; overflow-x: auto; scrollbar-width: none; }
 .rx-modes::-webkit-scrollbar { display: none; }
 .rx-modes button { flex: 1 0 auto; height: 44px; border: 0; border-bottom: 3px solid rgba(255,255,255,0.2); background: none; color: rgba(255,255,255,0.75); font-family: var(--sans); font-size: 15.5px; font-weight: 600; padding: 0 10px 0 0; text-align: left; cursor: pointer; white-space: nowrap; }
-.rx-modes button.on { color: #fff; border-bottom-color: #68a7fa; }
+.rx-modes button.on { color: #fff; border-bottom-color: var(--ac); }
 .rx-tools { display: flex; align-items: center; gap: 8px; margin: 10px 16px 0; }
 .rx-tools > span { flex: 1; }
 .rx-zoom { display: flex; border: 1px solid rgba(255,255,255,0.28); border-radius: 9px; overflow: hidden; background: rgba(10,14,22,0.85); }
@@ -2161,7 +2201,7 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 #rx-card .al { display: block; width: 100%; min-height: 44px; margin-top: 8px; padding: 6px 12px; border: 1px solid #fbbf24; border-radius: 8px; background: none; color: #ffd873; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
 .rx-time { display: flex; align-items: center; gap: 12px; }
 .rx-time > div { flex: 1; min-width: 0; }
-#rx-play { width: 48px; height: 48px; border: 0; border-radius: 50%; background: #68a7fa; color: #061020; display: grid; place-items: center; cursor: pointer; padding: 0; flex: none; }
+#rx-play { width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--ac); color: #061020; display: grid; place-items: center; cursor: pointer; padding: 0; flex: none; }
 #rx-clock { display: block; font-size: 24px; line-height: 1.1; font-weight: 700; }
 #rx-ago { font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.78); }
 #rx-ago.fc { color: #fbbf24; }
@@ -2183,18 +2223,18 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 #aqi-map, #smoke-map, #rx-map { background: #15181f !important; }
 
 /* ═══════════ STORMS 2027 ═══════════ */
-:is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page) { position: fixed; inset: 0; z-index: 210; display: flex; flex-direction: column; background: var(--bg); color: var(--text); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(14px); transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; font-family: var(--sans); font-variant-numeric: tabular-nums; }
-:is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page).open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity 0.2s, transform 0.2s; }
-@media (prefers-reduced-motion: reduce) { :is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page), :is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page).open { transition: none; transform: none; } }
+:is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page, #compare-page) { position: fixed; inset: 0; z-index: 210; display: flex; flex-direction: column; background: var(--bg); color: var(--text); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(14px); transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+:is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page, #compare-page).open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity 0.2s, transform 0.2s; }
+@media (prefers-reduced-motion: reduce) { :is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page, #compare-page), :is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page, #compare-page).open { transition: none; transform: none; } }
 .sx-head { flex: none; width: 100%; max-width: 560px; margin: 0 auto; box-sizing: border-box; padding: env(safe-area-inset-top, 0px) 16px 0; }
-:is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page) .hx-head { display: flex; flex-direction: row; align-items: center; justify-content: space-between; height: 52px; margin: 0 -10px 0 0; padding: 0; border: 0; }
-:is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page) .hx-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page, #compare-page) .hx-head { display: flex; flex-direction: row; align-items: center; justify-content: space-between; height: 52px; margin: 0 -10px 0 0; padding: 0; border: 0; }
+:is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page, #compare-page) .hx-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 :is(#sx-search, #ax-search, #ox-search, #tw-search, #gc-search) { padding-top: 12px; }
 :is(#sx-search, #ax-search, #ox-search, #tw-search, #gc-search) .search-in { font-family: var(--sans); font-size: 16px; }
 :is(#sx-found, #ax-found, #ox-found, #tw-found, #gc-found) .hcr-item { font-size: 16px; padding: 10px 4px; cursor: pointer; }
-:is(#sx-body, #ax-body, #ox-body, #rd-body, #tw-body, #gc-body) { flex: 1; min-height: 0; overflow-y: auto; }
+:is(#sx-body, #ax-body, #ox-body, #rd-body, #tw-body, #gc-body, #cm-body) { flex: 1; min-height: 0; overflow-y: auto; }
 .sx-in { max-width: 560px; margin: 0 auto; padding: 4px 16px calc(40px + env(safe-area-inset-bottom, 0px)); }
-:is(#sx-body, #ax-body, #ox-body, #rd-body, #tw-body, #gc-body) .b2-btn { width: 100%; margin-top: 16px; }
+:is(#sx-body, #ax-body, #ox-body, #rd-body, #tw-body, #gc-body, #cm-body) .b2-btn { width: 100%; margin-top: 16px; }
 .sx-odds { display: grid; grid-template-columns: 74px minmax(0, 1fr) 76px; align-items: center; gap: 0 10px; margin-top: 8px; font-size: 16px; font-weight: 600; min-height: 30px; }
 .sx-odds i { display: block; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.1); overflow: hidden; }
 .sx-odds u { display: block; height: 12px; border-radius: 6px; text-decoration: none; }
@@ -2218,7 +2258,7 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 .sx-at { display: block; width: 100%; min-height: 48px; margin-top: 10px; padding: 8px 14px; border: 1px solid #fbbf24; border-radius: 10px; background: none; color: #ffd873; font-family: var(--sans); font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; }
 .sx-at span { display: block; font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.8); }
 :is(#sx-mapbox, #ax-mapbox, #rd-mapbox) { flex: 1; min-height: 0; position: relative; margin-top: 12px; }
-:is(#sx-mapbox, #ax-mapbox, #rd-mapbox)[hidden], :is(#sx-body, #ax-body, #ox-body, #rd-body, #tw-body, #gc-body)[hidden] { display: none; }
+:is(#sx-mapbox, #ax-mapbox, #rd-mapbox)[hidden], :is(#sx-body, #ax-body, #ox-body, #rd-body, #tw-body, #gc-body, #cm-body)[hidden] { display: none; }
 :is(#sx-map, #ax-map, #rd-map) { position: absolute; inset: 0; z-index: 0; background: #15181f !important; }
 :is(#sx-map, #ax-map, #rd-map) .leaflet-control-container { display: none; }
 .sx-mtop, .sx-mbot { position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none; }
@@ -2231,15 +2271,15 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 .sx-days { display: flex; overflow-x: auto; scrollbar-width: none; background: rgba(10,13,20,0.94); border-bottom: 1px solid rgba(255,255,255,0.14); padding: 0 8px; }
 .sx-days::-webkit-scrollbar { display: none; }
 .sx-days button { flex: 1 0 auto; min-width: 48px; height: 46px; padding: 0 8px; border: 0; border-bottom: 3px solid transparent; background: none; color: rgba(255,255,255,0.78); font-family: var(--sans); font-size: 15px; font-weight: 600; cursor: pointer; }
-.sx-days button.on { color: #fff; border-bottom-color: #68a7fa; }
+.sx-days button.on { color: #fff; border-bottom-color: var(--ac); }
 #sx-mkey .hx-seg { margin: 0 0 10px; }
 #sx-mkey p:not(.rx-src) { margin: 0 0 8px; font-size: 15.5px; line-height: 1.35; font-weight: 600; color: #fff; }
 :is(#sx-card, #ax-card) { background: rgba(10,13,20,0.96); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 12px 14px; max-width: 560px; margin: 0 auto 8px; position: relative; font-size: 15px; line-height: 1.42; color: rgba(255,255,255,0.9); }
 :is(#sx-card, #ax-card) strong { display: block; font-size: 19px; line-height: 1.25; padding-right: 36px; color: #fff; }
 :is(#sx-card, #ax-card) .x { position: absolute; right: 2px; top: 2px; }
 :is(#sx-card, #ax-card) .sx-at { min-height: 44px; margin-top: 8px; font-size: 15px; }
-:is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page) :focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
-@media (max-height: 620px) { :is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page) .hx-head { height: 46px; } :is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page) .hx-tabs { margin-top: 8px; } #sx-mkey .rx-src { display: none; } }
+:is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page, #compare-page) :focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+@media (max-height: 620px) { :is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page, #compare-page) .hx-head { height: 46px; } :is(#storm-page, #air-page, #outlook-page, #trip-page, #twin-page, #grade-page, #compare-page) .hx-tabs { margin-top: 8px; } #sx-mkey .rx-src { display: none; } }
 @media (min-width: 760px) { .sx-mbot { left: auto; width: 460px; } }
 @media (max-height: 520px) and (min-width: 700px) { .sx-mbot { left: auto; right: 0; width: 380px; } .sx-mtop { right: 380px; } .sx-days { border-radius: 0 0 10px 0; } }
 
@@ -2265,10 +2305,10 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 .ax-dot { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #0b0e14; box-sizing: border-box; color: #0b0e14; font: 700 13px var(--sans); }
 #ax-panel .hx-seg { margin: 0; }
 #ax-tb { margin-top: 10px; }
-#ax-play { width: 46px; height: 46px; border: 0; border-radius: 50%; background: #68a7fa; color: #061020; display: grid; place-items: center; cursor: pointer; padding: 0; flex: none; }
+#ax-play { width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--ac); color: #061020; display: grid; place-items: center; cursor: pointer; padding: 0; flex: none; }
 #ax-clock { display: block; font-size: 21px; line-height: 1.15; font-weight: 700; color: #fff; }
 #ax-ago { font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.78); }
-#ax-range { display: block; width: 100%; height: 36px; margin: 4px 0 0; accent-color: #68a7fa; touch-action: none; }
+#ax-range { display: block; width: 100%; height: 36px; margin: 4px 0 0; accent-color: var(--ac); touch-action: none; }
 #ax-key { margin-top: 10px; }
 #ax-key p:not(.rx-src) { margin: 0 0 8px; font-size: 15.5px; line-height: 1.35; font-weight: 600; color: #fff; }
 
@@ -2314,7 +2354,7 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 .ox-more p { margin: 6px 0 0; font-size: 15px; line-height: 1.42; font-weight: 500; color: rgba(255,255,255,0.84); }
 .ox-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .ox-pick button { min-height: 44px; display: flex; align-items: center; gap: 7px; padding: 0 13px 0 10px; border: 1px solid rgba(255,255,255,0.28); border-radius: 10px; background: none; color: rgba(255,255,255,0.84); font-family: var(--sans); font-size: 15px; font-weight: 600; cursor: pointer; }
-.ox-pick button[aria-pressed="true"] { background: #68a7fa; border-color: #68a7fa; color: #061020; }
+.ox-pick button[aria-pressed="true"] { background: var(--ac); border-color: var(--ac); color: #061020; }
 @media (prefers-reduced-motion: reduce) { #ox-head, #ox-lab { transition: none; } }
 
 /* ═══════════ TRIP 2027 ═══════════ (shares the Storms page layout) */
@@ -2330,7 +2370,7 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 .rd-ft label { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; border-bottom: 1px solid rgba(255,255,255,0.28); font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.78); }
 .rd-ft input { width: 100%; height: 52px; border: 0; border-radius: 0; background: none; color: #fff; font: 700 19px var(--sans); padding: 0; outline: none; }
 .rd-ft input::placeholder { color: rgba(255,255,255,0.5); font-weight: 500; }
-.rd-ft label:focus-within { border-bottom-color: #68a7fa; box-shadow: 0 1px 0 #68a7fa; }
+.rd-ft label:focus-within { border-bottom-color: var(--ac); box-shadow: 0 1px 0 var(--ac); }
 #rd-pick button, .rd-rt { display: block; width: 100%; min-height: 48px; padding: 7px 0; border: 0; border-bottom: 1px solid var(--card-border); background: none; color: #fff; font: 600 16px/1.25 var(--sans); text-align: left; cursor: pointer; }
 #rd-pick button span, .rd-rt span { display: block; font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.74); }
 #rd-pick p { margin: 12px 0; font-size: 15px; color: rgba(255,255,255,0.8); }
@@ -2338,7 +2378,7 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 .rd-l + .hx-seg { margin-top: 8px; }
 .rd-when { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 10px; margin-top: 10px; }
 .rd-when input { width: 100%; box-sizing: border-box; height: 46px; border: 1px solid rgba(255,255,255,0.28); border-radius: 9px; background: none; color: #fff; font: 600 16px var(--sans); padding: 0 10px; color-scheme: dark; }
-.rd-go { width: 100%; height: 50px; margin-top: 22px; border: 0; border-radius: 10px; background: #68a7fa; color: #061020; font: 700 17px var(--sans); cursor: pointer; }
+.rd-go { width: 100%; height: 50px; margin-top: 22px; border: 0; border-radius: 10px; background: var(--ac); color: #061020; font: 700 17px var(--sans); cursor: pointer; }
 .rd-bad { margin: 14px 0 0; font-size: 15px; line-height: 1.4; color: #ffd873; }
 .rd-bad:empty { display: none; }
 #rd-body .rd-in { padding-top: 16px; }
@@ -2360,7 +2400,7 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 .rd-lk a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid rgba(255,255,255,0.28); border-radius: 10px; color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; }
 .rd-now strong { display: block; font-size: 20px; line-height: 1.2; color: #fff; }
 .rd-now span { display: block; font-size: 15px; line-height: 1.35; font-weight: 500; color: rgba(255,255,255,0.88); min-height: 41px; }
-#rd-range { width: 100%; height: 34px; margin: 4px 0 2px; accent-color: #68a7fa; }
+#rd-range { width: 100%; height: 34px; margin: 4px 0 2px; accent-color: var(--ac); }
 .rd-car { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 3px solid #0b1020; box-sizing: border-box; color: #0b1020; }
 .rd-dot { display: grid; place-items: center; min-width: 32px; height: 24px; border-radius: 7px; border: 2px solid #0b0e14; box-sizing: border-box; color: #0b0e14; font: 700 13px var(--sans); }
 @media (max-height: 620px) { #rd-sum { min-height: 42px; } #rd-key { display: none; } }
@@ -2397,6 +2437,30 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 .gc-t div span { font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.8); }
 .gc-t svg { display: block; width: 100%; height: 14px; margin-top: 7px; }
 @media (prefers-reduced-motion: reduce) { #tw-head { transition: none; } }
+
+/* ═══════════ COMPARE CITIES 2027 ═══════════ (shares the Storms page layout) */
+#cm-sky { position: relative; max-width: 560px; margin: 0 auto; }
+#cm-sky svg { display: block; width: 100%; font-family: var(--sans); }
+#cm-sky button { position: absolute; top: 0; bottom: 0; width: 50%; border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#cm-sky button:last-child { right: 0; }
+#cm-sky button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+#cm-found { margin-top: 6px; }
+#cm-found button { display: block; width: 100%; min-height: 48px; padding: 7px 0; border: 0; border-bottom: 1px solid var(--card-border); background: none; color: #fff; font: 600 16px/1.25 var(--sans); text-align: left; cursor: pointer; }
+#cm-found button span { display: block; font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,0.74); }
+#cm-found p { margin: 12px 0; font-size: 15px; color: rgba(255,255,255,0.8); }
+#cm-pick .search-row { margin-top: 10px; }
+#cm-pick .search-in { font-family: var(--sans); font-size: 16px; }
+.cm-r { display: grid; grid-template-columns: 78px minmax(0, 1fr) 78px; align-items: center; gap: 0 8px; min-height: 56px; border-bottom: 1px solid var(--card-border); }
+.cm-r b { font-size: 19px; line-height: 1.1; }
+.cm-r b small { display: block; margin-top: 2px; font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,0.74); }
+.cm-r b:last-child { text-align: right; }
+.cm-r > span { text-align: center; font-size: 14.5px; font-weight: 600; color: rgba(255,255,255,0.84); }
+.cm-r svg { display: block; width: 100%; height: 16px; margin-top: 3px; }
+.cm-c { display: grid; grid-template-columns: 24px minmax(0, 1fr) 44px 92px; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 0; border: 0; border-bottom: 1px solid var(--card-border); background: none; color: #fff; font: 600 16px var(--sans); text-align: left; cursor: pointer; }
+.cm-c b { font-size: 18px; text-align: right; }
+.cm-c i { display: block; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.12); overflow: hidden; }
+.cm-c u { display: block; height: 10px; border-radius: 5px; }
+.cm-c em { font-style: normal; color: rgba(255,255,255,0.7); }
 </style>
 
 <!-- PWA -->
@@ -2454,7 +2518,7 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
       <h4>Forecast</h4>
       <button class="b2-row" id="outlook-btn"><span><b>Next 48 hours</b><span>The sky hour by hour, and when to do things</span></span></button>
       <button class="b2-row" data-b2go="grade"><span><b>Forecast report card</b><span>How right it’s been for your city</span></span></button>
-      <button class="b2-row" data-b2go="compare"><span><b>Compare cities</b><span>Side by side, with a comfort score</span></span></button>
+      <button class="b2-row" data-b2go="compare"><span><b>Compare cities</b><span>Two skies side by side, now and the next 10 days</span></span></button>
       <button class="b2-row" data-b2go="share"><span><b>Share this forecast</b><span id="share-btn">Send a link to the city you have open</span></span></button>
       <h4>Look back</h4>
       <button class="b2-row" data-b2go="twin"><span><b>Weather twin</b><span>The day most like today, and what came next</span></span></button>
@@ -2469,6 +2533,15 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
         <div id="theme-picker">
           <div class="theme-picker-lbl">Theme</div>
           <div class="theme-swatches">
+            <div class="theme-swatch" data-theme="sky" onclick="setTheme('sky')">
+              <div class="theme-swatch-dot" style="background:conic-gradient(#8fc0e2,#1f5fa2,#1b224e,#ff9fb0,#ffc38a,#8fc0e2)"></div>Sky match
+            </div>
+            <div class="theme-swatch" data-theme="dusk" onclick="setTheme('dusk')">
+              <div class="theme-swatch-dot" style="background:linear-gradient(135deg,#ff9a76,#4a2456)"></div>Front Range dusk
+            </div>
+            <div class="theme-swatch" data-theme="evergreen" onclick="setTheme('evergreen')">
+              <div class="theme-swatch-dot" style="background:linear-gradient(135deg,#6ee7a8,#0d3a20)"></div>Evergreen
+            </div>
             <div class="theme-swatch" data-theme="navy" onclick="setTheme('navy')">
               <div class="theme-swatch-dot" style="background:linear-gradient(135deg,#1e3a8a,#0a1628)"></div>Deep Navy
             </div>
@@ -2491,6 +2564,14 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
       <div class="theme-header-wrap">
         <div id="font-picker">
           <div class="theme-picker-lbl">Font Style</div>
+          <div class="font-opt" data-font="overpass" onclick="setFont('overpass')">
+            <span class="font-opt-name" style="font-family:'Overpass',sans-serif">Overpass</span>
+            <span class="font-opt-tag">Highway signs</span>
+          </div>
+          <div class="font-opt" data-font="saira" onclick="setFont('saira')">
+            <span class="font-opt-name" style="font-family:'Saira Semi Condensed',sans-serif">Saira</span>
+            <span class="font-opt-tag">Scoreboard</span>
+          </div>
           <div class="font-opt" data-font="aptos" onclick="setFont('aptos')">
             <span class="font-opt-name" style="font-family:'Aptos','Aptos Display',system-ui,sans-serif">Aptos</span>
             <span class="font-opt-tag">Clean</span>
@@ -2540,17 +2621,6 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
       <button class="modal-close" id="aurora-close">✕</button>
     </div>
     <div id="aurora-content"><div class="r-note">Loading space weather…</div></div>
-  </div>
-</div>
-
-<!-- City Compare Modal -->
-<div class="overlay" id="compare-overlay">
-  <div class="modal modal-lg" style="max-width:560px">
-    <div class="modal-head">
-      <h3>⚖️ Compare Cities</h3>
-      <button class="modal-close" id="compare-close">✕</button>
-    </div>
-    <div id="compare-content"></div>
   </div>
 </div>
 
@@ -2679,6 +2749,16 @@ input.hx-sel { padding-right: 4px; background-image: none; color-scheme: dark; }
 <div id="dm-tooltip" class="dm-tooltip"></div>
 
 <!-- Storms -->
+<!-- Compare cities -->
+<div id="compare-page" role="dialog" aria-label="Compare cities">
+  <div class="sx-head"><header class="hx-head"><h2>Compare cities</h2><button class="b2-ib" id="cm-close" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header></div>
+  <div id="cm-body">
+    <div id="cm-sky"></div>
+    <div id="cm-pick" hidden><div class="ox-in"><h4 class="hx-h" id="cm-ph" style="margin-top:0"></h4><div class="search-row"><input class="search-in" id="cm-in" placeholder="Any city" autocomplete="off" aria-label="Search any city"><button class="search-go" id="cm-go">Search</button></div><div id="cm-found"></div></div></div>
+    <div id="cm-main"></div>
+  </div>
+</div>
+
 <!-- Next 48 hours -->
 <div id="outlook-page" role="dialog" aria-label="Next 48 hours">
   <div class="sx-head" id="ox-head">
@@ -4122,6 +4202,21 @@ function b2BuildSky(land) {
     '<g id="b2-snow"><g class="b2-snow" fill="#fff" opacity="0.8">' + sn + '</g></g>' +
     '<path d="M0 312 C 80 300 150 304 220 309 C 300 315 360 302 448 306 V340 H0Z" style="fill:var(--bg)"/>';
 }
+// ── Sky match theme: the app takes its colors from the sky on the main screen.
+//    The last sky is remembered, so the app opens in the right colors. ──
+var _skyNow = null, _skyKeys = ['--bg', '--bg1', '--bg2', '--bg3', '--modal-bg', '--nav-bg', '--ac', '--accent', '--accent-rgb'];
+function skyTheme() {
+  var r = document.documentElement, v = null, s = _skyNow;
+  if (r.dataset.theme !== 'sky') { _skyKeys.forEach(function(k) { r.style.removeProperty(k); }); return; }
+  if (s) {
+    var edge = Math.max(0, 1 - Math.min(s.sun.f, 1 - s.sun.f) / 0.12), am = s.sun.day ? s.sun.f < 0.5 : s.sun.f > 0.5, gray = { sun: 0, part: 0.25 }[s.kind]; if (gray == null) gray = 1;
+    var ac = b2Mix(b2Mix('#a9b8ff', b2Mix('#9fd4ff', s.kind === 'snow' ? '#d6e8f6' : '#b9cbd8', gray), s.d), am ? '#ffc38a' : '#ff9fb0', edge * (1 - gray * 0.75)), bg = b2Mix(s.top, '#000000', 0.64);
+    v = [bg, ac]; try { localStorage.setItem('ttweather_sky', JSON.stringify(v)); } catch (e) {}
+  } else { try { v = JSON.parse(localStorage.getItem('ttweather_sky')); } catch (e) {} }
+  if (!v || !/^#[0-9a-f]{6}$/i.test(v[0]) || !/^#[0-9a-f]{6}$/i.test(v[1])) v = ['#0c223a', '#9fd4ff'];
+  var up = b2Mix(v[0], '#ffffff', 0.05), n = parseInt(v[1].slice(1), 16);
+  [v[0], up, v[0], v[0], up, v[0], v[1], v[1], (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255)].forEach(function(x, i) { r.style.setProperty(_skyKeys[i], x); });
+}
 function b2PaintSky(ms, code) {
   var s = b2SkyColors(ms, code), $ = function(id) { return document.getElementById(id); };
   if (!$('b2-sun')) return;
@@ -4139,7 +4234,7 @@ function b2PaintSky(ms, code) {
   $('b2-snow').style.display = s.kind === 'snow' ? '' : 'none';
   $('b2-bolt').style.display = s.kind === 'storm' ? '' : 'none';
   $('b2-fog').setAttribute('opacity', s.kind === 'fog' ? 0.25 + 0.5 * s.d : 0);
-  window._b2SkyTop = s.top;
+  window._b2SkyTop = s.top; _skyNow = s; skyTheme();
   if (typeof updateThemeColor === 'function') updateThemeColor();
 }
 
@@ -4780,7 +4875,7 @@ const overlay = document.getElementById('overlay');
 document.getElementById('add-btn').onclick = openModal;
 document.getElementById('modal-close').onclick = closeModal;
 overlay.addEventListener('click', e => { if (e.target===overlay) closeModal(); });
-document.addEventListener('keydown', e => { if (e.key==='Escape') { b2CloseSheets(); closeYearDetail(); closeModal(); closeDayModal(); closeHistory(); if (hxEl('alert-detail-overlay').classList.contains('open')) { hxEl('alert-detail-overlay').classList.remove('open'); return; } closeStorms(); closeTrip(); closeOutlook(); closeTwin(); closeGrade(); closeRadar(); closeAirQuality(); document.getElementById('aurora-overlay').classList.remove('open'); document.getElementById('compare-overlay').classList.remove('open'); document.getElementById('alert-detail-overlay').classList.remove('open'); } });
+document.addEventListener('keydown', e => { if (e.key==='Escape') { b2CloseSheets(); closeYearDetail(); closeModal(); closeDayModal(); closeHistory(); if (hxEl('alert-detail-overlay').classList.contains('open')) { hxEl('alert-detail-overlay').classList.remove('open'); return; } closeStorms(); closeTrip(); closeOutlook(); closeTwin(); closeGrade(); closeCompare(); closeRadar(); closeAirQuality(); document.getElementById('aurora-overlay').classList.remove('open'); document.getElementById('alert-detail-overlay').classList.remove('open'); } });
 function openModal() {
   overlay.classList.add('open');
   document.getElementById('city-in').value = '';
@@ -7274,6 +7369,119 @@ function gcDraw(c) {
   hxEl('gc-bars').innerHTML = hxSvg('gc-b', 196, o, 'Each day’s miss'); hxCols('gc-b', n, function(i) { var d = D[i], v = d.f - d.h; hxEl('gc-r').innerHTML = '<strong>' + gcDay(d.x) + '</strong><span>said ' + hxT(d.f) + ', got ' + hxT(d.h) + '</span><span style="color:' + gcCol(v) + '">' + (v ? Math.abs(v) + '° too ' + (v > 0 ? 'warm' : 'cool') : 'Spot on') + '</span>'; }, n - 1);
 }
 
+// ─────────────────── COMPARE CITIES 2027 ───────────────────
+// Two cities under their own skies, then head to head now and over the next ten days. Forecast: Open-Meteo.
+var cm = { a: null, b: null, tok: 0, side: '', view: 'day' }, CM_A = '#68a7fa', CM_B = '#fbbf24';
+function cmCity(c) { return { name: c.name, admin1: c.admin1 || '', latitude: +c.latitude, longitude: +c.longitude }; }
+function cmGet(c) {
+  return sxMemo('CM' + hxKey(c), 10, function() { return sxJ('https://api.open-meteo.com/v1/forecast?latitude=' + c.latitude + '&longitude=' + c.longitude + '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m&hourly=temperature_2m,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_gusts_10m_max,uv_index_max,sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto&forecast_days=10').then(function(d) { if (!d || !d.current || !d.daily || !d.hourly) throw new Error('forecast'); return d; }); })
+    .catch(function(e) { var a = cities[active]; if (_lastWx && a && hxKey(a) === hxKey(c)) return _lastWx; throw e; }).then(function(w) {
+      var u = w.current, q = w.daily, now = b2Now(w), D = [], sun = [], i, n = function(a, i) { return a && a[i] != null ? a[i] : null; };
+      for (i = 0; i < q.time.length; i++) { if (q.sunrise && q.sunrise[i] && q.sunset[i] && b2Ms(q.sunset[i]) > b2Ms(q.sunrise[i])) sun.push([b2Ms(q.sunrise[i]), b2Ms(q.sunset[i])]); if (i < 10 && q.temperature_2m_max[i] != null) D.push({ ms: b2Ms(q.time[i]), h: Math.round(q.temperature_2m_max[i]), l: Math.round(q.temperature_2m_min[i]), pop: n(q.precipitation_probability_max, i) || 0, g: n(q.wind_gusts_10m_max, i) || 0, code: n(q.weather_code, i) || 0 }); }
+      var off = (w.utc_offset_seconds || 0) * 1000, H = []; w.hourly.time.forEach(function(t, i) { var ms = b2Ms(t); if (ms > now && H.length < 24 && w.hourly.temperature_2m[i] != null) H.push({ u: ms - off, t: w.hourly.temperature_2m[i], pop: n(w.hourly.precipitation_probability, i) || 0 }); }); H.unshift({ u: now - off, t: u.temperature_2m, pop: H.length ? H[0].pop : 0 });
+      return { now: now, off: off, T: Math.round(u.temperature_2m), f: Math.round(u.apparent_temperature == null ? u.temperature_2m : u.apparent_temperature), hum: u.relative_humidity_2m, code: u.weather_code || 0, w: Math.round(u.wind_speed_10m || 0), g: Math.round(Math.max(u.wind_speed_10m || 0, u.wind_gusts_10m || 0)), D: D, H: H, sun: sun, uv: n(q.uv_index_max, 0), el: w.elevation || 0, day: sun[0] ? (sun[0][1] - sun[0][0]) / 3600000 : null };
+    });
+}
+// The app's comfort score, 0 to 100
+function cmScore(W, aqi) { return comfortScore({ temp: W.T, feels: W.f, wind: W.w, code: W.code, aqi: aqi }); }
+function cmDay(d) { var s = comfortScore({ feels: d.h, wind: d.g * 0.62, code: d.pop >= 30 ? d.code : Math.min(d.code, 3), aqi: null }); return s; }
+
+// ── Page ──
+function openCompare() {
+  var c = cities[active]; hxEl('compare-page').classList.add('open'); cm.side = '';
+  if (c && (!cm.a || !cities.some(function(x) { return hxKey(x) === hxKey(cm.a); }) || hxKey(cm.a) !== hxKey(c))) { cm.a = cmCity(c); if (!cm.b || hxKey(cm.b) === hxKey(c)) { var o = cities.filter(function(x) { return hxKey(x) !== hxKey(c); })[0]; cm.b = o ? cmCity(o) : null; } }
+  hxEl('cm-body').scrollTop = 0; cmShow(); if (!cm.a) cmPick('a'); else if (!cm.b) cmPick('b');
+}
+function closeCompare() { hxEl('compare-page').classList.remove('open'); cm.tok++; }
+function cmShow() {
+  var tok = ++cm.tok, el = hxEl('cm-main'), P = [cm.a, cm.b]; cm.W = [null, null]; cm.q = [null, null]; cmSky(); if (!cm.a || !cm.b) { el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="ox-in"><div class="hx-wait"><div class="spin"></div>Loading both cities</div></div>';
+  Promise.all(P.map(cmGet)).then(function(W) {
+    if (tok !== cm.tok) return; cm.W = W; cmSky(); cmDraw(); cmAll(tok);
+    P.forEach(function(c, i) { axAir(c).then(function(d) { if (tok === cm.tok) { cm.q[i] = Math.round(d.current.us_aqi); cmNow(); } }).catch(function() {}); });
+  }).catch(function() { if (tok === cm.tok) el.innerHTML = '<div class="ox-in"><div class="hx-wait">The forecast didn’t load for both cities. Check your connection, or try again in a minute.<br><button class="b2-btn" type="button" onclick="cmShow()">Try again</button></div></div>'; });
+}
+
+// ── Two skies, one for each city at its own time of day ──
+function cmSky() {
+  var el = hxEl('cm-sky'), W = Math.max(280, Math.min(560, el.clientWidth || 448)), H = 262, h = W / 2, o = '<defs><radialGradient id="cmg"><stop offset="0" stop-color="#fff6dc" stop-opacity="0.95"/><stop offset="0.25" stop-color="#ffe3a0" stop-opacity="0.5"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient><radialGradient id="cmw"><stop offset="0" stop-color="#eef3f7"/><stop offset="1" stop-color="#eef3f7" stop-opacity="0"/></radialGradient><linearGradient id="cmn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04060f" stop-opacity="0"/><stop offset="0.65" stop-color="#04060f"/></linearGradient>', body = '', k, i;
+  for (k = 0; k < 2; k++) {
+    var c = [cm.a, cm.b][k], w = cm.W[k], x0 = k * h, cut = k ? 'M' + (h + 14) + ' 0H' + W + 'V' + H + 'H' + (h - 14) + 'Z' : 'M0 0H' + (h + 14) + 'L' + (h - 14) + ' ' + H + 'H0Z', s = '', R = k ? W - 16 : 16, an = k ? 'end' : '';
+    o += '<clipPath id="cmc' + k + '"><path d="' + cut + '"/></clipPath>';
+    if (!c || !w) { s = '<rect x="' + (x0 - 20) + '" width="' + (h + 40) + '" height="' + H + '" fill="' + (k ? '#171a22' : '#12151d') + '"/>'; body += '<g clip-path="url(#cmc' + k + ')">' + s + '</g>' + hxTx(R, 36, c ? b2Esc(c.name) : 'Pick a city', { s: 19, w: 700, c: '#fff', a: an }); continue; }
+    var back = _b2Sun, C; _b2Sun = w.sun.length ? w.sun : null; try { C = b2SkyColors(w.now, w.code); } finally { _b2Sun = back; }
+    var kd = C.kind, L = b2Land(c, w.el), f = h / 300, cx = L === B2_LAND.longs ? 185 : L === B2_LAND.mesa ? 300 : 224, night = ((1 - C.d) * 0.82).toFixed(2); o += '<linearGradient id="cms' + k + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0.3" stop-color="' + C.top + '"/><stop offset="0.9" stop-color="' + C.low + '"/></linearGradient>';
+    s = '<rect x="' + (x0 - 20) + '" width="' + (h + 40) + '" height="' + H + '" fill="url(#cms' + k + ')"/>';
+    if (C.d < 0.4 && (kd === 'sun' || kd === 'part')) for (i = 0; i < 40; i++) s += '<circle cx="' + (x0 + b2Rnd(i + k * 50) * h).toFixed(1) + '" cy="' + (10 + b2Rnd(i + 90) * 190).toFixed(1) + '" r="' + (0.6 + b2Rnd(i + 200) * 0.8).toFixed(2) + '" fill="#fff" opacity="' + (0.3 + b2Rnd(i + 300) * 0.5).toFixed(2) + '"/>';
+    if (C.sun.day && (kd === 'sun' || kd === 'part')) { var sx = x0 + h * (0.2 + C.sun.f * 0.6), sy = H - 66 - 26 * Math.sin(Math.PI * C.sun.f); s += '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="36" fill="url(#cmg)"/><circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="9" fill="#fff8e6"/>'; }
+    if (kd !== 'sun') s += '<ellipse cx="' + (x0 + h * 0.3) + '" cy="' + (H - 88) + '" rx="' + h * 0.55 + '" ry="14" fill="url(#cmw)" opacity="' + (0.25 + 0.4 * C.d).toFixed(2) + '"/><ellipse cx="' + (x0 + h * 0.8) + '" cy="' + (H - 74) + '" rx="' + h * 0.5 + '" ry="13" fill="url(#cmw)" opacity="' + (0.25 + 0.4 * C.d).toFixed(2) + '"/>';
+    s += '<g transform="translate(' + (x0 + h / 2 - cx * f).toFixed(1) + ' ' + (H - 332 * f * 1.05).toFixed(1) + ') scale(' + f.toFixed(4) + ' ' + (f * 1.05).toFixed(4) + ')"><path d="' + L.far + '" fill="' + L.c + '"/><path d="M-200 297H0V340H-200ZM448 296H700V340H448Z" fill="' + L.c + '"/>' + (L.snow ? '<path d="' + L.snow + '" fill="#e6eef5" opacity="0.85"/>' : '') + '<path d="M-200 309H0C40 299 76 306 112 300C160 293 196 307 244 301C300 294 350 306 448 298H700V360H-200Z" fill="#1c2a36"/>' + (L.mill ? '<path d="' + L.mill + '" fill="none" stroke="#0c1218" stroke-width="2.4" stroke-linecap="round"/>' : '') + '<path d="M-200 200H700V360H-200Z" fill="url(#cmn)" opacity="' + (night * 0.6).toFixed(2) + '"/></g>';
+    if (kd === 'snow' || kd === 'rain' || kd === 'storm') for (i = 0; i < 34; i++) { var px = x0 + b2Rnd(i + k * 70 + 7) * h, py = 100 + b2Rnd(i * 3 + 511) * (H - 130); s += kd === 'snow' ? '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="1.7" fill="#fff" opacity="0.8"/>' : '<path d="M' + px.toFixed(1) + ' ' + py.toFixed(1) + 'l-3 10" stroke="#d5e6f5" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>'; }
+    var nm = b2Esc(c.name), sz = 19; while (sz > 13 && oxWide(c.name, sz, 700) > h - 44) sz--; var nw = oxWide(c.name, sz, 700), ds = WMO_DESC(w.code), other = cm.W[1 - k];
+    body += '<g clip-path="url(#cmc' + k + ')">' + s + '</g>' + hxTx(R, 34, nm, { s: sz, w: 700, c: '#fff', a: an }) + '<path d="M' + (k ? R - nw - 18 : R + nw + 7) + ' 25l5 5 5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' + hxTx(k ? R + 3 : R - 2, 96, hxT(w.T), { s: 64, w: 700, c: '#fff', a: an }) + hxTx(R, 120, oxWide(ds, 15.5) > h - 30 ? ds.split(' ').slice(-1)[0] : ds, { s: 15.5, c: '#fff', a: an }) + hxTx(R, 140, 'Feels ' + hxT(w.f), { s: 15.5, c: '#fff', a: an }) + (other && other.off !== w.off ? hxTx(R, 160, b2Clock(w.now) + (new Date(w.now).getUTCHours() < 12 ? 'am' : 'pm'), { s: 14.5, w: 500, c: '#fff', a: an }) : '');
+  }
+  el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + o + '</defs>' + body + '<path d="M' + (h + 14) + ' 0L' + (h - 14) + ' ' + H + '" stroke="var(--bg)" stroke-width="5"/></svg>' + ['a', 'b'].map(function(s) { var c = cm[s]; return '<button type="button" data-cs="' + s + '" aria-label="' + (c ? 'Change ' + b2Esc(c.name) : 'Pick a city') + '"></button>'; }).join('');
+}
+
+// ── Head to head ──
+function cmDraw() {
+  var A = cm.W[0], B = cm.W[1], na = b2Esc(cm.a.name), nb = b2Esc(cm.b.name), d = A.T - B.T, hi = d > 0 ? na : nb, lo = d > 0 ? nb : na, s = [], k = function(w) { return b2Kind(w.code); }, wet = { rain: 'raining', snow: 'snowing', storm: 'storming', fog: 'foggy' }, mi = sxMiles(cm.a, cm.b.latitude, cm.b.longitude);
+  var big = Math.abs(d) < 2 ? 'The same temperature right now' : hi + ' is ' + Math.abs(d) + '° warmer';
+  if (wet[k(A)] && k(A) === k(B)) s.push('It’s ' + wet[k(A)] + ' in both.'); else [[A, na], [B, nb]].forEach(function(x) { if (wet[k(x[0])]) s.push('It’s ' + wet[k(x[0])] + ' in ' + x[1] + '.'); });
+  if (Math.abs(A.g - B.g) >= 10) s.push((A.g > B.g ? na : nb) + ' is windier, with gusts to ' + Math.max(A.g, B.g) + ' mph.');
+  var dh = (B.off - A.off) / 3600000; if (dh) s.push(nb + ' is ' + Math.abs(dh) + (Math.abs(dh) === 1 ? ' hour ' : ' hours ') + (dh > 0 ? 'ahead' : 'behind') + '.'); s.push('They’re ' + Math.round(mi).toLocaleString('en-US') + ' miles apart.');
+  hxEl('cm-main').innerHTML = '<div class="ox-in"><h3 class="hx-big">' + big + '</h3><p class="hx-sub">' + s.join(' ') + '</p><div class="hx-key"><span><i style="background:' + CM_A + '"></i>' + na + '</span><span><i style="background:' + CM_B + '"></i>' + nb + '</span></div><h4 class="hx-h">Right now</h4><div id="cm-now"></div>' +
+    '<h4 class="hx-h">What’s ahead</h4>' + hxSegs('cm-v', [['day', 'Next 10 days'], ['hr', 'Next 24 hours']], cm.view) + '<div class="hx-read" id="cm-r"></div><div id="cm-ch"></div><h4 class="hx-h">The better day to be outside</h4><p class="hx-sub" id="cm-ws"></p><div class="hx-read" id="cm-r2"></div><div id="cm-win"></div><div id="cm-all"></div>' + (mi > 15 && mi < 2500 ? '<button type="button" class="b2-btn" id="cm-trip">See the weather on the drive</button>' : '') +
+    '<p class="hx-note">Comfort runs from 0 to 100, based on how it feels, wind, air quality and sky. Days are scored on their high, gusts and chance of rain or snow. Forecast: Open-Meteo.</p></div>';
+  cmNow(); cmAhead(); cmWin(); var t = hxEl('cm-trip'); if (t) t.onclick = function() { rd.from = rdCity(cm.a); rd.to = rdCity(cm.b); rd.dep = { now: true }; rd.ri = 0; rd.tab = 'drive'; openTrip(); };
+}
+function cmNow() {
+  var A = cm.W[0], B = cm.W[1], el = hxEl('cm-now'); if (!A || !B || !el) return; var sa = cmScore(A, cm.q[0]), sb = cmScore(B, cm.q[1]), num = function(v) { return v == null ? null : v; }, hr = function(v) { var m = Math.round(v * 60); return Math.floor(m / 60) + 'h ' + (m % 60) + 'm'; }, deg = function(v) { return hxT(v); }, pct = function(v) { return Math.round(v) + '%'; }, R = [
+    ['Comfort', sa, sb, String, 0, 100, comfortLabel], ['High today', A.D[0].h, B.D[0].h, deg], ['Low today', A.D[0].l, B.D[0].l, deg], ['Wind gusts', A.g, B.g, function(v) { return v + ' mph'; }, 0, 40], ['Rain or snow chance today', A.D[0].pop, B.D[0].pop, pct, 0, 100], ['Humidity', num(A.hum), num(B.hum), pct, 0, 100], ['Air quality', cm.q[0], cm.q[1], String, 0, 150, function(v) { return v <= 50 ? 'Good' : v <= 100 ? 'Moderate' : v <= 150 ? 'For some' : 'Unhealthy'; }], ['Strongest UV', A.uv == null ? null : Math.round(A.uv), B.uv == null ? null : Math.round(B.uv), String, 0, 11], ['Daylight', A.day, B.day, hr, 8, 16]];
+  el.innerHTML = R.filter(function(r) { return r[1] != null && r[2] != null; }).map(function(r) { var a = r[1], b = r[2], lo = r[4], hi = r[5]; if (lo == null) { lo = Math.min(a, b) - 12; hi = Math.max(a, b) + 12; } lo = Math.min(lo, a, b); hi = Math.max(hi, a, b); var x = function(v) { return 9 + (v - lo) / (hi - lo || 1) * 182; }, xa = x(a), xb = x(b), eq = r[3](a) === r[3](b); if (!eq && Math.abs(xa - xb) < 9) { var m = (xa + xb) / 2; xa = m + (a <= b ? -5 : 5); xb = m + (a <= b ? 5 : -5); }
+    return '<div class="cm-r"><b>' + r[3](a) + (r[6] ? '<small>' + r[6](a) + '</small>' : '') + '</b><span>' + r[0] + '<svg viewBox="0 0 200 16" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + '<rect x="0" y="6" width="200" height="4" rx="2" fill="#fff" fill-opacity="0.14"/><rect x="' + Math.min(xa, xb).toFixed(1) + '" y="6" width="' + Math.abs(xa - xb).toFixed(1) + '" height="4" fill="#fff" fill-opacity="0.4"/><circle cx="' + xa.toFixed(1) + '" cy="8" r="7" fill="' + CM_A + '"/>' + (eq ? '<path d="M' + xa.toFixed(1) + ' 1a7 7 0 0 1 0 14z" fill="' + CM_B + '"/>' : '<circle cx="' + xb.toFixed(1) + '" cy="8" r="7" fill="' + CM_B + '"/>') + '</svg></span><b>' + r[3](b) + (r[6] ? '<small>' + r[6](b) + '</small>' : '') + '</b></div>'; }).join('');
+}
+function cmYs(mn, mx, y0, h) { var st = mx - mn > 70 ? 20 : 10, o = '', i, Y = function(v) { return y0 + h - (v - mn) / (mx - mn) * h; }; for (i = Math.ceil(mn / st) * st; i <= mx; i += st) o += hxLine(30, Y(i), 416, Y(i), '#fff', 1, ' stroke-opacity="0.12"') + hxTx(24, Y(i) + 5, hxT(i).replace('°', ''), { a: 'end', s: 13.5, w: 500 }); if (mn < 32 && mx > 32) o += hxLine(30, Y(32), 416, Y(32), '#98c3fb', 1, ' stroke-opacity="0.6" stroke-dasharray="3 5"'); return { Y: Y, o: o }; }
+function cmAhead() {
+  var A = cm.W[0], B = cm.W[1], o, i, mn = Infinity, mx = -Infinity, na = b2Esc(cm.a.name), nb = b2Esc(cm.b.name), ro = hxEl('cm-r'), two = function(h, a, b) { return '<strong>' + h + '</strong><span style="color:#9cc6fd">' + na + ' ' + a + '</span><span style="color:#fcd06a">' + nb + ' ' + b + '</span>'; };
+  if (cm.view === 'day') {
+    var n = Math.min(A.D.length, B.D.length), w = 386 / n; A.D.slice(0, n).concat(B.D.slice(0, n)).forEach(function(d) { mn = Math.min(mn, d.l); mx = Math.max(mx, d.h); }); var G = cmYs(mn - 4, mx + 5, 8, 186), bw = Math.min(11, w * 0.3); o = '<g transform="translate(30 0)">' + hxHl(w, 200) + '</g>' + G.o;
+    for (i = 0; i < n; i++) { var x = 30 + (i + 0.5) * w; [[A, CM_A, -bw - 1.5], [B, CM_B, 1.5]].forEach(function(q) { var d = q[0].D[i]; o += hxBox(x + q[2], G.Y(d.h), bw, Math.max(bw, G.Y(d.l) - G.Y(d.h)), q[1], bw / 2); }); o += hxTx(x, 218, i ? B2_DAYS[new Date(A.D[i].ms).getUTCDay()].slice(0, n > 8 ? 2 : 3) : 'Now', { a: 'middle', s: 14, c: i ? '#c4c7d8' : '#fff' }); }
+    hxEl('cm-ch').innerHTML = hxSvg('cm-c', 226, o, 'Highs and lows for both cities over the next ' + n + ' days'); var svg = hxEl('cm-c'), hl = svg.querySelector('.hx-hl'), cur = -1, go = function(i) { i = Math.max(0, Math.min(n - 1, i)); if (i === cur) return; cur = i; hl.setAttribute('x', i * w); var p = A.D[i], q = B.D[i]; ro.innerHTML = two(i ? B2_DAYS[new Date(p.ms).getUTCDay()] : 'Today', hxT(p.h) + ' / ' + hxT(p.l), hxT(q.h) + ' / ' + hxT(q.l)); }; b2Wire(svg, 416, function(x) { go(Math.floor((x - 30) / w)); }); go(0);
+  } else {
+    var all = A.H.concat(B.H); all.forEach(function(d) { mn = Math.min(mn, d.t); mx = Math.max(mx, d.t); }); var g = cmYs(mn - 4, mx + 5, 8, 186), u0 = A.H[0].u, X = function(u) { return 30 + Math.max(0, Math.min(1, (u - u0) / 86400000)) * 380; }; o = g.o;
+    [[A, CM_A], [B, CM_B]].forEach(function(q) { o += '<path d="' + hxPath(q[0].H.map(function(d) { return [X(d.u), g.Y(d.t)]; })) + '" fill="none" stroke="' + q[1] + '" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>'; }); A.H.forEach(function(d, i) { var l = d.u + A.off; if (i && new Date(l).getUTCHours() % 6 === 0) o += hxTx(X(d.u), 218, b2Hr(l), { a: 'middle', s: 14 }); }); o += '<g id="cm-cur">' + hxLine(0, 6, 0, 196, '#fff', 1.5) + '<circle r="6" fill="' + CM_A + '" stroke="#000" stroke-width="2"/><circle r="6" fill="' + CM_B + '" stroke="#000" stroke-width="2"/></g>';
+    hxEl('cm-ch').innerHTML = hxSvg('cm-c', 226, o, 'Temperature in both cities for the next 24 hours'); var c = hxEl('cm-cur'), at = function(i) { i = Math.max(0, Math.min(A.H.length - 1, i)); var p = A.H[i], q = B.H.reduce(function(m, d) { return Math.abs(d.u - p.u) < Math.abs(m.u - p.u) ? d : m; }, B.H[0]); c.setAttribute('transform', 'translate(' + X(p.u).toFixed(1) + ' 0)'); c.childNodes[1].setAttribute('cy', g.Y(p.t)); c.childNodes[2].setAttribute('cy', g.Y(q.t)); ro.innerHTML = two(i ? b2Hr(p.u + A.off) : 'Now', hxT(p.t), hxT(q.t) + (A.off !== B.off && i ? ' at ' + b2Hr(q.u + B.off) + ' there' : '')); };
+    b2Wire(hxEl('cm-c'), 416, function(x) { at(Math.round((x - 30) / 380 * 24)); }); at(0);
+  }
+}
+function cmWin() {
+  var A = cm.W[0], B = cm.W[1], n = Math.min(A.D.length, B.D.length), w = 416 / n, wa = 0, wb = 0, o = hxHl(w, 136), na = b2Esc(cm.a.name), nb = b2Esc(cm.b.name), R = [], i, mx = 20; for (i = 0; i < n; i++) { var a = cmDay(A.D[i]), b = cmDay(B.D[i]); R.push([a, b]); mx = Math.max(mx, Math.abs(a - b)); if (a - b > 3) wa++; else if (b - a > 3) wb++; }
+  R.forEach(function(r, i) { var d = r[0] - r[1], h = Math.max(2.5, Math.abs(d) / mx * 54), x = i * w + w * 0.2; o += hxBox(x, d >= 0 ? 60 - h : 60, w * 0.6, h, Math.abs(d) <= 3 ? '#8b93a7' : d > 0 ? CM_A : CM_B, 4) + hxTx((i + 0.5) * w, 136, i ? B2_DAYS[new Date(A.D[i].ms).getUTCDay()].slice(0, n > 8 ? 2 : 3) : 'Now', { a: 'middle', s: 14, c: i ? '#c4c7d8' : '#fff' }); }); o += hxLine(0, 60, 416, 60, '#fff', 1, ' stroke-opacity="0.5"');
+  var t = n - wa - wb; hxEl('cm-ws').textContent = (t === n ? 'Too close to call every day' : wa === wb ? 'It’s even: ' + wa + ' days each' : (wa > wb ? cm.a.name : cm.b.name) + ' wins ' + Math.max(wa, wb) + ' of ' + n + ' days') + (t && t < n ? ', with ' + t + ' too close to call.' : '.') + ' Taller bars mean a bigger edge.';
+  hxEl('cm-win').innerHTML = hxSvg('cm-w', 142, o, 'Which city is more comfortable each day'); hxCols('cm-w', n, function(i) { var r = R[i], d = r[0] - r[1]; hxEl('cm-r2').innerHTML = '<strong>' + (i ? B2_DAYS[new Date(A.D[i].ms).getUTCDay()] : 'Today') + '</strong><span style="color:#9cc6fd">' + na + ' ' + r[0] + '</span><span style="color:#fcd06a">' + nb + ' ' + r[1] + '</span><span>' + (Math.abs(d) <= 3 ? 'Too close to call' : '') + '</span>'; }, 0);
+}
+function cmAll(tok) {
+  var L = cities.slice(0, 8); if (L.length < 3) return; Promise.all(L.map(function(c) { return cmGet(c).then(function(w) { return { c: c, w: w, s: cmScore(w, null) }; }).catch(function() { return null; }); })).then(function(R) {
+    var el = hxEl('cm-all'); R = R.filter(Boolean); if (tok !== cm.tok || !el || R.length < 3) return; R.sort(function(a, b) { return b.s - a.s; }); cm.L = R;
+    el.innerHTML = '<h4 class="hx-h">All your cities right now</h4><p class="hx-sub">Most comfortable first. Tap one to compare it with ' + b2Esc(cm.a.name) + '.</p><div style="margin-top:6px">' + R.map(function(r, i) { return '<button type="button" class="cm-c" data-cl="' + i + '"><em>' + (i + 1) + '</em>' + b2Esc(r.c.name) + '<b>' + hxT(r.w.T) + '</b><i><u style="width:' + Math.max(4, r.s) + '%;background:' + comfortColor(r.s) + '"></u></i></button>'; }).join('') + '</div>';
+  });
+}
+
+// ── Picking a city ──
+function cmPick(s) { cm.side = s; var c = cm[s], o = cm[s === 'a' ? 'b' : 'a'], seen = {}; hxEl('cm-pick').hidden = false; hxEl('cm-ph').textContent = c ? 'Swap ' + c.name + ' for' : 'Pick a city'; hxEl('cm-in').value = ''; [c, o].forEach(function(x) { if (x) seen[hxKey(x)] = 1; }); cm.sg = cities.filter(function(x) { return !seen[hxKey(x)]; }).map(cmCity); cmList(); }
+function cmList() { hxEl('cm-found').innerHTML = cm.sg.map(function(c, i) { var s = [c.admin1, c.country].filter(Boolean).join(', '); return '<button type="button" data-cg="' + i + '">' + b2Esc(c.name) + (s ? '<span>' + b2Esc(s) + '</span>' : '') + '</button>'; }).join(''); }
+function cmFind() { var q = hxEl('cm-in').value.trim(), f = hxEl('cm-found'); if (!q) return; f.innerHTML = '<p>Searching</p>'; geocode(q).then(function(g) { cm.sg = g; if (g.length) cmList(); else f.innerHTML = '<p>No city found. Check the spelling.</p>'; }).catch(function() { f.innerHTML = '<p>Search failed. Check your connection.</p>'; }); }
+hxEl('cm-close').onclick = closeCompare; hxEl('cm-go').onclick = cmFind; hxEl('cm-in').addEventListener('keydown', function(e) { if (e.key === 'Enter') cmFind(); });
+hxEl('cm-body').addEventListener('click', function(e) {
+  var s = e.target.closest('[data-cs]'), g = e.target.closest('[data-cg]'), l = e.target.closest('[data-cl]'), v = e.target.closest('#cm-v [data-v]');
+  if (s) { s = s.getAttribute('data-cs'); if (cm.side === s && !hxEl('cm-pick').hidden) { hxEl('cm-pick').hidden = true; cm.side = ''; } else cmPick(s); }
+  else if (g) { var c = cmCity(cm.sg[+g.getAttribute('data-cg')]), o = cm[cm.side === 'a' ? 'b' : 'a']; if (o && hxKey(o) === hxKey(c)) cm[cm.side === 'a' ? 'b' : 'a'] = cm[cm.side]; cm[cm.side] = c; hxEl('cm-pick').hidden = true; cmShow(); if (!cm.b) cmPick('b'); }
+  else if (l) { var k = cmCity(cm.L[+l.getAttribute('data-cl')].c); if (hxKey(k) !== hxKey(cm.a)) { cm.b = k; cmShow(); } hxEl('cm-body').scrollTop = 0; }
+  else if (v) { cm.view = v.getAttribute('data-v'); v.parentNode.querySelectorAll('button').forEach(function(b) { b.classList.toggle('on', b === v); }); cmAhead(); }
+});
+window.addEventListener('resize', function() { clearTimeout(cm.rz); cm.rz = setTimeout(function() { if (hxEl('compare-page').classList.contains('open')) cmSky(); }, 150); });
+
 // Save a table as a file
 function downloadCSV(rows, filename) {
   const csv = rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
@@ -8497,24 +8705,6 @@ async function buildAuroraPanel(city) {
 }
 
 // ─────────────────── CITY COMPARE MODE ───────────────────
-let _cmpA = 0, _cmpB = 1;
-function openCompare() {
-  if (cities.length < 2) {
-    document.getElementById('compare-content').innerHTML = '<div class="r-note">Add at least two cities to compare.</div>';
-    document.getElementById('compare-overlay').classList.add('open');
-    return;
-  }
-  _cmpA = active;
-  _cmpB = active === 0 ? 1 : 0;
-  document.getElementById('compare-overlay').classList.add('open');
-  // Ensure both cities have KPI data loaded
-  Promise.all([ensureKpi(cities[_cmpA]), ensureKpi(cities[_cmpB])]).then(renderCompare);
-}
-function ensureKpi(city) {
-  const k = `${city.latitude.toFixed(3)},${city.longitude.toFixed(3)}`;
-  if (kpiCache[k]) return Promise.resolve(kpiCache[k]);
-  return fetchKpiConditions(city);
-}
 // ── Comfort Score: 0-100 outdoor comfort rating from current conditions ──
 function comfortScore(k) {
   if (!k) return null;
@@ -8558,120 +8748,6 @@ function comfortLabel(s) {
   if (s == null) return '—';
   return s >= 85 ? 'Ideal' : s >= 70 ? 'Pleasant' : s >= 55 ? 'Fair' : s >= 35 ? 'Mediocre' : s >= 20 ? 'Poor' : 'Harsh';
 }
-function renderComfortScores(ca, cb, sa, sb) {
-  const cA = comfortColor(sa), cB = comfortColor(sb);
-  const winA = sa != null && sb != null && sa > sb;
-  const winB = sa != null && sb != null && sb > sa;
-  let h = '<div style="margin-bottom:0.85rem">';
-  h += '<div style="text-align:center;font-size:0.54rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);font-weight:700;margin-bottom:0.5rem">😎 Comfort Score</div>';
-  h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem">';
-  // Card A
-  h += '<div style="text-align:center;background:rgba(' + (winA?'74,222,128':'255,255,255') + ',0.06);border:1px solid ' + (winA?'rgba(74,222,128,0.3)':'var(--card-border)') + ';border-radius:0.8rem;padding:0.65rem 0.4rem">';
-  h += '<div style="font-family:var(--mono);font-size:2rem;font-weight:800;line-height:1;color:' + cA + '">' + (sa != null ? sa : '—') + '</div>';
-  h += '<div style="font-size:0.6rem;font-weight:700;color:' + cA + ';margin-top:0.2rem">' + comfortLabel(sa) + (winA ? ' 🏆' : '') + '</div>';
-  h += '<div style="font-size:0.52rem;color:var(--muted);margin-top:0.1rem">' + ca.name + '</div>';
-  h += '</div>';
-  // Card B
-  h += '<div style="text-align:center;background:rgba(' + (winB?'74,222,128':'255,255,255') + ',0.06);border:1px solid ' + (winB?'rgba(74,222,128,0.3)':'var(--card-border)') + ';border-radius:0.8rem;padding:0.65rem 0.4rem">';
-  h += '<div style="font-family:var(--mono);font-size:2rem;font-weight:800;line-height:1;color:' + cB + '">' + (sb != null ? sb : '—') + '</div>';
-  h += '<div style="font-size:0.6rem;font-weight:700;color:' + cB + ';margin-top:0.2rem">' + comfortLabel(sb) + (winB ? ' 🏆' : '') + '</div>';
-  h += '<div style="font-size:0.52rem;color:var(--muted);margin-top:0.1rem">' + cb.name + '</div>';
-  h += '</div>';
-  h += '</div></div>';
-  return h;
-}
-
-function renderCompare() {
-  const el = document.getElementById('compare-content');
-  const ca = cities[_cmpA], cb = cities[_cmpB];
-  if (!ca || !cb) { el.innerHTML = '<div class="r-note">Select two cities.</div>'; return; }
-  const ka = `${ca.latitude.toFixed(3)},${ca.longitude.toFixed(3)}`;
-  const kb = `${cb.latitude.toFixed(3)},${cb.longitude.toFixed(3)}`;
-  const a = kpiCache[ka], b = kpiCache[kb];
-
-  // City selector dropdowns
-  const opts = (sel) => cities.map((c,i)=>`<option value="${i}"${i===sel?' selected':''}>${c.name}</option>`).join('');
-
-  let html = '';
-  html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-bottom:0.9rem">';
-  html += '<select class="hist-sel" id="cmp-sel-a" style="width:100%">' + opts(_cmpA) + '</select>';
-  html += '<select class="hist-sel" id="cmp-sel-b" style="width:100%">' + opts(_cmpB) + '</select>';
-  html += '</div>';
-
-  if (!a || !b) {
-    html += '<div class="r-note">Loading conditions…</div>';
-    el.innerHTML = html;
-    wireCompareSelectors();
-    return;
-  }
-
-  // Comparison rows: [label, valueA, valueB, unit, higherWins(true=higher better/warmer highlight)]
-  const tC = t => t<=25?'#bfdbfe':t<=40?'#93c5fd':t<=55?'#60a5fa':t<=68?'#4ade80':t<=80?'#fbbf24':t<=92?'#fb923c':'#ef4444';
-
-  // ── Comfort Score (0-100) — weighted blend of feels-like, wind, air, conditions ──
-  const scoreA = comfortScore(a);
-  const scoreB = comfortScore(b);
-  html += renderComfortScores(ca, cb, scoreA, scoreB);
-
-  const rows = [
-    {lbl:'🌡 Temp', a:a.temp, b:b.temp, unit:'°', better:'high', cA:tC(a.temp), cB:tC(b.temp)},
-    {lbl:'🤔 Feels Like', a:a.feels, b:b.feels, unit:'°', better:'high', cA:tC(a.feels), cB:tC(b.feels)},
-    {lbl:'🔼 High', a:a.hi, b:b.hi, unit:'°', better:'high', cA:'#f87171', cB:'#f87171'},
-    {lbl:'🔽 Low', a:a.lo, b:b.lo, unit:'°', better:'low', cA:'#93c5fd', cB:'#93c5fd'},
-    {lbl:'💨 Wind', a:a.wind, b:b.wind, unit:' mph', better:'low', cA:'var(--text)', cB:'var(--text)'},
-    {lbl:'🌬️ AQI', a:a.aqi, b:b.aqi, unit:'', better:'low', cA:a.aqi!=null?aqiColor(a.aqi):'var(--muted)', cB:b.aqi!=null?aqiColor(b.aqi):'var(--muted)'}
-  ];
-
-  // Header with city names + conditions
-  html += '<div style="display:grid;grid-template-columns:1fr auto 1fr;gap:0.5rem;align-items:end;margin-bottom:0.7rem;padding-bottom:0.6rem;border-bottom:1px solid var(--card-border)">';
-  html += '<div style="text-align:center"><div style="font-size:1.6rem;line-height:1">' + WMO_ICON_KPI(a.code, a.isDay) + '</div><div style="font-size:0.72rem;font-weight:700;color:var(--text);margin-top:0.2rem">' + ca.name + '</div><div style="font-size:0.56rem;color:var(--muted)">' + WMO_DESC(a.code) + '</div></div>';
-  html += '<div style="font-size:0.6rem;color:var(--muted);font-family:var(--mono);padding-bottom:0.6rem">vs</div>';
-  html += '<div style="text-align:center"><div style="font-size:1.6rem;line-height:1">' + WMO_ICON_KPI(b.code, b.isDay) + '</div><div style="font-size:0.72rem;font-weight:700;color:var(--text);margin-top:0.2rem">' + cb.name + '</div><div style="font-size:0.56rem;color:var(--muted)">' + WMO_DESC(b.code) + '</div></div>';
-  html += '</div>';
-
-  // Diff rows
-  rows.forEach(r => {
-    if (r.a == null || r.b == null) return;
-    let winA = false, winB = false;
-    if (r.a !== r.b) {
-      if (r.better === 'high') { winA = r.a > r.b; winB = r.b > r.a; }
-      else { winA = r.a < r.b; winB = r.b < r.a; }
-    }
-    const diff = Math.abs(r.a - r.b);
-    html += '<div style="display:grid;grid-template-columns:1fr auto 1fr;gap:0.5rem;align-items:center;padding:0.45rem 0;border-bottom:1px solid rgba(255,255,255,0.04)">';
-    html += '<div style="text-align:right;font-family:var(--mono);font-size:0.92rem;font-weight:700;color:' + r.cA + '">' + r.a + r.unit + (winA ? ' <span style="font-size:0.6rem;color:#4ade80">✓</span>' : '') + '</div>';
-    html += '<div style="text-align:center;min-width:5.5rem"><div style="font-size:0.5rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);font-weight:700">' + r.lbl + '</div>' + (diff>0?'<div style="font-size:0.55rem;color:var(--muted);font-family:var(--mono);margin-top:0.1rem">Δ ' + diff + r.unit + '</div>':'') + '</div>';
-    html += '<div style="text-align:left;font-family:var(--mono);font-size:0.92rem;font-weight:700;color:' + r.cB + '">' + (winB ? '<span style="font-size:0.6rem;color:#4ade80">✓</span> ' : '') + r.b + r.unit + '</div>';
-    html += '</div>';
-  });
-
-  // Summary verdict
-  let verdict = '';
-  if (scoreA != null && scoreB != null && scoreA !== scoreB) {
-    const comfier = scoreA > scoreB ? ca.name : cb.name;
-    verdict += '😎 ' + comfier + ' feels more comfortable overall (' + Math.max(scoreA,scoreB) + ' vs ' + Math.min(scoreA,scoreB) + '). ';
-  }
-  if (a.temp !== b.temp) {
-    const warmer = a.temp > b.temp ? ca.name : cb.name;
-    verdict += warmer + ' is warmer by ' + Math.abs(a.temp-b.temp) + '°. ';
-  }
-  if (a.aqi != null && b.aqi != null && a.aqi !== b.aqi) {
-    const cleaner = a.aqi < b.aqi ? ca.name : cb.name;
-    verdict += cleaner + ' has cleaner air. ';
-  }
-  if (verdict) {
-    html += '<div style="background:rgba(var(--accent-rgb),0.08);border:1px solid rgba(var(--accent-rgb),0.25);border-radius:0.7rem;padding:0.65rem 0.85rem;margin-top:0.9rem;font-size:0.7rem;line-height:1.5;color:var(--text)">' + verdict.trim() + '</div>';
-  }
-
-  el.innerHTML = html;
-  wireCompareSelectors();
-}
-function wireCompareSelectors() {
-  const sa = document.getElementById('cmp-sel-a');
-  const sb = document.getElementById('cmp-sel-b');
-  if (sa) sa.onchange = () => { _cmpA = parseInt(sa.value); Promise.all([ensureKpi(cities[_cmpA]), ensureKpi(cities[_cmpB])]).then(renderCompare); };
-  if (sb) sb.onchange = () => { _cmpB = parseInt(sb.value); Promise.all([ensureKpi(cities[_cmpA]), ensureKpi(cities[_cmpB])]).then(renderCompare); };
-}
 
 function openClimateModal() {
   document.getElementById('climate-overlay').classList.add('open');
@@ -8703,12 +8779,6 @@ document.getElementById('aurora-overlay').addEventListener('click', e => {
   if (e.target === document.getElementById('aurora-overlay'))
     document.getElementById('aurora-overlay').classList.remove('open');
 });
-document.getElementById('compare-close').onclick = () =>
-  document.getElementById('compare-overlay').classList.remove('open');
-document.getElementById('compare-overlay').addEventListener('click', e => {
-  if (e.target === document.getElementById('compare-overlay'))
-    document.getElementById('compare-overlay').classList.remove('open');
-});
 ['climate-overlay','tdih-overlay','astro-overlay'].forEach(id => {
   document.getElementById(id).addEventListener('click', e => {
     if (e.target === document.getElementById(id)) {
@@ -8727,12 +8797,13 @@ document.getElementById('compare-overlay').addEventListener('click', e => {
 });
 
 // ─────────────────── THEMES ───────────────────
-const THEMES = ['navy','amoled','sunrise','storm','purple'];
+const THEMES = ['sky','dusk','evergreen','navy','amoled','sunrise','storm','purple'];
 
 function setTheme(t) {
   if (!THEMES.includes(t)) t = 'navy';
   document.documentElement.dataset.theme = t === 'navy' ? '' : t;
   localStorage.setItem('ttweather_theme', t);
+  skyTheme();
   document.querySelectorAll('.theme-swatch').forEach(s => {
     s.classList.toggle('active', s.dataset.theme === t);
   });
@@ -8764,6 +8835,8 @@ document.addEventListener('click', e => {
 
 // ── Font picker ──
 const FONT_MAP = {
+  overpass: { sans: "'Overpass',system-ui,sans-serif",              display: "'Overpass',system-ui,sans-serif" },
+  saira:    { sans: "'Saira Semi Condensed',system-ui,sans-serif",  display: "'Saira Semi Condensed',system-ui,sans-serif" },
   aptos:    { sans: "'Aptos','Aptos Display',system-ui,sans-serif", display: "'Aptos Display','Aptos',system-ui,sans-serif" },
   orbitron: { sans: "'Orbitron',system-ui,sans-serif",              display: "'Orbitron',system-ui,sans-serif" },
   exo2:     { sans: "'Exo 2',system-ui,sans-serif",                 display: "'Exo 2',system-ui,sans-serif" },
@@ -8775,6 +8848,7 @@ function setFont(f) {
   const m = FONT_MAP[f];
   document.documentElement.style.setProperty('--sans', m.sans);
   document.documentElement.style.setProperty('--display', m.display);
+  document.documentElement.dataset.font = f;
   localStorage.setItem('ttweather_font', f);
   document.querySelectorAll('.font-opt').forEach(o => {
     o.classList.toggle('active', o.dataset.font === f);
@@ -8801,6 +8875,7 @@ function toggleFontPicker() {
 (function() {
   const saved = localStorage.getItem('ttweather_theme') || 'navy';
   if (saved !== 'navy') document.documentElement.dataset.theme = saved;
+  skyTheme();
   updateThemeColor(); // status bar matches theme from first paint
 })();
 
